@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imprimer — QCM corrig&eacute;s — Cycle sup&eacute;rieur ENA</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#faf8f5;color:#2c2420;line-height:1.7}
+.loading{text-align:center;padding:80px 20px}
+.loading h1{font-family:'Source Serif 4',serif;font-size:1.6rem;margin-bottom:16px}
+.loading p{font-size:1rem;color:#6b5e54;margin-bottom:24px}
+.progress-bar{width:300px;height:6px;background:#e8e0d8;border-radius:3px;margin:0 auto 12px;overflow:hidden}
+.progress-fill{height:100%;background:#c4560a;border-radius:3px;transition:width .3s ease;width:0%}
+.progress-text{font-size:.85rem;color:#9a8d82}
+.print-btn{display:inline-block;padding:14px 36px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:10px;cursor:pointer;margin-top:20px;transition:background .2s}
+.print-btn:hover{background:#1e6340}
+.print-btn.orange{background:#c4560a}
+.print-btn.orange:hover{background:#a84808}
+.session-break{page-break-before:always;break-before:page;padding-top:20px}
+.session-break:first-child{page-break-before:auto;break-before:auto}
+#content{max-width:900px;margin:0 auto;padding:20px}
+@media print{
+.loading,.no-print{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.session-break{page-break-before:always;break-before:page}
+.session-break:first-child{page-break-before:auto}
+.question-block{page-break-inside:avoid;break-inside:avoid}
+.section-header{page-break-inside:avoid;break-inside:avoid;page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+h3,h4{page-break-after:avoid;break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="loading" id="loadingScreen">
+  <h1>Pr&eacute;paration du document complet.</h1>
+  <p>Chargement des 11 sessions du cycle sup&eacute;rieur...</p>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <p class="progress-text" id="progressText">0 / 11</p>
+</div>
+<div id="content"></div>
+<script>
+var FILES=[
+'./Cycle_superieur_ENA_-2014-2015-_QCM.html',
+'./Cycle_superieur_ENA_-2016-2017-_QCM.html',
+'./Cycle_superieur_ENA_-2017-2018-_QCM.html',
+'./Cycle_superieur_ENA_-2018-2019-_QCM.html',
+'./Cycle_superieur_ENA_-2019-2020-_QCM.html',
+'./Cycle_superieur_ENA_-2020-2021-_QCM.html',
+'./Cycle_superieur_ENA_-2021-2022-_QCM.html',
+'./Cycle_superieur_ENA_-2022-2023-_QCM.html',
+'./Cycle_superieur_ENA_-2023-2024-_QCM.html',
+'./Cycle_superieur_ENA_-2024-2025-_QCM.html',
+'./Cycle_superieur_ENA_-2025-2026-_QCM.html'
+];
+async function loadAll(){
+var content=document.getElementById('content');
+var fill=document.getElementById('progressFill');
+var txt=document.getElementById('progressText');
+var loaded=0;
+for(var i=0;i<FILES.length;i++){
+try{
+var res=await fetch(FILES[i]);
+var html=await res.text();
+var parser=new DOMParser();
+var doc=parser.parseFromString(html,'text/html');
+var body=doc.body.cloneNode(true);
+var remove=body.querySelectorAll('.topbar,.chap-drawer,.drawer-overlay,.nav-bottom,script');
+remove.forEach(function(el){el.remove();});
+var styles=doc.querySelectorAll('style');
+var section=document.createElement('div');
+section.className='session-break';
+styles.forEach(function(s){
+var raw=s.textContent;
+var cut=raw.indexOf('/* ══════ TOPBAR');
+if(cut>-1)raw=raw.substring(0,cut);
+var st=document.createElement('style');
+st.textContent=raw;
+section.appendChild(st);
+});
+section.innerHTML+=body.innerHTML;
+content.appendChild(section);
+}catch(e){console.error('Erreur',FILES[i],e);}
+loaded++;
+fill.style.width=Math.round((loaded/FILES.length)*100)+'%';
+txt.textContent=loaded+' / '+FILES.length;
+}
+var ls=document.getElementById('loadingScreen');
+ls.innerHTML='<h1>Document pr&ecirc;t.</h1><p>Les 11 sessions sont charg&eacute;es.</p><button class="print-btn no-print" onclick="window.print();">Imprimer / Sauvegarder en PDF</button><br><br><button class="print-btn orange no-print" onclick="window.location.href=\'./accueil_cycle_superieur.html\';">Retour &agrave; l\'accueil</button>';
+}
+loadAll();
+</script>
+</body>
+</html>

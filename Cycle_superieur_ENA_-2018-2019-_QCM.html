@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correction QCM — Concours direct d'entrée à l'ENA — Cycle supérieur 2018-2019</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf8f5;
+            --accent: #1b4332;
+            --text: #1a1a1a;
+            --good-bg: #dcfce7;
+            --good-border: #86efac;
+            --good-text: #14532d;
+            --bad-bg: #fef2f2;
+            --bad-border: #fca5a5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Source Sans 3', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; padding: 40px 20px 30px; border-bottom: 3px solid var(--accent); margin-bottom: 30px; }
+        .header h1 { font-family: 'Crimson Pro', serif; font-size: 2em; color: var(--accent); margin-bottom: 8px; }
+        .header h2 { font-family: 'Crimson Pro', serif; font-size: 1.3em; color: #555; font-weight: 400; margin-bottom: 16px; }
+        .metadata { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; font-size: 0.95em; color: #666; }
+        .metadata span { background: #f0ebe4; padding: 4px 14px; border-radius: 20px; }
+        .disclaimer { background: #fff8e1; border: 1px solid #ffe082; border-left: 5px solid #ffa726; padding: 16px 20px; border-radius: 6px; margin-bottom: 30px; font-size: 0.93em; color: #6d4c00; line-height: 1.6; }
+        .disclaimer strong { display: block; margin-bottom: 4px; color: #e65100; }
+        .toc { background: #fff; border: 1px solid #e0d9cf; border-radius: 8px; padding: 24px 30px; margin-bottom: 35px; }
+        .toc h3 { font-family: 'Crimson Pro', serif; font-size: 1.3em; color: var(--accent); margin-bottom: 14px; }
+        .toc ul { list-style: none; padding: 0; }
+        .toc li { margin-bottom: 8px; }
+        .toc a { color: var(--accent); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .toc a:hover { text-decoration: underline; color: #2d6a4f; }
+        .toc .cnt { color: #888; font-weight: 400; font-size: 0.9em; }
+        .ag-section { margin-bottom: 40px; }
+        .ag-section h3 { font-family: 'Crimson Pro', serif; font-size: 1.3em; color: var(--accent); margin-bottom: 14px; }
+        .gs { font-weight: 700; margin: 14px 0 8px; font-size: 0.95em; color: #555; }
+        .ag { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .ag .c { background: var(--good-bg); border: 1px solid var(--good-border); color: var(--good-text); padding: 4px 10px; border-radius: 4px; font-size: 0.88em; font-weight: 600; white-space: nowrap; }
+        .ss { margin-bottom: 50px; }
+        .sb { color: #fff; padding: 14px 24px; border-radius: 8px; font-family: 'Crimson Pro', serif; font-size: 1.4em; font-weight: 700; margin-bottom: 24px; }
+        .sb-g { background: #1b4332; }
+        .sb-v { background: #2c6e49; }
+        .sb-b { background: #1e3a5f; }
+        .sb-p { background: #5b2145; }
+        .sb-o { background: #7c4a1e; }
+        .qb { margin-bottom: 28px; background: #fff; border: 1px solid #e0d9cf; border-radius: 8px; padding: 20px 24px; }
+        .qh { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+        .qn { background: var(--accent); color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; flex-shrink: 0; }
+        .qt { font-weight: 600; font-size: 1.02em; line-height: 1.5; padding-top: 5px; }
+        .opts { margin: 12px 0 14px 50px; }
+        .opt { padding: 7px 14px; border-radius: 5px; margin-bottom: 5px; font-size: 0.97em; }
+        .opt.ok { background: var(--good-bg); border: 1px solid var(--good-border); color: var(--good-text); font-weight: 700; }
+        .opt.ok::before { content: "✓ "; font-weight: 700; }
+        .opt.ko { background: var(--bad-bg); border: 1px solid var(--bad-border); color: #888; }
+        .exp { background: #f0fdf4; border-left: 4px solid var(--good-border); padding: 14px 18px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 0.95em; line-height: 1.65; color: #1a3a1a; }
+        .footer { text-align: center; padding: 30px 20px; border-top: 2px solid var(--accent); margin-top: 40px; color: #777; font-size: 0.9em; }
+        .footer strong { color: var(--accent); }
+        @media (max-width: 600px) { .header h1 { font-size: 1.4em; } .header h2 { font-size: 1em; } .opts { margin-left: 0; } .metadata { gap: 10px; } }
+    
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+<div class="container">
+
+<div class="header">
+    <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+    <h2>Cycle supérieur — Année 2018-2019 (session de janvier 2018)</h2>
+    <div class="metadata">
+        <span>85 questions</span>
+        <span>5 épreuves</span>
+        <span>Durée : voir conditions du concours</span>
+    </div>
+</div>
+
+<div class="disclaimer">
+    <strong>Avertissement</strong>
+    Les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+</div>
+
+<div class="toc">
+    <h3>Sommaire</h3>
+    <ul>
+        <li><a href="#cg">1. Culture générale</a> <span class="cnt">(questions 1 à 20)</span></li>
+        <li><a href="#av">2. Aptitude verbale</a> <span class="cnt">(questions 21 à 40)</span></li>
+        <li><a href="#an">3. Anglais</a> <span class="cnt">(questions 41 à 60)</span></li>
+        <li><a href="#num">4. Aptitude numérique</a> <span class="cnt">(questions 61 à 80)</span></li>
+        <li><a href="#org">5. Test d'organisation</a> <span class="cnt">(questions 81 à 85)</span></li>
+    </ul>
+</div>
+
+<div class="ag-section">
+    <h3>Grille de réponses rapides</h3>
+    <div class="gs">Culture générale (1-20)</div>
+    <div class="ag">
+        <span class="c">1-c</span><span class="c">2-b</span><span class="c">3-b</span><span class="c">4-a</span><span class="c">5-a</span><span class="c">6-b</span><span class="c">7-b</span><span class="c">8-b</span><span class="c">9-a</span><span class="c">10-b</span><span class="c">11-c</span><span class="c">12-b</span><span class="c">13-a</span><span class="c">14-c</span><span class="c">15-b</span><span class="c">16-a</span><span class="c">17-b</span><span class="c">18-a</span><span class="c">19-a</span><span class="c">20-c</span>
+    </div>
+    <div class="gs">Aptitude verbale (21-40)</div>
+    <div class="ag">
+        <span class="c">21-b</span><span class="c">22-a</span><span class="c">23-b</span><span class="c">24-c</span><span class="c">25-c</span><span class="c">26-b</span><span class="c">27-a</span><span class="c">28-b</span><span class="c">29-c</span><span class="c">30-a</span><span class="c">31-c</span><span class="c">32-c</span><span class="c">33-a</span><span class="c">34-b</span><span class="c">35-a</span><span class="c">36-b</span><span class="c">37-a</span><span class="c">38-c</span><span class="c">39-b</span><span class="c">40-b</span>
+    </div>
+    <div class="gs">Anglais (41-60)</div>
+    <div class="ag">
+        <span class="c">41-a</span><span class="c">42-b</span><span class="c">43-c</span><span class="c">44-a</span><span class="c">45-b</span><span class="c">46-c</span><span class="c">47-a</span><span class="c">48-b</span><span class="c">49-a</span><span class="c">50-c</span><span class="c">51-a</span><span class="c">52-a</span><span class="c">53-b</span><span class="c">54-a</span><span class="c">55-a</span><span class="c">56-b</span><span class="c">57-a</span><span class="c">58-a</span><span class="c">59-b</span><span class="c">60-a</span>
+    </div>
+    <div class="gs">Aptitude numérique (61-80)</div>
+    <div class="ag">
+        <span class="c">61-a</span><span class="c">62-b</span><span class="c">63-c</span><span class="c">64-a</span><span class="c">65-b</span><span class="c">66-a</span><span class="c">67-a</span><span class="c">68-b</span><span class="c">69-c</span><span class="c">70-a</span><span class="c">71-b</span><span class="c">72-c</span><span class="c">73-a</span><span class="c">74-b</span><span class="c">75-c</span><span class="c">76-a</span><span class="c">77-b</span><span class="c">78-c</span><span class="c">79-a</span><span class="c">80-a</span>
+    </div>
+    <div class="gs">Test d'organisation (81-85)</div>
+    <div class="ag">
+        <span class="c">81-c</span><span class="c">82-b</span><span class="c">83-b</span><span class="c">84-a</span><span class="c">85-c</span>
+    </div>
+</div>
+
+<!-- CULTURE GÉNÉRALE -->
+<div class="ss" id="cg">
+<div class="sb sb-g">1. Culture générale</div>
+
+<div class="qb"><div class="qh"><div class="qn">1</div><div class="qt">En quelle année l'esclavage a-t-il été aboli par la France ?</div></div><div class="opts"><div class="opt ko">a) En 1789</div><div class="opt ko">b) En 1794</div><div class="opt ok">c) En 1848</div></div><div class="exp">L'abolition définitive de l'esclavage en France a été décrétée le 27 avril 1848 par le décret Schoelcher, sous la IIe République. En 1794, une première abolition avait été votée par la Convention, mais Napoléon Bonaparte l'avait rétabli en 1802. L'année 1789 correspond à la Révolution française, qui n'a pas aboli l'esclavage.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">2</div><div class="qt">Qu'est-ce qui défend l'organisme contre les infections ?</div></div><div class="opts"><div class="opt ko">a) Le système phagocytaire</div><div class="opt ok">b) Le système immunitaire</div><div class="opt ko">c) Le système lymphocytaire</div></div><div class="exp">Le système immunitaire est l'ensemble des mécanismes de défense de l'organisme contre les agents pathogènes. Le système phagocytaire et le système lymphocytaire ne sont que des composantes du système immunitaire global.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">3</div><div class="qt">Qu'appelle-t-on le « siècle des Lumières » ?</div></div><div class="opts"><div class="opt ko">a) Le XVIIe siècle</div><div class="opt ok">b) Le XVIIIe siècle</div><div class="opt ko">c) Le XXe siècle</div></div><div class="exp">Le siècle des Lumières désigne le XVIIIe siècle (1700-1799), marqué par un mouvement intellectuel et philosophique qui prônait la raison, la science et le progrès. Ses figures emblématiques incluent Voltaire, Rousseau, Montesquieu et Diderot.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">4</div><div class="qt">Quel est le principal responsable de l'amplification de l'effet de serre qui provoque le réchauffement climatique de la terre ?</div></div><div class="opts"><div class="opt ok">a) Le CO₂</div><div class="opt ko">b) L'ozone</div><div class="opt ko">c) Le soleil</div></div><div class="exp">Le dioxyde de carbone (CO₂) est le principal gaz à effet de serre d'origine anthropique responsable du réchauffement climatique. Il est émis massivement par la combustion des énergies fossiles.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">5</div><div class="qt">Combien de pays composent la CEDEAO à la date du 02 janvier 2018 ?</div></div><div class="opts"><div class="opt ok">a) 15 pays</div><div class="opt ko">b) 57 pays</div><div class="opt ko">c) 16 pays</div></div><div class="exp">La Communauté économique des États de l'Afrique de l'Ouest (CEDEAO) comptait 15 pays membres en janvier 2018. Le chiffre de 57 correspond plutôt au nombre de pays de l'Union africaine.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">6</div><div class="qt">Dans quelle ville est situé le siège de l'OTAN ?</div></div><div class="opts"><div class="opt ko">a) Genève</div><div class="opt ok">b) Bruxelles</div><div class="opt ko">c) New York</div></div><div class="exp">Le siège de l'Organisation du traité de l'Atlantique nord (OTAN) est situé à Bruxelles, en Belgique. Genève abrite de nombreuses organisations internationales, et New York est le siège des Nations unies.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">7</div><div class="qt">Une épidémie qui frappe au cours d'une période donnée une espèce animale ou un groupe d'espèces animales dans une région donnée, est appelée... ?</div></div><div class="opts"><div class="opt ko">a) Pandémie</div><div class="opt ok">b) Épizootie</div><div class="opt ko">c) Panzootie</div></div><div class="exp">Une épizootie est l'équivalent d'une épidémie chez les animaux : elle touche un grand nombre d'animaux d'une ou plusieurs espèces dans une région donnée. Une pandémie concerne les humains à l'échelle mondiale. Une panzootie serait une épizootie à très grande échelle géographique.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">8</div><div class="qt">La troisième république de Côte d'Ivoire a été mise en place le...</div></div><div class="opts"><div class="opt ko">a) 30 octobre 2016</div><div class="opt ok">b) 08 novembre 2016</div><div class="opt ko">c) 03 novembre 1960</div></div><div class="exp">La troisième République de Côte d'Ivoire a été instaurée par la promulgation de la nouvelle Constitution le 8 novembre 2016 par le président Alassane Ouattara. Le référendum constitutionnel avait eu lieu le 30 octobre 2016. Le 3 novembre 1960 correspond à la première Constitution de la Côte d'Ivoire indépendante.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">9</div><div class="qt">Quelle édition du sommet UA-UE s'est tenue en Côte d'Ivoire les 29 et 30 octobre 2017 ?</div></div><div class="opts"><div class="opt ok">a) La cinquième</div><div class="opt ko">b) La cinquante-deuxième</div><div class="opt ko">c) La première</div></div><div class="exp">Le 5e sommet Union africaine - Union européenne s'est tenu à Abidjan en novembre 2017. Il avait pour thème principal « investir dans la jeunesse pour un avenir durable ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">10</div><div class="qt">Le président actuel de l'Union Africaine (UA) est de nationalité...</div></div><div class="opts"><div class="opt ko">a) Sud-africaine</div><div class="opt ok">b) Guinéenne</div><div class="opt ko">c) Tchadienne</div></div><div class="exp">Au moment de l'examen (janvier 2018), le président en exercice de l'Union africaine était Alpha Condé, de nationalité guinéenne. Il a assuré la présidence tournante de l'UA en 2017.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">11</div><div class="qt">Quelle danse traditionnelle de Côte d'Ivoire a-t-elle été intégrée au Patrimoine immatériel de l'Humanité de l'UNESCO ?</div></div><div class="opts"><div class="opt ko">a) Le Goli</div><div class="opt ko">b) Le Kouroubi</div><div class="opt ok">c) Le Zaouli</div></div><div class="exp">Le Zaouli, danse populaire de la communauté Gouro de Côte d'Ivoire, a été inscrit sur la liste représentative du patrimoine culturel immatériel de l'humanité de l'UNESCO en 2017. Cette danse est caractérisée par des mouvements de pieds rapides et complexes.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">12</div><div class="qt">Quel phénomène est à l'origine des marées ?</div></div><div class="opts"><div class="opt ko">a) Le vent</div><div class="opt ok">b) La force gravitationnelle qu'exercent le soleil et la lune sur la terre</div><div class="opt ko">c) Les courants océaniques</div></div><div class="exp">Les marées sont causées par l'attraction gravitationnelle combinée de la lune et du soleil sur les masses d'eau terrestres. La lune, plus proche de la terre, exerce l'influence principale.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">13</div><div class="qt">Le pétrole naturel est formé à partir de ?</div></div><div class="opts"><div class="opt ok">a) Roches organiques</div><div class="opt ko">b) Roches métamorphiques</div><div class="opt ko">c) Carbonates</div></div><div class="exp">Le pétrole se forme à partir de matière organique (restes de micro-organismes marins) accumulée dans des roches sédimentaires riches en matière organique, appelées roches mères. Sous l'effet de la pression et de la température pendant des millions d'années, cette matière se transforme en hydrocarbures.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">14</div><div class="qt">Les asticots sont-ils ?</div></div><div class="opts"><div class="opt ko">a) Des vers</div><div class="opt ko">b) Des mollusques</div><div class="opt ok">c) Des larves de mouches</div></div><div class="exp">Les asticots sont les larves des mouches (diptères). Bien qu'ils ressemblent à des vers par leur forme allongée et blanchâtre, ils appartiennent au cycle de vie des insectes.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">15</div><div class="qt">Les bananiers sont-ils ?</div></div><div class="opts"><div class="opt ko">a) Des arbres</div><div class="opt ok">b) De grandes plantes herbacées</div><div class="opt ko">c) De grandes tiges</div></div><div class="exp">Le bananier n'est pas un arbre, malgré sa taille imposante. Il s'agit d'une grande plante herbacée dont le « tronc » apparent (pseudo-tronc) est constitué de l'emboîtement des gaines foliaires et ne contient pas de bois.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">16</div><div class="qt">Le corail est-il ?</div></div><div class="opts"><div class="opt ok">a) Un animal</div><div class="opt ko">b) Un végétal</div><div class="opt ko">c) Un minéral</div></div><div class="exp">Le corail est un animal marin appartenant à l'embranchement des cnidaires. Il vit en colonies de polypes qui sécrètent un squelette calcaire. Bien qu'il ressemble à une plante, l'organisme vivant est un animal.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">17</div><div class="qt">Laquelle de ces dénominations ne désigne pas le même pays que les deux autres ?</div></div><div class="opts"><div class="opt ko">a) Congo-Belge</div><div class="opt ok">b) Congo-Brazzaville</div><div class="opt ko">c) République Démocratique du Congo</div></div><div class="exp">Le Congo-Belge est l'ancien nom de l'actuelle République Démocratique du Congo (RDC, capitale Kinshasa). Le Congo-Brazzaville désigne la République du Congo (capitale Brazzaville), ancienne colonie française. Ce sont deux pays distincts séparés par le fleuve Congo.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">18</div><div class="qt">Combien de doigts le chien possède-t-il ?</div></div><div class="opts"><div class="opt ok">a) 18</div><div class="opt ko">b) 20</div><div class="opt ko">c) 16</div></div><div class="exp">Le chien possède 18 doigts au total : 5 doigts sur chaque patte avant (soit 10) et 4 doigts sur chaque patte arrière (soit 8). Le cinquième doigt des pattes avant, appelé ergot, est situé un peu plus haut sur la patte.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">19</div><div class="qt">En quelle année est décédé l'écrivain ivoirienne Régina Yaou ?</div></div><div class="opts"><div class="opt ok">a) 2017</div><div class="opt ko">b) 2018</div><div class="opt ko">c) 2016</div></div><div class="exp">Régina Yaou, écrivaine ivoirienne renommée, auteure notamment de « Lézou Marie ou les écueils de la vie », est décédée le 7 janvier 2017 à Abidjan.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">20</div><div class="qt">Quelle est la principale institution du Groupe de la Banque Mondiale ?</div></div><div class="opts"><div class="opt ko">a) Le Fonds Monétaire International (FMI)</div><div class="opt ko">b) L'Organisation de Coopération et de Développement Économique (OCDE)</div><div class="opt ok">c) La Banque Internationale pour la Reconstruction et le Développement (BIRD)</div></div><div class="exp">La BIRD est la principale institution du Groupe de la Banque Mondiale. Créée en 1944, elle accorde des prêts aux pays en développement. Le FMI et l'OCDE sont des organisations internationales distinctes qui ne font pas partie du Groupe de la Banque Mondiale.</div></div>
+</div>
+
+<!-- APTITUDE VERBALE -->
+<div class="ss" id="av">
+<div class="sb sb-v">2. Aptitude verbale</div>
+
+<div class="qb"><div class="qh"><div class="qn">21</div><div class="qt">Quelle est la bonne orthographe du mot suivant ?</div></div><div class="opts"><div class="opt ko">a) exhubérance</div><div class="opt ok">b) exubérance</div><div class="opt ko">c) exubérence</div></div><div class="exp">L'orthographe correcte est « exubérance » (sans « h » et avec « -ance »). Ce mot vient du latin « exuberantia » et désigne une abondance excessive.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">22</div><div class="qt">Quelle est la bonne orthographe de l'expression suivante ?</div></div><div class="opts"><div class="opt ok">a) Des acrobates hors pair</div><div class="opt ko">b) Des acrobates hors pairs</div><div class="opt ko">c) Des acrobates hors paires</div></div><div class="exp">L'expression « hors pair » est une locution adjectivale invariable. « Pair » y est employé au sens de « égal, semblable ». Être hors pair signifie être sans égal, incomparable.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">23</div><div class="qt">Quel est le bon antonyme d'« étonnant » ?</div></div><div class="opts"><div class="opt ko">a) Ahurissant</div><div class="opt ok">b) Trivial</div><div class="opt ko">c) Sépulcral</div></div><div class="exp">« Trivial » signifie banal, ordinaire, ce qui est l'opposé d'« étonnant ». « Ahurissant » est un synonyme d'« étonnant », et « sépulcral » signifie lugubre, relatif au sépulcre.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">24</div><div class="qt">Quels prénoms correspondent au pronom personnel en italique ? Safiatou et Larissa sont contentes ; Ahou <em>leur</em> a offert un cadeau.</div></div><div class="opts"><div class="opt ko">a) Safiatou et Ahou</div><div class="opt ko">b) Larissa et Ahou</div><div class="opt ok">c) Safiatou et Larissa</div></div><div class="exp">Le pronom « leur » est un pronom personnel COI qui remplace les personnes à qui Ahou a offert un cadeau. Puisque Safiatou et Larissa sont contentes d'avoir reçu un cadeau, « leur » désigne Safiatou et Larissa.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">25</div><div class="qt">Ils fabriquent de.... avec de vieux..... rouillés.</div></div><div class="opts"><div class="opt ko">a) bijou ; clou</div><div class="opt ko">b) bijous ; clous</div><div class="opt ok">c) bijoux ; clous</div></div><div class="exp">« Bijou » fait partie des sept noms en « -ou » qui prennent un « x » au pluriel : bijoux, cailloux, choux, genoux, hiboux, joujoux, poux. En revanche, « clou » suit la règle générale et prend un « s » : « clous ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">26</div><div class="qt">On les a ... dans la cuisine juste avant que ... senti une odeur de brûlé.</div></div><div class="opts"><div class="opt ko">a) vu ; j'ait</div><div class="opt ok">b) vus ; j'aie</div><div class="opt ko">c) vue ; j'ai</div></div><div class="exp">Le participe passé « vus » s'accorde avec le COD « les » (masculin pluriel) placé avant l'auxiliaire « avoir ». Après « avant que », on emploie obligatoirement le subjonctif : « j'aie » (et non « j'ait » qui n'existe pas).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">27</div><div class="qt">Trouvez le mot mal orthographié.</div></div><div class="opts"><div class="opt ok">a) une fourmie</div><div class="opt ko">b) une truie</div><div class="opt ko">c) une carie</div></div><div class="exp">L'orthographe correcte est « une fourmi » sans « e » final. C'est l'un des rares noms féminins en « -i » qui ne prend pas de « e ». « Truie » et « carie » sont correctement orthographiés.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">28</div><div class="qt">Trouvez la bonne orthographe du mot.</div></div><div class="opts"><div class="opt ko">a) Hômaune</div><div class="opt ok">b) Aumône</div><div class="opt ko">c) Aumone</div></div><div class="exp">L'orthographe correcte est « aumône » avec un accent circonflexe sur le « o ». Ce mot désigne un don fait aux pauvres par charité.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">29</div><div class="qt">Trouvez la bonne orthographe du mot.</div></div><div class="opts"><div class="opt ko">a) Magrébin</div><div class="opt ko">b) Maghrébine</div><div class="opt ok">c) Maghrébin</div></div><div class="exp">L'orthographe correcte au masculin est « Maghrébin » avec un « h » après le « g ». L'option b) « Maghrébine » est la forme féminine correcte, mais la question demande la bonne orthographe du mot (masculin).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">30</div><div class="qt">Il s'est acheté des chemises ...</div></div><div class="opts"><div class="opt ok">a) bleues</div><div class="opt ko">b) bleu</div><div class="opt ko">c) bleus</div></div><div class="exp">L'adjectif de couleur « bleu » s'accorde en genre et en nombre avec le nom. « Chemises » étant féminin pluriel, on écrit « bleues ». Les adjectifs de couleur simples s'accordent normalement.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">31</div><div class="qt">Elle porte toujours des jupes ...</div></div><div class="opts"><div class="opt ko">a) crèmes</div><div class="opt ko">b) cremes</div><div class="opt ok">c) crème</div></div><div class="exp">Lorsqu'un nom est employé comme adjectif de couleur (crème, orange, marron, etc.), il reste invariable. On écrit donc « des jupes crème » sans accord.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">32</div><div class="qt">Combien y a-t-il d'adverbes dans cette phrase ? « Même dans les virages peu relevés, Kady Angelbert maîtrise plutôt bien sa voiture. »</div></div><div class="opts"><div class="opt ko">a) 2</div><div class="opt ko">b) 3</div><div class="opt ok">c) 4</div></div><div class="exp">Les quatre adverbes sont : « même » (signifiant « y compris »), « peu » (modifiant « relevés »), « plutôt » (modifiant « bien ») et « bien » (modifiant « maîtrise »).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">33</div><div class="qt">Des pyjamas ...</div></div><div class="opts"><div class="opt ok">a) chocolat</div><div class="opt ko">b) chocolats</div><div class="opt ko">c) chocolas</div></div><div class="exp">« Chocolat » employé comme adjectif de couleur est invariable car il dérive d'un nom. On écrit « des pyjamas chocolat », comme « des robes orange » ou « des chaussures marron ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">34</div><div class="qt">Choisissez la bonne orthographe du verbe.</div></div><div class="opts"><div class="opt ko">a) Il acquière</div><div class="opt ok">b) Il acquiert</div><div class="opt ko">c) Il acquièrre</div></div><div class="exp">Le verbe « acquérir » au présent de l'indicatif, 3e personne du singulier, se conjugue « il acquiert ». C'est un verbe du 3e groupe à la conjugaison irrégulière.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">35</div><div class="qt">Philos est un mot grec qui signifie :</div></div><div class="opts"><div class="opt ok">a) Qui aime</div><div class="opt ko">b) Qui est sage</div><div class="opt ko">c) Qui protège</div></div><div class="exp">En grec ancien, « philos » (φίλος) signifie « qui aime » ou « ami ». On le retrouve dans philosophie (amour de la sagesse), philanthropie (amour de l'humanité), bibliophile (qui aime les livres). La sagesse se dit « sophia » en grec.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">36</div><div class="qt">Quel est le synonyme le plus proche du mot imprécation ?</div></div><div class="opts"><div class="opt ko">a) Supplication</div><div class="opt ok">b) Malédiction</div><div class="opt ko">c) Interpellation</div></div><div class="exp">Une imprécation est un souhait de malheur formulé contre quelqu'un, c'est-à-dire une malédiction. La supplication est une prière instante, et l'interpellation est le fait d'adresser la parole de manière brusque.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">37</div><div class="qt">Demain, j'espère visiter l'église</div></div><div class="opts"><div class="opt ok">a) tant que je serai là-bas</div><div class="opt ko">b) tant que je suis là-bas</div><div class="opt ko">c) tant que je serais là-bas</div></div><div class="exp">L'adverbe « demain » situe l'action dans le futur, ce qui impose l'emploi du futur simple : « je serai ». Le présent « je suis » ne convient pas, et le conditionnel « je serais » exprimerait une hypothèse.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">38</div><div class="qt">Quel est le pluriel de « un trompe-l'œil » ?</div></div><div class="opts"><div class="opt ko">a) Des trompes-l'œil</div><div class="opt ko">b) Des trompes-les-yeux</div><div class="opt ok">c) Des trompe-l'œil</div></div><div class="exp">Le nom composé « trompe-l'œil » est invariable au pluriel. Le verbe « trompe » et le complément « l'œil » ne prennent pas la marque du pluriel. Cette règle s'applique aux noms composés formés d'un verbe et de son complément.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">39</div><div class="qt">.... les pièces relatives à mon dossier.</div></div><div class="opts"><div class="opt ko">a) Ci-joints</div><div class="opt ok">b) Ci-joint</div><div class="opt ko">c) Ci-jointes</div></div><div class="exp">Placé en début de phrase, avant le nom, « ci-joint » est considéré comme un adverbe et reste invariable. On écrit : « Ci-joint les pièces relatives à mon dossier. » En revanche, placé après le nom, il s'accorde : « les pièces ci-jointes ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">40</div><div class="qt">Les ........ de ces...... sont supérieurs à cinquante ... de ...</div></div><div class="opts"><div class="opt ko">a) rendements ; champs ; quintals ; mils</div><div class="opt ok">b) rendements ; champs ; quintaux ; mil</div><div class="opt ko">c) rendements ; chants ; quintaux ; mil</div></div><div class="exp">Le pluriel de « quintal » est « quintaux ». « Mil » est une céréale africaine invariable dans ce contexte. L'option c) est incorrecte car « chants » (mélodies) n'a pas de sens ici au lieu de « champs » (terrains cultivés).</div></div>
+</div>
+
+<!-- ANGLAIS -->
+<div class="ss" id="an">
+<div class="sb sb-b">3. Anglais</div>
+
+<div class="qb"><div class="qh"><div class="qn">41</div><div class="qt">The operators have ... work to do at the moment.</div></div><div class="opts"><div class="opt ok">a) no</div><div class="opt ko">b) nowhere</div><div class="opt ko">c) none</div></div><div class="exp">On utilise « no » devant un nom pour exprimer l'absence : « no work ». « Nowhere » signifie « nulle part » et « none » s'emploie seul, sans nom après lui.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">42</div><div class="qt">We have tried everything but there is ... to put the printing machine, there just isn't room.</div></div><div class="opts"><div class="opt ko">a) nothing</div><div class="opt ok">b) nowhere</div><div class="opt ko">c) no</div></div><div class="exp">« Nowhere » signifie « nulle part ». La phrase parle d'un manque d'espace : « there is nowhere to put the printing machine ». « Nothing » (rien) ne convient pas au contexte spatial.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">43</div><div class="qt">The apprentice has learnt............ this week.</div></div><div class="opts"><div class="opt ko">a) no</div><div class="opt ko">b) no-one</div><div class="opt ok">c) nothing</div></div><div class="exp">« Nothing » signifie « rien » et complète le verbe : « the apprentice has learnt nothing this week ». « No » nécessite un nom après lui, et « no-one » signifie « personne ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">44</div><div class="qt">Don't you think ... methods and R&D should be involved in the project?</div></div><div class="opts"><div class="opt ok">a) both</div><div class="opt ko">b) none</div><div class="opt ko">c) little</div></div><div class="exp">« Both » signifie « les deux » dans la construction « both... and... » : « both methods and R&D » (à la fois les méthodes et la R&D).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">45</div><div class="qt">If we have too..... information we just won't know where to start.</div></div><div class="opts"><div class="opt ko">a) few</div><div class="opt ok">b) much</div><div class="opt ko">c) whole</div></div><div class="exp">« Information » est indénombrable en anglais. On utilise « much » : « too much information » (trop d'informations). « Few » s'emploie avec des noms dénombrables.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">46</div><div class="qt">How...... direct workers do you need to start the pilot run?</div></div><div class="opts"><div class="opt ko">a) enough</div><div class="opt ko">b) few</div><div class="opt ok">c) many</div></div><div class="exp">« How many » est la formule interrogative utilisée avec les noms dénombrables (ici « workers »). « How many direct workers do you need? » signifie « combien de travailleurs directs vous faut-il ? ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">47</div><div class="qt">There isn't ... space in the workshop to add a work station.</div></div><div class="opts"><div class="opt ok">a) enough</div><div class="opt ko">b) many</div><div class="opt ko">c) much</div></div><div class="exp">« Enough » signifie « assez, suffisamment ». « There isn't enough space » (il n'y a pas assez d'espace).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">48</div><div class="qt">Can you imagine? The ... project has been stopped because of lack of financing.</div></div><div class="opts"><div class="opt ko">a) none</div><div class="opt ok">b) whole</div><div class="opt ko">c) many</div></div><div class="exp">« Whole » signifie « entier, tout ». « The whole project » (le projet entier) exprime l'ampleur de l'arrêt.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">49</div><div class="qt">How many new workers have you taken on recently?</div></div><div class="opts"><div class="opt ok">a) none</div><div class="opt ko">b) both</div><div class="opt ko">c) little</div></div><div class="exp">« None » est la réponse appropriée à « how many » quand la réponse est zéro. « Both » impliquerait exactement deux, et « little » s'emploie avec des indénombrables.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">50</div><div class="qt">My brother with ... you played bridge Saturday, lives in Abidjan.</div></div><div class="opts"><div class="opt ko">a) wich</div><div class="opt ko">b) who</div><div class="opt ok">c) whom</div></div><div class="exp">Après une préposition (« with »), on utilise « whom » pour une personne : « with whom you played bridge ». « Who » est sujet et « wich » n'est pas un mot anglais correct.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">51</div><div class="qt">Our house,... we like very much was built by my grandfather.</div></div><div class="opts"><div class="opt ok">a) which</div><div class="opt ko">b) that</div><div class="opt ko">c) who</div></div><div class="exp">Dans une proposition relative non restrictive (avec virgule), on utilise « which » pour les choses. « That » ne s'utilise pas dans les relatives non restrictives. « Who » est réservé aux personnes.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">52</div><div class="qt">My brother,... is a doctor, lives in Daloa.</div></div><div class="opts"><div class="opt ok">a) who</div><div class="opt ko">b) which</div><div class="opt ko">c) whom</div></div><div class="exp">« Who » est le pronom relatif sujet pour les personnes : « my brother, who is a doctor ». « Which » est pour les choses. « Whom » est complément et ne peut pas être sujet de « is a doctor ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">53</div><div class="qt">The house... roof can be seen through the trees is a Tudor house.</div></div><div class="opts"><div class="opt ko">a) that</div><div class="opt ok">b) whose</div><div class="opt ko">c) which</div></div><div class="exp">« Whose » est le pronom relatif possessif : « the house whose roof » (la maison dont le toit). Il exprime la possession entre « house » et « roof ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">54</div><div class="qt">I'm sorry, madam, but the chief has told me that we've ... today's special. You'll have to order something else.</div></div><div class="opts"><div class="opt ok">a) run out of</div><div class="opt ko">b) run into</div><div class="opt ko">c) run out on</div></div><div class="exp">« Run out of » signifie « être à court de ». « Run into » signifie « rencontrer par hasard ». « Run out on » signifie « abandonner quelqu'un ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">55</div><div class="qt">If the workers go on strike, this will definitely not be a ... year for our company.</div></div><div class="opts"><div class="opt ok">a) propitious</div><div class="opt ko">b) prospéra</div><div class="opt ko">c) promoted</div></div><div class="exp">« Propitious » signifie « propice, favorable ». « Prospéra » n'est pas un mot anglais. « Promoted » signifie « promu » et ne convient pas dans ce contexte.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">56</div><div class="qt">We'll be able to get more work done if we... the group in half.</div></div><div class="opts"><div class="opt ko">a) devise</div><div class="opt ok">b) divide</div><div class="opt ko">c) device</div></div><div class="exp">« Divide » signifie « diviser ». « Devise » signifie « concevoir, élaborer ». « Device » est un nom (« appareil ») et ne peut pas être utilisé comme verbe.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">57</div><div class="qt">Your father and I coming to your ... ceremony, we're going to be so proud to see you get your diploma.</div></div><div class="opts"><div class="opt ok">a) graduation</div><div class="opt ko">b) graduated</div><div class="opt ko">c) gradual</div></div><div class="exp">« Graduation » est le nom désignant la cérémonie de remise des diplômes : « graduation ceremony ». « Graduated » est le participe passé. « Gradual » signifie « progressif ».</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">58</div><div class="qt">According to the ... the company will repair the phone at no extra cost for two years.</div></div><div class="opts"><div class="opt ok">a) warranty</div><div class="opt ko">b) guaranted</div><div class="opt ko">c) agreeing</div></div><div class="exp">« Warranty » (garantie) est le nom correct : « according to the warranty ». « Guaranted » est une orthographe incorrecte de « guaranteed ». « Agreeing » est un gérondif inapproprié ici.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">59</div><div class="qt">Could you help me? I'm looking for...that would go with my Louis XV couch and table.</div></div><div class="opts"><div class="opt ko">a) furnished</div><div class="opt ok">b) a piece of furniture</div><div class="opt ko">c) furnitures</div></div><div class="exp">« Furniture » est indénombrable en anglais. On ne peut pas dire « furnitures ». Pour désigner un seul meuble, on utilise « a piece of furniture ». « Furnished » est un adjectif (« meublé »).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">60</div><div class="qt">I think that you were a little heavy-handed with the... This goulash is so hot that my mouth is on fire.</div></div><div class="opts"><div class="opt ok">a) Chili powder</div><div class="opt ko">b) chily power</div><div class="opt ko">c) chilled powder</div></div><div class="exp">« Chili powder » (poudre de piment) est la bonne expression. « Chily power » n'existe pas en anglais. « Chilled powder » signifierait « poudre refroidie », ce qui n'a pas de sens ici.</div></div>
+</div>
+
+<!-- APTITUDE NUMÉRIQUE -->
+<div class="ss" id="num">
+<div class="sb sb-p">4. Aptitude numérique</div>
+
+<div class="qb"><div class="qh"><div class="qn">61</div><div class="qt">Soit X un nombre dont le double augmenté de 6 est égal à son triple diminué de 7. Que vaut X ?</div></div><div class="opts"><div class="opt ok">a) 13</div><div class="opt ko">b) -1</div><div class="opt ko">c) 0</div></div><div class="exp">On traduit l'énoncé en équation : 2X + 6 = 3X − 7. En résolvant : 6 + 7 = 3X − 2X, soit X = 13. Vérification : 2×13 + 6 = 32 et 3×13 − 7 = 32.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">62</div><div class="qt">Voici les notes d'Amina : 12 ; 10 ; 18 ; 17. Si l'on augmente toutes ses notes d'un point, sa moyenne ... :</div></div><div class="opts"><div class="opt ko">a) reste la même</div><div class="opt ok">b) augmente d'un point</div><div class="opt ko">c) augmente de quatre (4) points</div></div><div class="exp">Quand on ajoute une constante k à chaque valeur, la moyenne augmente de k. Ici, k = 1 point. La moyenne passe de 14,25 à 15,25, soit une augmentation d'un point.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">63</div><div class="qt">La fonction f(x) = 0,75 x, traduit :</div></div><div class="opts"><div class="opt ko">a) une diminution de 75 %</div><div class="opt ko">b) une augmentation de 25 %</div><div class="opt ok">c) une diminution de 25 %</div></div><div class="exp">f(x) = 0,75x signifie que la sortie est 75 % de l'entrée, soit une réduction de 25 %. Exemple : si x = 100, alors f(x) = 75. Une diminution de 75 % donnerait f(x) = 0,25x.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">64</div><div class="qt">Lors d'un concours, l'épreuve dure 2 h 30 mn. Pour l'exercice de math, il est conseillé d'utiliser 30 % du temps prévu. En combien de minutes doit-on résoudre cet exercice ?</div></div><div class="opts"><div class="opt ok">a) 45 mn</div><div class="opt ko">b) 50 mn</div><div class="opt ko">c) 6 mn</div></div><div class="exp">La durée totale est 2 h 30 mn = 150 minutes. On calcule 30 % de 150 : 150 × 0,30 = 45 minutes.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">65</div><div class="qt">Un passager d'un train est en mouvement par rapport :</div></div><div class="opts"><div class="opt ko">a) au passager assis en face de lui</div><div class="opt ok">b) à la vache qui regarde passer le train</div><div class="opt ko">c) au passager assis dans le second wagon du train</div></div><div class="exp">Le mouvement est relatif au référentiel. Le passager est immobile par rapport aux autres passagers du train (même référentiel) mais en mouvement par rapport à la vache au bord de la voie (référentiel terrestre).</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">66</div><div class="qt">Une pyramide ABCDE, dont la base est carrée, a pour sommet E. Quelle est l'aire de la base ?</div></div><div class="opts"><div class="opt ok">a) 36 cm²</div><div class="opt ko">b) 24 cm²</div><div class="opt ko">c) 12 cm²</div></div><div class="exp">La base carrée ABCD a un côté de 6 cm. L'aire de la base est donc 6 × 6 = 36 cm².</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">67</div><div class="qt">Dans un triangle équilatéral, les trois (3) angles mesurent :</div></div><div class="opts"><div class="opt ok">a) 60°</div><div class="opt ko">b) 90°</div><div class="opt ko">c) 30°</div></div><div class="exp">Un triangle équilatéral a trois côtés et trois angles égaux. La somme des angles vaut 180°, donc chaque angle mesure 180° ÷ 3 = 60°.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">68</div><div class="qt">Un cycliste roule à 30 km/h. Quelle distance parcourt-il en 4 heures et demie ?</div></div><div class="opts"><div class="opt ko">a) 125 km</div><div class="opt ok">b) 135 km</div><div class="opt ko">c) 145 km</div></div><div class="exp">Distance = vitesse × temps = 30 km/h × 4,5 h = 135 km.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">69</div><div class="qt">Le résultat de 1/3 + 2/5 est :</div></div><div class="opts"><div class="opt ko">a) 3/8</div><div class="opt ko">b) 3/15</div><div class="opt ok">c) 11/15</div></div><div class="exp">On met au même dénominateur (15) : 1/3 = 5/15 et 2/5 = 6/15. Donc 5/15 + 6/15 = 11/15. L'option a) est l'erreur classique consistant à additionner numérateurs et dénominateurs séparément.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">70</div><div class="qt">Convertissez en hectare 103 a 6 ca.</div></div><div class="opts"><div class="opt ok">a) 1,0306 ha</div><div class="opt ko">b) 10,306 ha</div><div class="opt ko">c) 103,06 ha</div></div><div class="exp">1 ha = 100 a = 10 000 ca. Donc 103 a = 1,03 ha et 6 ca = 0,0006 ha. Total : 1,03 + 0,0006 = 1,0306 ha.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">71</div><div class="qt">Dans un triangle, comment s'appelle la droite qui part du sommet au milieu du côté opposé ?</div></div><div class="opts"><div class="opt ko">a) La médiatrice</div><div class="opt ok">b) La médiane</div><div class="opt ko">c) La hauteur</div></div><div class="exp">La médiane relie un sommet au milieu du côté opposé. La médiatrice est perpendiculaire à un segment en son milieu. La hauteur part d'un sommet mais est perpendiculaire au côté opposé.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">72</div><div class="qt">L'équation X² = -3 admet :</div></div><div class="opts"><div class="opt ko">a) Deux solutions</div><div class="opt ko">b) Une seule solution</div><div class="opt ok">c) Aucune solution</div></div><div class="exp">Dans les réels, x² est toujours positif ou nul (x² ≥ 0). Il est impossible que x² = −3. L'équation n'admet aucune solution réelle.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">73</div><div class="qt">En mathématique, quel symbole désigne un ensemble vide ?</div></div><div class="opts"><div class="opt ok">a) φ</div><div class="opt ko">b) ∂</div><div class="opt ko">c) 0</div></div><div class="exp">Le symbole ∅ (ou φ) désigne l'ensemble vide. Le symbole ∂ est utilisé pour les dérivées partielles. Le chiffre 0 est un nombre, distinct de l'ensemble vide.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">74</div><div class="qt">Calculez l'aire en m² d'un rectangle de largeur 140 m et de longueur 2,5 km.</div></div><div class="opts"><div class="opt ko">a) 250 000 m²</div><div class="opt ok">b) 350 000 m²</div><div class="opt ko">c) 360 000 m²</div></div><div class="exp">On convertit : 2,5 km = 2 500 m. Aire = 140 × 2 500 = 350 000 m².</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">75</div><div class="qt">Un triangle, dont les côtés mesurent 3 cm, 5 cm et 8 cm est un triangle :</div></div><div class="opts"><div class="opt ko">a) rectangle</div><div class="opt ko">b) isocèle</div><div class="opt ok">c) quelconque</div></div><div class="exp">Ce triangle n'est ni rectangle (3² + 5² ≠ 8²) ni isocèle (tous les côtés sont différents). Parmi les options proposées, la réponse est « quelconque ». Note : strictement, 3 + 5 = 8 ne satisfait pas l'inégalité triangulaire au sens strict, ce qui en fait un triangle dégénéré.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">76</div><div class="qt">Quel est en cm³ le volume d'un cube dont l'arête mesure 1,5 dm ?</div></div><div class="opts"><div class="opt ok">a) 3 375 cm³</div><div class="opt ko">b) 3 376 cm³</div><div class="opt ko">c) 3 385 cm³</div></div><div class="exp">1,5 dm = 15 cm. Volume = 15³ = 15 × 15 × 15 = 3 375 cm³.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">77</div><div class="qt">Dans la ville de Mauricekro, 15 550 habitants ont des cheveux blancs. Ils représentent 25 % de la population totale. Quel est le nombre total d'habitants ?</div></div><div class="opts"><div class="opt ko">a) 27 212</div><div class="opt ok">b) 62 200</div><div class="opt ko">c) 65 000</div></div><div class="exp">15 550 = 25 % du total. Total = 15 550 ÷ 0,25 = 62 200 habitants. Vérification : 25 % de 62 200 = 15 550.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">78</div><div class="qt">Un cycliste et son vélo pèsent 98 kg. Le cycliste pèse 90 kg de plus que son vélo. Quel est le poids du vélo ?</div></div><div class="opts"><div class="opt ko">a) 8 kg</div><div class="opt ko">b) 6 kg</div><div class="opt ok">c) 4 kg</div></div><div class="exp">Soit V le poids du vélo. Le cycliste pèse V + 90. Donc (V + 90) + V = 98, soit 2V = 8, donc V = 4 kg. Le vélo pèse 4 kg et le cycliste 94 kg.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">79</div><div class="qt">Lors du lancé d'un dé non truqué à six faces numérotées de 1 à 6, la probabilité d'obtenir un nombre pair vaut :</div></div><div class="opts"><div class="opt ok">a) 0,5</div><div class="opt ko">b) 1/6</div><div class="opt ko">c) 5/6</div></div><div class="exp">Les faces paires sont 2, 4 et 6, soit 3 sur 6. La probabilité est 3/6 = 1/2 = 0,5.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">80</div><div class="qt">En lançant un dé à six faces numérotées de 1 à 6, la probabilité « obtenir un nombre entier supérieur à 7 » est :</div></div><div class="opts"><div class="opt ok">a) Impossible</div><div class="opt ko">b) Certaine</div><div class="opt ko">c) Probable</div></div><div class="exp">Aucune face ne porte un nombre supérieur à 7. L'événement est donc impossible, sa probabilité est 0.</div></div>
+</div>
+
+<!-- TEST D'ORGANISATION -->
+<div class="ss" id="org">
+<div class="sb sb-o">5. Test d'organisation</div>
+
+<div class="qb"><div class="qh"><div class="qn">81</div><div class="qt">La voiture d'Ali est juste devant celle de Benoît. La voiture d'Awa est juste devant celle de Chantal. Les voitures de Benoît et d'Awa ne se suivent pas. À qui appartient la voiture n° 1 ?</div></div><div class="opts"><div class="opt ko">a) Ali</div><div class="opt ko">b) Chantal</div><div class="opt ok">c) Awa</div></div><div class="exp">Ali est juste devant Benoît (paire Ali-Benoît) et Awa est juste devant Chantal (paire Awa-Chantal). Si on essaie Ali-Benoît-Awa-Chantal, Benoît et Awa seraient consécutifs, ce qui est interdit. L'ordre correct est : Awa(1), Chantal(2), Ali(3), Benoît(4). La voiture n° 1 appartient à Awa.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">82</div><div class="qt">Alima, Brice, Célestine, David, Émilie, Franck et Georges font partie d'une chorale. Placez-les dans l'ordre sachant que : il y a une personne entre Émilie et Célestine ; Franck est au milieu ; Brice est à gauche de Georges ; Alima est entre David et Émilie ; Georges est entre deux personnes.</div></div><div class="opts"><div class="opt ko">a) Franck - Georges - Émilie - Brice - Alima - David - Célestine</div><div class="opt ok">b) Brice - Georges - Célestine - Franck - Émilie - Alima - David</div><div class="opt ko">c) David - Alima - Émilie - Franck - Célestine - Georges - Brice</div></div><div class="exp">Vérifions l'option b) : Brice(1), Georges(2), Célestine(3), Franck(4), Émilie(5), Alima(6), David(7). Franck est en position 4 (milieu de 7). Une personne sépare Émilie(5) et Célestine(3) : c'est Franck(4). Brice(1) est à gauche de Georges(2). Alima(6) est entre Émilie(5) et David(7). Georges(2) est entre Brice(1) et Célestine(3). Toutes les conditions sont remplies.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">83</div><div class="qt">Amani, Bilé, Cissé, Danon et Édouard habitent dans l'allée du Château (maisons n° 1 à 5). Qui habite au n° 3 ? Indices : Danon est le voisin de Bilé et Édouard ; Cissé n'habite pas au n° 5 ; Amani est le voisin de Bilé ; Édouard n'habite pas au n° 1 ; il y a deux maisons entre Bilé et Cissé.</div></div><div class="opts"><div class="opt ko">a) Cissé</div><div class="opt ok">b) Danon</div><div class="opt ko">c) Amani</div></div><div class="exp">Danon est voisin de Bilé et d'Édouard, donc il est entre eux : Bilé-Danon-Édouard. Amani est voisin de Bilé (de l'autre côté) : Amani-Bilé-Danon-Édouard. En plaçant ce groupe aux positions 5, 4, 3, 2 : Amani(5), Bilé(4), Danon(3), Édouard(2), Cissé(1). Vérification : Cissé n'est pas au n° 5, Édouard n'est pas au n° 1, deux maisons séparent Bilé(4) et Cissé(1). Danon habite au n° 3.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">84</div><div class="qt">Cinq amis participent à une course : Oumar est devant Bilé et Inès ; Bilé est derrière Inès mais devant Jules ; Paul est avant dernier. Quel est le classement de Bilé ?</div></div><div class="opts"><div class="opt ok">a) Troisième</div><div class="opt ko">b) Deuxième</div><div class="opt ko">c) Cinquième</div></div><div class="exp">Oumar est devant Bilé et Inès (1er). Inès est devant Bilé qui est devant Jules. Paul est 4e (avant dernier). L'ordre est : Oumar(1er), Inès(2e), Bilé(3e), Paul(4e), Jules(5e). Bilé est troisième.</div></div>
+
+<div class="qb"><div class="qh"><div class="qn">85</div><div class="qt">Au maquis, si Léa ou Saly commandent un poisson braisé alors Flora prendra également un poisson braisé. Si Saly et Flora font des commandes différentes, alors Léa prendra un kédjénou. La commande des trois amis : un kédjénou, un poisson braisé et des brochettes. Quelle conclusion ?</div></div><div class="opts"><div class="opt ko">a) Léa a commandé un poisson braisé et Flora un kédjénou</div><div class="opt ko">b) Saly a commandé un kédjénou et Léa des brochettes</div><div class="opt ok">c) Léa a commandé un kédjénou et Saly des brochettes</div></div><div class="exp">Raisonnons par étapes. Si Léa ou Saly commande le poisson braisé, Flora aussi, mais chaque plat n'est commandé qu'une fois. Donc ni Léa ni Saly ne commande le poisson braisé : c'est Flora. Saly et Flora ont des commandes différentes (Saly n'a pas le poisson), donc Léa prend un kédjénou (règle 2). Il reste les brochettes pour Saly.</div></div>
+</div>
+
+
+
+</div>
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">&larr; Session 2017-2018</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

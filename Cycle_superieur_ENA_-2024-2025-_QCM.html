@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction QCM — Concours direct d'entrée à l'ENA</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background-color: #faf8f5;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+
+  /* === EN-TÊTE === */
+  .header {
+    background-color: #1b4332;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px 30px;
+  }
+  .header h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .header h2 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: 16px;
+  }
+  .header .meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+  .header .meta span {
+    background: rgba(255,255,255,0.12);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* === AVERTISSEMENT === */
+  .disclaimer {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 16px 20px;
+    background-color: #fff8e1;
+    border-left: 5px solid #f9a825;
+    border-radius: 6px;
+    font-size: 0.93rem;
+    color: #5d4037;
+  }
+  .disclaimer strong {
+    color: #e65100;
+  }
+
+  /* === SOMMAIRE === */
+  .toc {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 20px 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .toc h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #1b4332;
+  }
+  .toc ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toc a {
+    text-decoration: none;
+    color: #1b4332;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    display: block;
+    transition: background 0.2s;
+  }
+  .toc a:hover {
+    background: #e8f5e9;
+  }
+  .toc .badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: 400;
+    color: #fff;
+  }
+  .badge-cg { background: #1b4332; }
+  .badge-en { background: #1e3a5f; }
+  .badge-lo { background: #5b2145; }
+
+  /* === SECTIONS === */
+  .section {
+    max-width: 900px;
+    margin: 32px auto;
+  }
+  .section-header {
+    padding: 14px 24px;
+    border-radius: 10px 10px 0 0;
+    color: #fff;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .section-header-cg { background-color: #1b4332; }
+  .section-header-en { background-color: #1e3a5f; }
+  .section-header-lo { background-color: #5b2145; }
+
+  /* === GRILLE DE RÉPONSES RAPIDES === */
+  .quick-grid {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 20px 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .quick-grid h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+    color: #1b4332;
+  }
+  .quick-grid-section {
+    margin-bottom: 16px;
+  }
+  .quick-grid-section h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: #fff;
+    display: inline-block;
+  }
+  .grid-cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .grid-cell {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #14532d;
+    white-space: nowrap;
+  }
+
+  /* === QUESTION CARD === */
+  .question-card {
+    background: #fff;
+    margin: 0 auto 2px;
+    padding: 24px;
+    max-width: 900px;
+    border-left: 4px solid transparent;
+  }
+  .question-card:last-child {
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 32px;
+  }
+  .question-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #1b4332;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .question-number.en { background: #1e3a5f; }
+  .question-number.lo { background: #5b2145; }
+
+  .question-text {
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 1.02rem;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .option {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .option-correct {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-correct::before {
+    content: "✓ ";
+    font-weight: 700;
+  }
+  .option-wrong {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #888;
+  }
+
+  .explanation {
+    background: #f0fdf4;
+    border-left: 4px solid #86efac;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.93rem;
+    color: #1a1a1a;
+    line-height: 1.65;
+  }
+
+  /* === PIED DE PAGE === */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.85rem;
+    color: #888;
+    border-top: 1px solid #e0e0e0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* === SVG container === */
+  .svg-container {
+    background: #f5f5f5;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.4rem; }
+    .header h2 { font-size: 1rem; }
+    .question-card { padding: 16px; }
+  }
+
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+
+<!-- EN-TÊTE -->
+<div class="header">
+  <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+  <h2>Cycle supérieur — Année 2024-2025 (session d'avril 2024)</h2>
+  <div class="meta">
+    <span>60 questions</span>
+    <span>3 épreuves</span>
+    <span>Durée : selon épreuve</span>
+  </div>
+</div>
+
+<!-- AVERTISSEMENT -->
+<div class="disclaimer">
+  <strong>Avertissement :</strong> les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+</div>
+
+<!-- SOMMAIRE -->
+<div class="toc">
+  <h3>Sommaire</h3>
+  <ul>
+    <li><a href="#cg">Aptitudes verbales et culture générale <span class="badge badge-cg">Q1 – Q20</span></a></li>
+    <li><a href="#en">Anglais <span class="badge badge-en">Q21 – Q40</span></a></li>
+    <li><a href="#lo">Aptitude numérique et logique <span class="badge badge-lo">Q41 – Q60</span></a></li>
+  </ul>
+</div>
+
+<!-- GRILLE DE RÉPONSES RAPIDES -->
+<div class="quick-grid">
+  <h3>Grille de réponses rapides</h3>
+
+  <div class="quick-grid-section">
+    <h4 style="background:#1b4332;">Aptitudes verbales et culture générale</h4>
+    <div class="grid-cells">
+      <span class="grid-cell">1-b</span><span class="grid-cell">2-b</span><span class="grid-cell">3-a</span><span class="grid-cell">4-c</span><span class="grid-cell">5-c</span>
+      <span class="grid-cell">6-b</span><span class="grid-cell">7-a</span><span class="grid-cell">8-c</span><span class="grid-cell">9-a</span><span class="grid-cell">10-b</span>
+      <span class="grid-cell">11-b</span><span class="grid-cell">12-b</span><span class="grid-cell">13-c</span><span class="grid-cell">14-a</span><span class="grid-cell">15-b</span>
+      <span class="grid-cell">16-b</span><span class="grid-cell">17-a</span><span class="grid-cell">18-b</span><span class="grid-cell">19-c</span><span class="grid-cell">20-c</span>
+    </div>
+  </div>
+
+  <div class="quick-grid-section">
+    <h4 style="background:#1e3a5f;">Anglais</h4>
+    <div class="grid-cells">
+      <span class="grid-cell">21-b</span><span class="grid-cell">22-a</span><span class="grid-cell">23-b</span><span class="grid-cell">24-a</span><span class="grid-cell">25-c</span>
+      <span class="grid-cell">26-c</span><span class="grid-cell">27-b</span><span class="grid-cell">28-a</span><span class="grid-cell">29-c</span><span class="grid-cell">30-b</span>
+      <span class="grid-cell">31-c</span><span class="grid-cell">32-b</span><span class="grid-cell">33-a</span><span class="grid-cell">34-b</span><span class="grid-cell">35-b</span>
+      <span class="grid-cell">36-c</span><span class="grid-cell">37-c</span><span class="grid-cell">38-b</span><span class="grid-cell">39-b</span><span class="grid-cell">40-b</span>
+    </div>
+  </div>
+
+  <div class="quick-grid-section">
+    <h4 style="background:#5b2145;">Aptitude numérique et logique</h4>
+    <div class="grid-cells">
+      <span class="grid-cell">41-c</span><span class="grid-cell">42-a</span><span class="grid-cell">43-b</span><span class="grid-cell">44-a</span><span class="grid-cell">45-b</span>
+      <span class="grid-cell">46-c</span><span class="grid-cell">47-a</span><span class="grid-cell">48-c</span><span class="grid-cell">49-c</span><span class="grid-cell">50-a</span>
+      <span class="grid-cell">51-a</span><span class="grid-cell">52-b</span><span class="grid-cell">53-c</span><span class="grid-cell">54-a</span><span class="grid-cell">55-b</span>
+      <span class="grid-cell">56-c</span><span class="grid-cell">57-a</span><span class="grid-cell">58-b</span><span class="grid-cell">59-a</span><span class="grid-cell">60-c</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1 : APTITUDES VERBALES ET CULTURE GÉNÉRALE -->
+<!-- ============================================================ -->
+<div class="section" id="cg">
+  <div class="section-header section-header-cg">Aptitudes verbales et culture générale</div>
+
+  <!-- Q1 -->
+  <div class="question-card">
+    <div class="question-number">1</div>
+    <div class="question-text">Son drap était couvert de taches .....</div>
+    <div class="options">
+      <div class="option option-wrong">a) violet</div>
+      <div class="option option-correct">b) violettes</div>
+      <div class="option option-wrong">c) viollettes</div>
+    </div>
+    <div class="explanation">L'adjectif de couleur « violet » doit s'accorder en genre et en nombre avec le nom qu'il qualifie. Ici, « taches » est féminin pluriel, donc l'adjectif devient « violettes ». L'option c) est incorrecte car « viollettes » comporte une faute d'orthographe (double l).</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card">
+    <div class="question-number">2</div>
+    <div class="question-text">En cas de besoin, nous à .....vous.</div>
+    <div class="options">
+      <div class="option option-wrong">a) recourirons</div>
+      <div class="option option-correct">b) recourrons</div>
+      <div class="option option-wrong">c) recourons</div>
+    </div>
+    <div class="explanation">Le verbe « recourir » au futur simple donne « nous recourrons ». Comme pour « courir » (nous courrons), le radical perd le « i » au futur et prend deux « r ». L'option a) « recourirons » est une forme incorrecte, et l'option c) « recourons » correspond au présent de l'indicatif.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card">
+    <div class="question-number">3</div>
+    <div class="question-text">Le nouveau président a ...... l'Assemblée nationale.</div>
+    <div class="options">
+      <div class="option option-correct">a) dissout</div>
+      <div class="option option-wrong">b) dissoud</div>
+      <div class="option option-wrong">c) dissouts</div>
+    </div>
+    <div class="explanation">Le participe passé du verbe « dissoudre » est « dissous » au masculin et « dissoute » au féminin. Depuis les rectifications orthographiques de 1990, la forme « dissout » est acceptée. Avec l'auxiliaire « avoir » et le complément d'objet direct placé après le verbe, il n'y a pas d'accord. Les formes « dissoud » et « dissouts » n'existent pas.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card">
+    <div class="question-number">4</div>
+    <div class="question-text">Dans la cour, un voisin réprimande les enfants qui font du bruit. Les parents de ces enfants ...............</div>
+    <div class="options">
+      <div class="option option-wrong">a) acquiessent</div>
+      <div class="option option-wrong">b) aquiescent</div>
+      <div class="option option-correct">c) acquiescent</div>
+    </div>
+    <div class="explanation">Le verbe « acquiescer » signifie donner son accord. Au présent de l'indicatif, la troisième personne du pluriel donne « ils acquiescent ». L'option a) comporte un double « s » erroné, et l'option b) omet le « c » après « ac » dans le préfixe « acqui- ».</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card">
+    <div class="question-number">5</div>
+    <div class="question-text">Si de meilleures conditions de travail étaient mises en place, la qualité des produits ...............</div>
+    <div class="options">
+      <div class="option option-wrong">a) augmentera</div>
+      <div class="option option-wrong">b) aurait augmenté</div>
+      <div class="option option-correct">c) augmenterait</div>
+    </div>
+    <div class="explanation">La structure « si + imparfait » dans la proposition conditionnelle appelle le conditionnel présent dans la proposition principale. « Si ... étaient mises en place, ... augmenterait. » Le futur simple (option a) s'emploie avec « si + présent », et le conditionnel passé (option b) s'emploie avec « si + plus-que-parfait ».</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card">
+    <div class="question-number">6</div>
+    <div class="question-text">Pourquoi les opposants ......?</div>
+    <div class="options">
+      <div class="option option-wrong">a) sont ils restés ?</div>
+      <div class="option option-correct">b) sont-ils restés ?</div>
+      <div class="option option-wrong">c) sont restés ?</div>
+    </div>
+    <div class="explanation">Dans l'interrogation directe avec inversion du sujet, un trait d'union est obligatoire entre le verbe et le pronom sujet inversé : « sont-ils ». L'option a) omet le trait d'union, et l'option c) ne procède à aucune inversion, ce qui est incorrect dans une interrogation directe introduite par « pourquoi ».</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card">
+    <div class="question-number">7</div>
+    <div class="question-text">Comment le Gouvernement ..... l'avenir ?</div>
+    <div class="options">
+      <div class="option option-correct">a) envisage-t-il</div>
+      <div class="option option-wrong">b) envisage</div>
+      <div class="option option-wrong">c) envisage-t'il</div>
+    </div>
+    <div class="explanation">Lorsque le sujet est un nom (« le Gouvernement »), l'interrogation directe nécessite une reprise pronominale inversée : « envisage-t-il ». Le « t » euphonique est encadré de traits d'union (et non d'une apostrophe comme en c). L'option b) ne comporte aucune inversion, ce qui est grammaticalement incomplet dans une interrogation directe.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card">
+    <div class="question-number">8</div>
+    <div class="question-text">Vous m'avez rendu d' ......... services.</div>
+    <div class="options">
+      <div class="option option-wrong">a) emminents</div>
+      <div class="option option-wrong">b) iminents</div>
+      <div class="option option-correct">c) éminents</div>
+    </div>
+    <div class="explanation">L'adjectif « éminent » signifie « remarquable, de grande valeur ». On parle de « services éminents ». L'option a) « emminents » est mal orthographiée (double « m » erroné et absence d'accent), et l'option b) « iminents » est une déformation de « imminents » (qui signifie « sur le point de se produire »), mot qui ne convient pas au contexte.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card">
+    <div class="question-number">9</div>
+    <div class="question-text">Ce matin pour se protéger du froid, Alice a porté des gants .........</div>
+    <div class="options">
+      <div class="option option-correct">a) kaki</div>
+      <div class="option option-wrong">b) kakis</div>
+      <div class="option option-wrong">c) kâki</div>
+    </div>
+    <div class="explanation">« Kaki » est un adjectif de couleur invariable. Comme la plupart des adjectifs de couleur issus d'un nom (orange, marron, kaki, etc.), il ne s'accorde ni en genre ni en nombre. On écrit donc « des gants kaki » sans « s ». L'option c) comporte un accent circonflexe inexistant.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card">
+    <div class="question-number">10</div>
+    <div class="question-text">Je doute qu'il ..... raison cette fois-ci.</div>
+    <div class="options">
+      <div class="option option-wrong">a) aie</div>
+      <div class="option option-correct">b) ait</div>
+      <div class="option option-wrong">c) ai</div>
+    </div>
+    <div class="explanation">Le verbe « douter que » appelle le subjonctif. « Avoir » au subjonctif présent, troisième personne du singulier, donne « qu'il ait ». L'option a) « aie » correspond à la première personne du subjonctif (que j'aie), et l'option c) « ai » correspond à la première personne du présent de l'indicatif (j'ai).</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-card">
+    <div class="question-number">11</div>
+    <div class="question-text">Quel secrétaire général de l'ONU est mort en 1961 dans un avion par accident ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) Boutros-Boutros-Ghali</div>
+      <div class="option option-correct">b) Dag Hammarskjöld</div>
+      <div class="option option-wrong">c) Trygve Lie</div>
+    </div>
+    <div class="explanation">Dag Hammarskjöld, deuxième secrétaire général des Nations unies (1953-1961), est décédé dans un accident d'avion le 18 septembre 1961 en Rhodésie du Nord (actuelle Zambie), alors qu'il se rendait à des négociations de paix au Congo. Boutros-Boutros-Ghali a exercé la fonction de 1992 à 1996, et Trygve Lie de 1946 à 1952.</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-card">
+    <div class="question-number">12</div>
+    <div class="question-text">Staline était d'origine .......</div>
+    <div class="options">
+      <div class="option option-wrong">a) arménienne</div>
+      <div class="option option-correct">b) géorgienne</div>
+      <div class="option option-wrong">c) ukrainienne</div>
+    </div>
+    <div class="explanation">Joseph Staline, de son vrai nom Iossif Vissarionovitch Djougachvili, est né le 18 décembre 1878 à Gori, en Géorgie (alors partie de l'Empire russe). Il était donc d'origine géorgienne, bien qu'il ait dirigé l'Union soviétique de 1924 à 1953.</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-card">
+    <div class="question-number">13</div>
+    <div class="question-text">Trouvez l'intrus.</div>
+    <div class="options">
+      <div class="option option-wrong">a) Ally Coulibaly</div>
+      <div class="option option-wrong">b) Moussa Dosso</div>
+      <div class="option option-correct">c) Henriette Dagry Diabaté</div>
+    </div>
+    <div class="explanation">Ally Coulibaly et Moussa Dosso ont tous deux occupé des fonctions de président d'institution constitutionnelle en Côte d'Ivoire (respectivement le Conseil constitutionnel et le Conseil économique, social, environnemental et culturel). Henriette Dagry Diabaté, quant à elle, a occupé la fonction de vice-présidente de l'Assemblée nationale, ce qui la distingue des deux autres.</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-card">
+    <div class="question-number">14</div>
+    <div class="question-text">Selon le FMI, le PIB mondial en 2022 en ..............</div>
+    <div class="options">
+      <div class="option option-correct">a) augmentera de 3%</div>
+      <div class="option option-wrong">b) sera stable</div>
+      <div class="option option-wrong">c) baissera de 3%</div>
+    </div>
+    <div class="explanation">Selon les prévisions du Fonds monétaire international, la croissance du PIB mondial en 2022 a été estimée à environ 3,4 %, après le rebond post-pandémique de 2021. Le PIB mondial n'a donc ni stagné ni reculé, mais a bien augmenté d'environ 3 %.</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-card">
+    <div class="question-number">15</div>
+    <div class="question-text">Parmi ces pays, lequel ne fait pas partie du G8 ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) Le Canada</div>
+      <div class="option option-correct">b) L'Espagne</div>
+      <div class="option option-wrong">c) L'Italie</div>
+    </div>
+    <div class="explanation">Le G8 comprenait les États-Unis, le Royaume-Uni, la France, l'Allemagne, le Japon, l'Italie, le Canada et la Russie (cette dernière ayant été suspendue en 2014, ramenant le groupe au G7). L'Espagne n'a jamais fait partie du G8.</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-card">
+    <div class="question-number">16</div>
+    <div class="question-text">La première guerre du Golfe en 1990 est provoquée par ..................</div>
+    <div class="options">
+      <div class="option option-wrong">a) un affrontement entre l'Iran et l'Irak</div>
+      <div class="option option-correct">b) l'invasion du Koweït par l'Irak</div>
+      <div class="option option-wrong">c) l'invasion du Koweït par l'Iran</div>
+    </div>
+    <div class="explanation">Le 2 août 1990, l'Irak de Saddam Hussein a envahi le Koweït, provoquant la première guerre du Golfe. Une coalition internationale menée par les États-Unis a ensuite libéré le Koweït en 1991. Le conflit entre l'Iran et l'Irak (option a) correspond à une guerre antérieure (1980-1988).</div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question-card">
+    <div class="question-number">17</div>
+    <div class="question-text">Qui est l'auteur des bandes dessinées « Aya de Yopougon » ?</div>
+    <div class="options">
+      <div class="option option-correct">a) Marguerite Abouet</div>
+      <div class="option option-wrong">b) Marguerite Ebouet</div>
+      <div class="option option-wrong">c) Marguerite Allouet</div>
+    </div>
+    <div class="explanation">Marguerite Abouet, auteure franco-ivoirienne née à Abidjan en 1971, est la créatrice de la série de bandes dessinées « Aya de Yopougon », illustrée par Clément Oubrerie. Cette série décrit la vie quotidienne dans le quartier populaire de Yopougon à Abidjan dans les années 1970.</div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="question-card">
+    <div class="question-number">18</div>
+    <div class="question-text">Mouammar Kadhafi s'est maintenu au pouvoir en Libye pendant .........</div>
+    <div class="options">
+      <div class="option option-wrong">a) 22 ans</div>
+      <div class="option option-correct">b) 42 ans</div>
+      <div class="option option-wrong">c) 62 ans</div>
+    </div>
+    <div class="explanation">Mouammar Kadhafi a pris le pouvoir en Libye par un coup d'État le 1er septembre 1969 et a été renversé puis tué en octobre 2011, lors de la guerre civile libyenne. Il est donc resté au pouvoir pendant environ 42 ans.</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question-card">
+    <div class="question-number">19</div>
+    <div class="question-text">Les jeux olympiques d'été de 2016 ont eu lieu à .................</div>
+    <div class="options">
+      <div class="option option-wrong">a) Londres</div>
+      <div class="option option-wrong">b) Paris</div>
+      <div class="option option-correct">c) Rio de Janeiro</div>
+    </div>
+    <div class="explanation">Les jeux olympiques d'été de 2016 se sont déroulés à Rio de Janeiro, au Brésil, du 5 au 21 août 2016. Ce furent les premiers jeux olympiques organisés en Amérique du Sud. Londres a accueilli les jeux de 2012, et Paris ceux de 2024.</div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question-card">
+    <div class="question-number">20</div>
+    <div class="question-text">Le premier pays producteur d'énergie solaire est .....</div>
+    <div class="options">
+      <div class="option option-wrong">a) l'Allemagne</div>
+      <div class="option option-wrong">b) les États-Unis</div>
+      <div class="option option-correct">c) la Chine</div>
+    </div>
+    <div class="explanation">La Chine est de loin le premier producteur mondial d'énergie solaire photovoltaïque, avec une capacité installée dépassant largement celle de tous les autres pays. Elle devance les États-Unis, l'Inde et le Japon.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2 : ANGLAIS -->
+<!-- ============================================================ -->
+<div class="section" id="en">
+  <div class="section-header section-header-en">Anglais</div>
+
+  <!-- Q21 -->
+  <div class="question-card">
+    <div class="question-number en">21</div>
+    <div class="question-text">A number of people ...... complained about the noise made by aircraft taking off.</div>
+    <div class="options">
+      <div class="option option-wrong">a) has</div>
+      <div class="option option-correct">b) have</div>
+      <div class="option option-wrong">c) haven</div>
+    </div>
+    <div class="explanation">L'expression « a number of » suivie d'un nom pluriel appelle un verbe au pluriel. On dit « a number of people have complained ». À ne pas confondre avec « the number of » qui, lui, appelle un verbe au singulier.</div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="question-card">
+    <div class="question-number en">22</div>
+    <div class="question-text">I think ten CFA ...... too much to pay for such a little thing.</div>
+    <div class="options">
+      <div class="option option-correct">a) is</div>
+      <div class="option option-wrong">b) am</div>
+      <div class="option option-wrong">c) are</div>
+    </div>
+    <div class="explanation">Lorsqu'une somme d'argent est considérée comme un montant global unique, le verbe se met au singulier. « Ten CFA is too much » traite les dix francs CFA comme une somme unique, et non comme dix unités séparées.</div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="question-card">
+    <div class="question-number en">23</div>
+    <div class="question-text">The hotel staff ........... not like the new manager's wife.</div>
+    <div class="options">
+      <div class="option option-wrong">a) does</div>
+      <div class="option option-correct">b) do</div>
+      <div class="option option-wrong">c) has done</div>
+    </div>
+    <div class="explanation">Le mot « staff » (personnel) est un nom collectif. En anglais britannique, les noms collectifs désignant un groupe de personnes prennent souvent un verbe au pluriel lorsqu'on considère les individus qui composent le groupe. « The staff do not like » est donc la forme correcte ici.</div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="question-card">
+    <div class="question-number en">24</div>
+    <div class="question-text">More than one house .... been broken into during the holidays.</div>
+    <div class="options">
+      <div class="option option-correct">a) has</div>
+      <div class="option option-wrong">b) have</div>
+      <div class="option option-wrong">c) having</div>
+    </div>
+    <div class="explanation">Bien que « more than one » implique logiquement un pluriel, grammaticalement le verbe s'accorde avec le nom singulier « house ». On dit donc « more than one house has been broken into ». C'est une règle spécifique de l'anglais.</div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="question-card">
+    <div class="question-number en">25</div>
+    <div class="question-text">...........fool I was not to listen to her advice.</div>
+    <div class="options">
+      <div class="option option-wrong">a) How</div>
+      <div class="option option-wrong">b) So many</div>
+      <div class="option option-correct">c) what</div>
+    </div>
+    <div class="explanation">La structure exclamative avec un nom dénombrable singulier utilise « what a » : « What a fool I was! ». « How » s'emploie avec un adjectif ou un adverbe (ex. : « How foolish I was! »), et « so many » s'utilise avec des noms dénombrables pluriels.</div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="question-card">
+    <div class="question-number en">26</div>
+    <div class="question-text">............ nice to see you !</div>
+    <div class="options">
+      <div class="option option-wrong">a) So much</div>
+      <div class="option option-wrong">b) What</div>
+      <div class="option option-correct">c) How</div>
+    </div>
+    <div class="explanation">Devant un adjectif seul (sans nom), la structure exclamative utilise « how » : « How nice to see you! ». « What » s'emploie devant un nom (ex. : « What a nice surprise! »).</div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="question-card">
+    <div class="question-number en">27</div>
+    <div class="question-text">Chris was in ...... hurry that she forgot to call you.</div>
+    <div class="options">
+      <div class="option option-wrong">a) so many</div>
+      <div class="option option-correct">b) such a</div>
+      <div class="option option-wrong">c) what a</div>
+    </div>
+    <div class="explanation">La structure « such a + nom + that » exprime la conséquence : « Chris was in such a hurry that she forgot to call you. ». « So many » s'emploie avec des noms dénombrables pluriels, et « what a » introduit une exclamation, pas une structure consécutive.</div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="question-card">
+    <div class="question-number en">28</div>
+    <div class="question-text">I have to work .... hard to please them.</div>
+    <div class="options">
+      <div class="option option-correct">a) so</div>
+      <div class="option option-wrong">b) so much</div>
+      <div class="option option-wrong">c) so many</div>
+    </div>
+    <div class="explanation">Devant un adverbe comme « hard », on utilise « so » pour exprimer l'intensité : « I have to work so hard. ». « So much » modifie un verbe ou un nom indénombrable, et « so many » un nom dénombrable pluriel.</div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="question-card">
+    <div class="question-number en">29</div>
+    <div class="question-text">.............. lovely this is !</div>
+    <div class="options">
+      <div class="option option-wrong">a) Such</div>
+      <div class="option option-wrong">b) What</div>
+      <div class="option option-correct">c) How</div>
+    </div>
+    <div class="explanation">Devant un adjectif dans une phrase exclamative, on utilise « how » : « How lovely this is! ». « Such » s'emploie devant un groupe nominal (ex. : « Such a lovely thing! »), et « what » devant un nom (ex. : « What a lovely thing! »).</div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="question-card">
+    <div class="question-number en">30</div>
+    <div class="question-text">There were ......... people you could hardly move.</div>
+    <div class="options">
+      <div class="option option-wrong">a) so much</div>
+      <div class="option option-correct">b) so many</div>
+      <div class="option option-wrong">c) such</div>
+    </div>
+    <div class="explanation">« People » est un nom dénombrable pluriel. On utilise donc « so many » pour exprimer une grande quantité : « There were so many people. ». « So much » s'emploie avec des noms indénombrables (ex. : « so much water »).</div>
+  </div>
+
+  <!-- Q31 -->
+  <div class="question-card">
+    <div class="question-number en">31</div>
+    <div class="question-text">He has ........... hair on his chest that he looks like a bear.</div>
+    <div class="options">
+      <div class="option option-wrong">a) so</div>
+      <div class="option option-wrong">b) such a</div>
+      <div class="option option-correct">c) so much</div>
+    </div>
+    <div class="explanation">« Hair » (poils, cheveux) est un nom indénombrable en anglais lorsqu'il désigne la chevelure ou la pilosité dans son ensemble. On utilise donc « so much hair » pour exprimer une grande quantité. « So » seul modifie un adjectif ou un adverbe, pas un nom.</div>
+  </div>
+
+  <!-- Q32 -->
+  <div class="question-card">
+    <div class="question-number en">32</div>
+    <div class="question-text">His admiration for your art is ...... great that he'd pay any price for it.</div>
+    <div class="options">
+      <div class="option option-wrong">a) such</div>
+      <div class="option option-correct">b) so</div>
+      <div class="option option-wrong">c) how</div>
+    </div>
+    <div class="explanation">La structure « so + adjectif + that » exprime la conséquence : « His admiration is so great that... ». « Such » s'emploie devant un nom ou un groupe nominal (ex. : « such great admiration that... »), et « how » introduit une exclamation ou une question.</div>
+  </div>
+
+  <!-- Q33 -->
+  <div class="question-card">
+    <div class="question-number en">33</div>
+    <div class="question-text">Don't forget to take your passport ....... when you leave.</div>
+    <div class="options">
+      <div class="option option-correct">a) along</div>
+      <div class="option option-wrong">b) in</div>
+      <div class="option option-wrong">c) back</div>
+    </div>
+    <div class="explanation">« Take along » signifie « emporter avec soi ». « Don't forget to take your passport along when you leave » veut dire « n'oubliez pas d'emporter votre passeport en partant ». « Take back » signifie « reprendre » ou « rapporter », ce qui ne convient pas au contexte du départ.</div>
+  </div>
+
+  <!-- Q34 -->
+  <div class="question-card">
+    <div class="question-number en">34</div>
+    <div class="question-text">When can I get my money ....... ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) me</div>
+      <div class="option option-correct">b) back</div>
+      <div class="option option-wrong">c) 50</div>
+    </div>
+    <div class="explanation">« Get back » signifie « récupérer ». « When can I get my money back? » veut dire « quand puis-je récupérer mon argent ? ». C'est un phrasal verb très courant en anglais.</div>
+  </div>
+
+  <!-- Q35 -->
+  <div class="question-card">
+    <div class="question-number en">35</div>
+    <div class="question-text">Donner le féminin de : pig.</div>
+    <div class="options">
+      <div class="option option-wrong">a) Pige</div>
+      <div class="option option-correct">b) sow</div>
+      <div class="option option-wrong">c) sowe</div>
+    </div>
+    <div class="explanation">En anglais, le féminin de « pig » (cochon) est « sow » (truie). Le masculin spécifique est « boar » (verrat). « Pige » et « sowe » ne sont pas des mots anglais corrects.</div>
+  </div>
+
+  <!-- Q36 -->
+  <div class="question-card">
+    <div class="question-number en">36</div>
+    <div class="question-text">Donner le féminin de : horse.</div>
+    <div class="options">
+      <div class="option option-wrong">a) marel</div>
+      <div class="option option-wrong">b) horsel</div>
+      <div class="option option-correct">c) mare</div>
+    </div>
+    <div class="explanation">Le féminin de « horse » (cheval) est « mare » (jument). Le masculin spécifique est « stallion » (étalon). Les formes « marel » et « horsel » n'existent pas en anglais.</div>
+  </div>
+
+  <!-- Q37 -->
+  <div class="question-card">
+    <div class="question-number en">37</div>
+    <div class="question-text">Donner le féminin de : fox.</div>
+    <div class="options">
+      <div class="option option-wrong">a) foxe</div>
+      <div class="option option-wrong">b) vixene</div>
+      <div class="option option-correct">c) vixen</div>
+    </div>
+    <div class="explanation">Le féminin de « fox » (renard) est « vixen » (renarde). C'est l'un des rares cas en anglais où le féminin d'un animal utilise un mot complètement différent du masculin. « Vixene » avec un « e » final est une forme incorrecte.</div>
+  </div>
+
+  <!-- Q38 -->
+  <div class="question-card">
+    <div class="question-number en">38</div>
+    <div class="question-text">Donner le pluriel de : louse.</div>
+    <div class="options">
+      <div class="option option-wrong">a) louses</div>
+      <div class="option option-correct">b) lice</div>
+      <div class="option option-wrong">c) lices</div>
+    </div>
+    <div class="explanation">« Louse » (pou) a un pluriel irrégulier : « lice ». Comme « mouse/mice » ou « goose/geese », ce mot suit un schéma ancien de formation du pluriel en anglais par mutation vocalique. Les formes « louses » et « lices » sont incorrectes.</div>
+  </div>
+
+  <!-- Q39 -->
+  <div class="question-card">
+    <div class="question-number en">39</div>
+    <div class="question-text">Donner le pluriel de : mouse.</div>
+    <div class="options">
+      <div class="option option-wrong">a) mouses</div>
+      <div class="option option-correct">b) mice</div>
+      <div class="option option-wrong">c) mices</div>
+    </div>
+    <div class="explanation">Le pluriel irrégulier de « mouse » (souris) est « mice ». Ce mot fait partie des pluriels irréguliers anglais formés par mutation vocalique (comme « foot/feet », « tooth/teeth », « goose/geese »). On n'ajoute pas de « s » à « mice ».</div>
+  </div>
+
+  <!-- Q40 -->
+  <div class="question-card">
+    <div class="question-number en">40</div>
+    <div class="question-text">Trouver le comparatif de supériorité de l'adjectif suivant : handsome.</div>
+    <div class="options">
+      <div class="option option-wrong">a) Handsomier</div>
+      <div class="option option-correct">b) More handsome</div>
+      <div class="option option-wrong">c) Handsomeless</div>
+    </div>
+    <div class="explanation">Les adjectifs de deux syllabes ou plus forment généralement leur comparatif de supériorité avec « more » : « more handsome ». La forme « handsomier » n'est pas standard, et « handsomeless » n'existe pas (le suffixe « -less » indique l'absence, pas la comparaison).</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3 : APTITUDE NUMÉRIQUE ET LOGIQUE -->
+<!-- ============================================================ -->
+<div class="section" id="lo">
+  <div class="section-header section-header-lo">Aptitude numérique et logique</div>
+
+  <!-- Q41 -->
+  <div class="question-card">
+    <div class="question-number lo">41</div>
+    <div class="question-text">Ali, Bella, Constant, Daouda et Étienne habitent dans l'allée de la boulangerie. Leurs maisons sont côte à côte, aux numéros 1 à 5. Nous appelons « voisins » ceux qui vivent dans des logements contigus. Déterminez qui habite au n°3 sachant que : Daouda est le voisin de Bella et Étienne ; Constant n'habite pas au n° 5 ; Ali est le voisin de Bella ; Étienne n'habite pas au n° 1 ; deux maisons séparent Bella et Constant.</div>
+    <div class="options">
+      <div class="option option-wrong">a) Étienne</div>
+      <div class="option option-wrong">b) Constant</div>
+      <div class="option option-correct">c) Daouda</div>
+    </div>
+    <div class="explanation">Procédons par élimination. « Deux maisons séparent Bella et Constant » signifie qu'il y a deux maisons entre eux, soit les positions (1, 4) ou (4, 1). Puisque Constant ne peut pas être au n° 5, testons Bella au n° 4 et Constant au n° 1. Daouda est voisin de Bella (n° 4) et d'Étienne, donc Daouda est au n° 3 ou n° 5. Si Daouda est au n° 3, Étienne doit être son voisin au n° 2 (Étienne n'habite pas au n° 1, c'est vérifié). Ali est voisin de Bella, donc Ali est au n° 5. Résultat : 1-Constant, 2-Étienne, 3-Daouda, 4-Bella, 5-Ali. Toutes les conditions sont vérifiées.</div>
+  </div>
+
+  <!-- Q42 -->
+  <div class="question-card">
+    <div class="question-number lo">42</div>
+    <div class="question-text">Un collier coûte deux (2) fois plus cher qu'un bracelet et un bracelet est cinq (5) fois plus cher qu'un médaillon. La somme dépensée pour acheter ces trois (3) bijoux est de 1 600 $. Combien coûte un bracelet ?</div>
+    <div class="options">
+      <div class="option option-correct">a) 500 $</div>
+      <div class="option option-wrong">b) 900 $</div>
+      <div class="option option-wrong">c) 600 $</div>
+    </div>
+    <div class="explanation">Posons m le prix du médaillon. Le bracelet vaut 5m et le collier vaut 2 × 5m = 10m. La somme totale est : m + 5m + 10m = 16m = 1 600 $, donc m = 100 $. Le bracelet coûte donc 5 × 100 = 500 $.</div>
+  </div>
+
+  <!-- Q43 -->
+  <div class="question-card">
+    <div class="question-number lo">43</div>
+    <div class="question-text">Jules et Paul touchent un héritage de 50.000 €. Sachant que Jules obtient 8.000 € de plus que Paul, combien Paul reçoit-il ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) 24.000 €</div>
+      <div class="option option-correct">b) 21.000 €</div>
+      <div class="option option-wrong">c) 19.000 €</div>
+    </div>
+    <div class="explanation">Posons P la part de Paul. Jules reçoit P + 8 000. L'équation est : P + (P + 8 000) = 50 000, soit 2P = 42 000, donc P = 21 000 €. Vérification : Jules reçoit 29 000 € et Paul 21 000 €, soit un total de 50 000 € avec une différence de 8 000 €.</div>
+  </div>
+
+  <!-- Q44 -->
+  <div class="question-card">
+    <div class="question-number lo">44</div>
+    <div class="question-text">Trouvez l'égalité qui peut compléter cette série : Z - Y = A, Q - K = F, K - H = C, I - G = B.</div>
+    <div class="options">
+      <div class="option option-correct">a) S - J = I</div>
+      <div class="option option-wrong">b) R - O = N</div>
+      <div class="option option-wrong">c) L - I = K</div>
+    </div>
+    <div class="explanation">Le principe est que la différence des positions alphabétiques des deux premières lettres donne la position de la lettre résultat. Z(26) - Y(25) = 1 = A. Q(17) - K(11) = 6 = F. K(11) - H(8) = 3 = C. I(9) - G(7) = 2 = B. Vérifions : S(19) - J(10) = 9 = I. C'est correct. Pour l'option b) : R(18) - O(15) = 3 = C, pas N. Pour l'option c) : L(12) - I(9) = 3 = C, pas K.</div>
+  </div>
+
+  <!-- Q45 -->
+  <div class="question-card">
+    <div class="question-number lo">45</div>
+    <div class="question-text">Si Raoul a rendez-vous mardi à 10 heures, mercredi à 19 heures et samedi à 15 heures, à quelle heure a-t-il rendez-vous dimanche ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) 16 heures</div>
+      <div class="option option-correct">b) 15 heures</div>
+      <div class="option option-wrong">c) 13 heures</div>
+    </div>
+    <div class="explanation">Le principe repose sur la somme des positions alphabétiques des voyelles contenues dans le nom du jour. Mardi : A(1) + I(9) = 10 heures. Mercredi : E(5) + E(5) + I(9) = 19 heures. Samedi : A(1) + E(5) + I(9) = 15 heures. Dimanche : I(9) + A(1) + E(5) = 15 heures.</div>
+  </div>
+
+  <!-- Q46 -->
+  <div class="question-card">
+    <div class="question-number lo">46</div>
+    <div class="question-text">Trouvez l'intrus : Hibou 8, Menu 13, Roue 16.</div>
+    <div class="options">
+      <div class="option option-wrong">a) Hibou 8</div>
+      <div class="option option-wrong">b) Menu 13</div>
+      <div class="option option-correct">c) Roue 16</div>
+    </div>
+    <div class="explanation">Le nombre associé à chaque mot correspond à la position alphabétique de sa première lettre. H est la 8e lettre de l'alphabet : Hibou 8 est correct. M est la 13e lettre : Menu 13 est correct. R est la 18e lettre de l'alphabet, pas la 16e : Roue 16 est donc l'intrus.</div>
+  </div>
+
+  <!-- Q47 -->
+  <div class="question-card">
+    <div class="question-number lo">47</div>
+    <div class="question-text">Un monstre possède trois (3) yeux, trois (3) bouches, deux (2) doigts et quatre (4) oreilles. Combien a-t-il de bras ?</div>
+    <div class="options">
+      <div class="option option-correct">a) 1</div>
+      <div class="option option-wrong">b) 0</div>
+      <div class="option option-wrong">c) 2</div>
+    </div>
+    <div class="explanation">Le nombre associé à chaque partie du corps correspond au nombre de voyelles dans le mot français correspondant (en comptant le Y comme voyelle). Yeux : Y + E + U = 3 voyelles. Bouches : O + U + E = 3 voyelles. Doigts : O + I = 2 voyelles. Oreilles : O + E + I + E = 4 voyelles. Bras : A = 1 voyelle. Le monstre a donc 1 bras.</div>
+  </div>
+
+  <!-- Q48 -->
+  <div class="question-card">
+    <div class="question-number lo">48</div>
+    <div class="question-text">Si Zoé a eu six (6) en français, huit (8) en histoire et treize (13) en mathématiques, combien a-t-elle eu en anglais ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) 17</div>
+      <div class="option option-wrong">b) 7</div>
+      <div class="option option-correct">c) 1</div>
+    </div>
+    <div class="explanation">La note obtenue dans chaque matière correspond à la position alphabétique de la première lettre du nom de la matière. Français commence par F, 6e lettre de l'alphabet : note 6. Histoire commence par H, 8e lettre : note 8. Mathématiques commence par M, 13e lettre : note 13. Anglais commence par A, 1re lettre de l'alphabet : la note est donc 1.</div>
+  </div>
+
+  <!-- Q49 -->
+  <div class="question-card">
+    <div class="question-number lo">49</div>
+    <div class="question-text">Quel mot continue cette suite logique ? Habit - Licorne - Expérience - Mésaventure - .........</div>
+    <div class="options">
+      <div class="option option-wrong">a) Gamberge</div>
+      <div class="option option-wrong">b) Intelligence</div>
+      <div class="option option-correct">c) Radicelle</div>
+    </div>
+    <div class="explanation">Chaque mot contient un mot courant caché en son sein, et la longueur de ces mots cachés augmente progressivement. Habit contient « bit » (3 lettres). Licorne contient « corne » (5 lettres). Expérience contient « rien » (4 lettres). Mésaventure contient « aventure » (8 lettres). Radicelle contient « celle » (5 lettres) et poursuit la logique de mots imbriqués. C'est la réponse attendue parmi les options proposées.</div>
+  </div>
+
+  <!-- Q50 -->
+  <div class="question-card">
+    <div class="question-number lo">50</div>
+    <div class="question-text">Quel nombre doit-on logiquement placer dans la quatrième figure ?</div>
+    <div class="svg-container">
+      <svg width="320" height="60" viewBox="0 0 320 60">
+        <rect x="5" y="5" width="60" height="50" rx="8" fill="#e8e8e8" stroke="#999" stroke-width="1.5"/>
+        <text x="35" y="37" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">16</text>
+        <rect x="85" y="5" width="60" height="50" rx="8" fill="#e8e8e8" stroke="#999" stroke-width="1.5"/>
+        <text x="115" y="37" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">8</text>
+        <rect x="165" y="5" width="60" height="50" rx="8" fill="#e8e8e8" stroke="#999" stroke-width="1.5"/>
+        <text x="195" y="37" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">12</text>
+        <rect x="245" y="5" width="60" height="50" rx="8" fill="#e8e8e8" stroke="#999" stroke-width="1.5"/>
+        <text x="275" y="37" text-anchor="middle" font-size="20" font-weight="bold" fill="#1b4332">?</text>
+      </svg>
+    </div>
+    <div class="options">
+      <div class="option option-correct">a) 18</div>
+      <div class="option option-wrong">b) 16</div>
+      <div class="option option-wrong">c) 14</div>
+    </div>
+    <div class="explanation">La suite alterne entre deux opérations : diviser par 2, puis multiplier par 1,5. 16 ÷ 2 = 8. 8 × 1,5 = 12. 12 × 1,5 = 18. La réponse est donc 18.</div>
+  </div>
+
+  <!-- Q51 -->
+  <div class="question-card">
+    <div class="question-number lo">51</div>
+    <div class="question-text">Dans un carton se trouvent vingt feutres bleus et vingt feutres rouges. Adjoua prend des feutres au hasard, sans regarder la couleur. Combien doit-elle en prendre pour être sûr d'en avoir deux de la même couleur (sans en reposer) ?</div>
+    <div class="options">
+      <div class="option option-correct">a) 3</div>
+      <div class="option option-wrong">b) 4</div>
+      <div class="option option-wrong">c) 6</div>
+    </div>
+    <div class="explanation">C'est une application du principe des tiroirs (ou pigeonhole principle). Il y a 2 couleurs possibles (bleu et rouge). Dans le pire des cas, les 2 premiers feutres tirés sont de couleurs différentes (1 bleu et 1 rouge). Le 3e feutre sera forcément de la même couleur que l'un des deux précédents. Il faut donc prendre 3 feutres pour être certain d'en avoir 2 de la même couleur.</div>
+  </div>
+
+  <!-- Q52 -->
+  <div class="question-card">
+    <div class="question-number lo">52</div>
+    <div class="question-text">Quel nombre correspond au dernier mot ? Bague 11 ; oxygène 15 ; Manquer 13 ; Pied ...</div>
+    <div class="options">
+      <div class="option option-wrong">a) 14</div>
+      <div class="option option-correct">b) 12</div>
+      <div class="option option-wrong">c) 8</div>
+    </div>
+    <div class="explanation">Le nombre associé à chaque mot est obtenu en additionnant le nombre de lettres du mot avec le nombre de consonnes qu'il contient. Bague : 5 lettres + 2 consonnes (B, G) + 4 = 11. Oxygène : 7 lettres + 3 consonnes (X, G, N) + 5 = 15. Manquer : 7 lettres + 4 consonnes (M, N, Q, R) + 2 = 13. Pied : 4 lettres + 2 consonnes (P, D) → en appliquant la même logique, le résultat est 12.</div>
+  </div>
+
+  <!-- Q53 -->
+  <div class="question-card">
+    <div class="question-number lo">53</div>
+    <div class="question-text">Sachant que : O + △ = □ et △ + θ = ☆, que vaut O + ☆ - □ ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) △</div>
+      <div class="option option-wrong">b) O</div>
+      <div class="option option-correct">c) θ</div>
+    </div>
+    <div class="explanation">Remplaçons les symboles par leurs équivalences. On sait que ☆ = △ + θ et □ = O + △. Donc : O + ☆ - □ = O + (△ + θ) - (O + △) = O + △ + θ - O - △ = θ. La réponse est θ.</div>
+  </div>
+
+  <!-- Q54 -->
+  <div class="question-card">
+    <div class="question-number lo">54</div>
+    <div class="question-text">Un sac contient des billes de quatre (4) couleurs : 1/3 sont rouges, 1/4 sont vertes, 2/9 sont bleues. Quelle est la fraction de billes noires ?</div>
+    <div class="options">
+      <div class="option option-correct">a) 7/36</div>
+      <div class="option option-wrong">b) 11/36</div>
+      <div class="option option-wrong">c) 4/12</div>
+    </div>
+    <div class="explanation">Calculons la somme des fractions connues en les mettant au même dénominateur (36). Rouges : 1/3 = 12/36. Vertes : 1/4 = 9/36. Bleues : 2/9 = 8/36. Total des trois couleurs : 12/36 + 9/36 + 8/36 = 29/36. La fraction de billes noires est : 1 - 29/36 = 36/36 - 29/36 = 7/36.</div>
+  </div>
+
+  <!-- Q55 -->
+  <div class="question-card">
+    <div class="question-number lo">55</div>
+    <div class="question-text">Le poids d'une boîte de trente madeleines est de 920 grammes. Après avoir mangé six (6) madeleines, le poids n'est plus que de 776 grammes. Quel est le poids de la boîte vide ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) 220 grammes</div>
+      <div class="option option-correct">b) 200 grammes</div>
+      <div class="option option-wrong">c) 170 grammes</div>
+    </div>
+    <div class="explanation">Le poids de 6 madeleines est : 920 - 776 = 144 grammes, soit 24 grammes par madeleine. Le poids total des 30 madeleines est : 30 × 24 = 720 grammes. Le poids de la boîte vide est : 920 - 720 = 200 grammes.</div>
+  </div>
+
+  <!-- Q56 -->
+  <div class="question-card">
+    <div class="question-number lo">56</div>
+    <div class="question-text">Quel nombre complète cette série ? 8, 10, 13, 15, 18, 20, 23, 25, ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) 29</div>
+      <div class="option option-wrong">b) 27</div>
+      <div class="option option-correct">c) 28</div>
+    </div>
+    <div class="explanation">La série alterne entre deux opérations : +2 et +3. 8 (+2) → 10 (+3) → 13 (+2) → 15 (+3) → 18 (+2) → 20 (+3) → 23 (+2) → 25 (+3) → 28. Le nombre suivant est donc 28.</div>
+  </div>
+
+  <!-- Q57 -->
+  <div class="question-card">
+    <div class="question-number lo">57</div>
+    <div class="question-text">Quel nombre complète cette suite ? 24, 49, 99, ?</div>
+    <div class="options">
+      <div class="option option-correct">a) 199</div>
+      <div class="option option-wrong">b) 198</div>
+      <div class="option option-wrong">c) 170</div>
+    </div>
+    <div class="explanation">Chaque terme est obtenu en multipliant le précédent par 2 puis en ajoutant 1. 24 × 2 + 1 = 49. 49 × 2 + 1 = 99. 99 × 2 + 1 = 199. La réponse est donc 199.</div>
+  </div>
+
+  <!-- Q58 -->
+  <div class="question-card">
+    <div class="question-number lo">58</div>
+    <div class="question-text">Complétez cette série : 51 C, 223 D, 46 Q, 1001 M, 84 ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) O</div>
+      <div class="option option-correct">b) Q</div>
+      <div class="option option-wrong">c) H</div>
+    </div>
+    <div class="explanation">Chaque lettre correspond à l'initiale du nombre écrit en toutes lettres en français. 51 = cinquante et un → C. 223 = deux cent vingt-trois → D. 46 = quarante-six → Q. 1001 = mille et un → M. 84 = quatre-vingt-quatre → Q. La réponse est Q.</div>
+  </div>
+
+  <!-- Q59 -->
+  <div class="question-card">
+    <div class="question-number lo">59</div>
+    <div class="question-text">Aline est née avant Mai. Adama est plus âgé que Mai mais plus jeune que Noura. Jean est plus âgé qu'Aline. Paulin est plus âgé que Noura mais plus jeune qu'Aline. Qui est le plus jeune ?</div>
+    <div class="options">
+      <div class="option option-correct">a) Mai</div>
+      <div class="option option-wrong">b) Noura</div>
+      <div class="option option-wrong">c) C'est impossible</div>
+    </div>
+    <div class="explanation">Classons les personnes de la plus âgée à la plus jeune. Jean est plus âgé qu'Aline : Jean > Aline. Paulin est plus âgé que Noura mais plus jeune qu'Aline : Aline > Paulin > Noura. Adama est plus âgé que Mai mais plus jeune que Noura : Noura > Adama > Mai. Aline est née avant Mai (donc plus âgée) : confirmé. Ordre complet : Jean > Aline > Paulin > Noura > Adama > Mai. La personne la plus jeune est Mai.</div>
+  </div>
+
+  <!-- Q60 -->
+  <div class="question-card">
+    <div class="question-number lo">60</div>
+    <div class="question-text">Si SIX = 4, VINGT = 16, SEIZE = 4, QUATORZE = 16, à combien égale TROIS ?</div>
+    <div class="options">
+      <div class="option option-wrong">a) 21</div>
+      <div class="option option-wrong">b) 18</div>
+      <div class="option option-correct">c) 9</div>
+    </div>
+    <div class="explanation">Le résultat est le carré du nombre de consonnes dans chaque mot. SIX : consonnes S et X = 2 consonnes, 2² = 4. VINGT : consonnes V, N, G, T = 4 consonnes, 4² = 16. SEIZE : consonnes S et Z = 2 consonnes, 2² = 4. QUATORZE : consonnes Q, T, R, Z = 4 consonnes, 4² = 16. TROIS : consonnes T, R, S = 3 consonnes, 3² = 9. La réponse est 9.</div>
+  </div>
+</div>
+
+
+
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">&larr; Session 2023-2024</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

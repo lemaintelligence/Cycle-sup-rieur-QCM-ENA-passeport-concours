@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction QCM ENA — Cycle supérieur — Session 2016-2017</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #1b4332;
+  --accent-light: #2d6a4f;
+  --correct: #14532d;
+  --correct-bg: #dcfce7;
+  --correct-border: #86efac;
+  --wrong-bg: #fef2f2;
+  --wrong-border: #fca5a5;
+  --border: #e5e2dd;
+  --section-cg: #1b4332;
+  --section-av: #1b4332;
+  --section-en: #1e3a5f;
+  --section-an: #5b2145;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #1e3a5f 100%);
+  border-radius: 12px;
+  color: white;
+}
+
+.header h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.header .subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.header .meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.header .meta span {
+  background: rgba(255,255,255,0.15);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: #92400e;
+  line-height: 1.6;
+}
+
+.disclaimer strong {
+  color: #b45309;
+}
+
+/* TOC */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.toc h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.toc ul { list-style: none; }
+
+.toc li { padding: 0.3rem 0; }
+
+.toc a {
+  color: var(--accent-light);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.toc a:hover { text-decoration: underline; }
+
+/* Answer grid */
+.grid-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.grid-section h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+
+.answer-grid .cell {
+  text-align: center;
+  padding: 0.35rem 0.2rem;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.answer-grid .cell-header {
+  background: #e5e7eb;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.answer-grid .cell-answer {
+  background: var(--correct-bg);
+  color: var(--correct);
+  border: 1px solid var(--correct-border);
+}
+
+.answer-grid .cell-missing {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border: 1px dashed #d1d5db;
+  font-size: 0.7rem;
+}
+
+/* Section */
+.section {
+  margin-bottom: 3rem;
+}
+
+.section-header {
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  color: white;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.section-header.cg { background: var(--section-cg); }
+.section-header.av { background: var(--section-cg); }
+.section-header.en { background: var(--section-en); }
+.section-header.an { background: var(--section-an); }
+
+/* Question block */
+.question-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.q-number {
+  background: var(--accent);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.q-text {
+  font-weight: 600;
+  font-size: 1rem;
+  padding-top: 0.2rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.option {
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  background: white;
+}
+
+.option.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct-border);
+  font-weight: 600;
+  color: var(--correct);
+}
+
+.option.correct::before {
+  content: "\2713  ";
+  font-weight: 700;
+}
+
+.option.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-border);
+  opacity: 0.7;
+}
+
+.explanation {
+  background: #f0fdf4;
+  border-left: 3px solid var(--correct-border);
+  padding: 0.8rem 1rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.92rem;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.explanation strong {
+  color: var(--correct);
+}
+
+/* Missing questions */
+.missing-block {
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.5rem; }
+  .container { padding: 1rem; }
+  .header .meta { flex-direction: column; gap: 0.5rem; }
+  .answer-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Correction QCM — Concours direct d'entr&#233;e &#224; l'ENA</h1>
+  <div class="subtitle">Cycle sup&#233;rieur — Ann&#233;e 2016-2017 (session de juillet 2016)</div>
+  <div class="meta">
+    <span>70 questions</span>
+    <span>4 &#233;preuves</span>
+    <span>Dur&#233;e : selon &#233;preuve</span>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <strong>Avertissement :</strong> les corrections propos&#233;es dans ce document le sont &#224; titre indicatif et ne constituent pas des r&#233;ponses officielles. Certaines r&#233;ponses ou explications peuvent &#234;tre contest&#233;es ou faire l'objet d'interpr&#233;tations diff&#233;rentes. Nous invitons les candidats &#224; croiser ces informations avec d'autres sources fiables et &#224; exercer leur esprit critique.
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <ul>
+    <li><a href="#cg">1. Culture g&#233;n&#233;rale (questions 1 &#224; 20)</a></li>
+    <li><a href="#av">2. Aptitude verbale (questions 21 &#224; 40)</a></li>
+    <li><a href="#en">3. Anglais (questions 41 &#224; 60)</a></li>
+    <li><a href="#an">4. Aptitude num&#233;rique (questions 61 &#224; 70)</a></li>
+  </ul>
+</div>
+
+<!-- ANSWER GRID -->
+<div class="grid-section">
+  <h2>Grille de r&#233;ponses rapides</h2>
+  <div class="answer-grid">
+    <div class="cell cell-header">1</div><div class="cell cell-header">2</div><div class="cell cell-header">3</div><div class="cell cell-header">4</div><div class="cell cell-header">5</div><div class="cell cell-header">6</div><div class="cell cell-header">7</div><div class="cell cell-header">8</div><div class="cell cell-header">9</div><div class="cell cell-header">10</div>
+    <div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">a</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">a</div>
+    <div class="cell cell-header">11</div><div class="cell cell-header">12</div><div class="cell cell-header">13</div><div class="cell cell-header">14</div><div class="cell cell-header">15</div><div class="cell cell-header">16</div><div class="cell cell-header">17</div><div class="cell cell-header">18</div><div class="cell cell-header">19</div><div class="cell cell-header">20</div>
+    <div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">a</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">a</div>
+    <div class="cell cell-header">21</div><div class="cell cell-header">22</div><div class="cell cell-header">23</div><div class="cell cell-header">24</div><div class="cell cell-header">25</div><div class="cell cell-header">26</div><div class="cell cell-header">27</div><div class="cell cell-header">28</div><div class="cell cell-header">29</div><div class="cell cell-header">30</div>
+    <div class="cell cell-answer">a</div><div class="cell cell-answer">d</div><div class="cell cell-answer">d</div><div class="cell cell-answer">d</div><div class="cell cell-answer">d</div><div class="cell cell-answer">d</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div>
+    <div class="cell cell-header">31</div><div class="cell cell-header">32</div><div class="cell cell-header">33</div><div class="cell cell-header">34</div><div class="cell cell-header">35</div><div class="cell cell-header">36</div><div class="cell cell-header">37</div><div class="cell cell-header">38</div><div class="cell cell-header">39</div><div class="cell cell-header">40</div>
+    <div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-missing">--</div><div class="cell cell-answer">d</div><div class="cell cell-answer">b</div><div class="cell cell-answer">d</div>
+    <div class="cell cell-header">41</div><div class="cell cell-header">42</div><div class="cell cell-header">43</div><div class="cell cell-header">44</div><div class="cell cell-header">45</div><div class="cell cell-header">46</div><div class="cell cell-header">47</div><div class="cell cell-header">48</div><div class="cell cell-header">49</div><div class="cell cell-header">50</div>
+    <div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">a</div><div class="cell cell-answer">b</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">b</div><div class="cell cell-answer">b</div>
+    <div class="cell cell-header">51</div><div class="cell cell-header">52</div><div class="cell cell-header">53</div><div class="cell cell-header">54</div><div class="cell cell-header">55</div><div class="cell cell-header">56</div><div class="cell cell-header">57</div><div class="cell cell-header">58</div><div class="cell cell-header">59</div><div class="cell cell-header">60</div>
+    <div class="cell cell-answer">b</div><div class="cell cell-answer">a</div><div class="cell cell-answer">b</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">a</div><div class="cell cell-answer">d</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div>
+    <div class="cell cell-header">61</div><div class="cell cell-header">62</div><div class="cell cell-header">63</div><div class="cell cell-header">64</div><div class="cell cell-header">65</div><div class="cell cell-header">66</div><div class="cell cell-header">67</div><div class="cell cell-header">68</div><div class="cell cell-header">69</div><div class="cell cell-header">70</div>
+    <div class="cell cell-answer">d</div><div class="cell cell-answer">a</div><div class="cell cell-answer">a</div><div class="cell cell-answer">a</div><div class="cell cell-answer">d</div><div class="cell cell-answer">b</div><div class="cell cell-answer">c</div><div class="cell cell-answer">b</div><div class="cell cell-answer">a</div><div class="cell cell-answer">b</div>
+  </div>
+</div>
+
+<!-- ===================== CULTURE GENERALE ===================== -->
+<div class="section" id="cg">
+<div class="section-header cg">1. Culture g&#233;n&#233;rale (questions 1 &#224; 20)</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">1</span><span class="q-text">Comment s'appelait le premier homme ayant march&#233; sur la lune ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Lance Armstrong.</div>
+    <div class="option correct">b) Neil Armstrong.</div>
+    <div class="option wrong">c) Louis Armstrong.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> Neil Armstrong est le premier homme &#224; avoir march&#233; sur la lune le 20 juillet 1969, lors de la mission Apollo 11. Lance Armstrong est un cycliste am&#233;ricain et Louis Armstrong &#233;tait un c&#233;l&#232;bre musicien de jazz.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">2</span><span class="q-text">Dans quel pays la "Tour de Pise" se trouve-t-elle ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) France.</div>
+    <div class="option wrong">b) Espagne.</div>
+    <div class="option correct">c) Italie.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la tour de Pise est un campanile situ&#233; dans la ville de Pise, en Italie. Elle est c&#233;l&#232;bre pour son inclinaison caus&#233;e par un affaissement du sol lors de sa construction au XIIe si&#232;cle.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">3</span><span class="q-text">En quelle ann&#233;e l'&#201;cole nationale d'administration de C&#244;te d'Ivoire a-t-elle &#233;t&#233; cr&#233;&#233;e ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 1960.</div>
+    <div class="option correct">b) 1962.</div>
+    <div class="option wrong">c) 1964.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> l'&#201;cole nationale d'administration (ENA) de C&#244;te d'Ivoire a &#233;t&#233; cr&#233;&#233;e en 1962, soit deux ans apr&#232;s l'ind&#233;pendance du pays. Elle forme les cadres de l'administration publique ivoirienne.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">4</span><span class="q-text">O&#249; et quand a eu lieu le congr&#232;s de cr&#233;ation du Rassemblement d&#233;mocratique africain (RDA) ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Dakar en 1926.</div>
+    <div class="option wrong">b) Abidjan en 1936.</div>
+    <div class="option correct">c) Bamako en 1946.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le Rassemblement d&#233;mocratique africain (RDA) a &#233;t&#233; fond&#233; lors du congr&#232;s de Bamako (Mali actuel) du 18 au 21 octobre 1946. Ce mouvement politique panafricain a jou&#233; un r&#244;le majeur dans les luttes pour l'ind&#233;pendance en Afrique francophone.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">5</span><span class="q-text">Une maladie nosocomiale est une infection qui se contracte dans :</span></div>
+  <div class="options">
+    <div class="option wrong">a) Une d&#233;charge.</div>
+    <div class="option wrong">b) Un march&#233;.</div>
+    <div class="option correct">c) Un centre de sant&#233;.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> une maladie nosocomiale (du grec nosos, maladie, et komein, soigner) est une infection contract&#233;e dans un &#233;tablissement de sant&#233; (h&#244;pital, clinique), au moins 48 heures apr&#232;s l'admission du patient.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">6</span><span class="q-text">La guerre du Biafra s'est d&#233;roul&#233;e du :</span></div>
+  <div class="options">
+    <div class="option wrong">a) 6 juillet 1965 au 15 janvier 1968.</div>
+    <div class="option correct">b) 6 juillet 1967 au 15 janvier 1970.</div>
+    <div class="option wrong">c) 6 juillet 1969 au 15 janvier 1972.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la guerre du Biafra est un conflit civil qui a oppos&#233; le gouvernement f&#233;d&#233;ral du Nigeria &#224; la r&#233;publique s&#233;cessionniste du Biafra, du 6 juillet 1967 au 15 janvier 1970. Ce conflit a caus&#233; une famine massive et la mort de plus d'un million de personnes.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">7</span><span class="q-text">Qui &#233;tait l'adversaire de Mohamed Ali lors du "Combat du si&#232;cle" en 1974 au Za&#239;re ?</span></div>
+  <div class="options">
+    <div class="option correct">a) George Foreman.</div>
+    <div class="option wrong">b) Rocky Marciano.</div>
+    <div class="option wrong">c) Joe Frasier.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le "Rumble in the Jungle" (combat dans la jungle) a oppos&#233; Mohamed Ali &#224; George Foreman le 30 octobre 1974 &#224; Kinshasa, au Za&#239;re. Mohamed Ali a remport&#233; le combat par K.-O. au huiti&#232;me round, reconqu&#233;rant ainsi son titre de champion du monde des poids lourds.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">8</span><span class="q-text">Quelle &#233;quipe a remport&#233; la finale 2016 de l'UEFA Champions league ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Atl&#233;tico Madrid.</div>
+    <div class="option wrong">b) Manchester City.</div>
+    <div class="option correct">c) Real Madrid.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le Real Madrid a remport&#233; la finale de la Ligue des champions 2015-2016 le 28 mai 2016, en battant l'Atl&#233;tico Madrid aux tirs au but (5-3), apr&#232;s un score de 1-1 &#224; la fin du temps r&#233;glementaire.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">9</span><span class="q-text">Le vainqueur de la CAN 1992 :</span></div>
+  <div class="options">
+    <div class="option wrong">a) S&#233;n&#233;gal.</div>
+    <div class="option correct">b) C&#244;te d'Ivoire.</div>
+    <div class="option wrong">c) Ghana.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la C&#244;te d'Ivoire a remport&#233; la Coupe d'Afrique des nations 1992, organis&#233;e au S&#233;n&#233;gal. Les &#201;l&#233;phants ont battu le Ghana en finale aux tirs au but (11-10), apr&#232;s un match nul 0-0.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">10</span><span class="q-text">Qu'est-ce que l'hydroponie ?</span></div>
+  <div class="options">
+    <div class="option correct">a) La culture hors sol.</div>
+    <div class="option wrong">b) La culture des fleurs.</div>
+    <div class="option wrong">c) La culture des fruits.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> l'hydroponie est une technique de culture hors sol dans laquelle les plantes poussent dans une solution nutritive &#224; base d'eau, sans terre. Cette m&#233;thode permet un contr&#244;le pr&#233;cis des nutriments et une croissance acc&#233;l&#233;r&#233;e.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">11</span><span class="q-text">L'&#233;crivain s&#233;n&#233;galais Semb&#232;ne Ousmane est l'auteur du roman :</span></div>
+  <div class="options">
+    <div class="option wrong">a) Ma&#239;mouna.</div>
+    <div class="option wrong">b) Sous l'orage.</div>
+    <div class="option correct">c) Les bouts de bois de Dieu.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "Les bouts de bois de Dieu" (1960) est un roman de Semb&#232;ne Ousmane, inspir&#233; de la gr&#232;ve des cheminots du Dakar-Niger en 1947-1948. "Ma&#239;mouna" est d'Abdoulaye Sadji et "Sous l'orage" de Seydou Badian.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">12</span><span class="q-text">Un alexandrin est un vers d&#233;compos&#233; de :</span></div>
+  <div class="options">
+    <div class="option wrong">a) Dix syllabes.</div>
+    <div class="option correct">b) Douze syllabes.</div>
+    <div class="option wrong">c) Quatorze syllabes.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> l'alexandrin est un vers de douze syllabes, divis&#233; en deux h&#233;mistiches de six syllabes par une c&#233;sure centrale. C'est le vers le plus utilis&#233; dans la po&#233;sie classique fran&#231;aise, notamment chez Racine et Hugo. Le vers de dix syllabes est un d&#233;casyllabe.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">13</span><span class="q-text">Le si&#232;cle des lumi&#232;res est un mouvement intellectuel du :</span></div>
+  <div class="options">
+    <div class="option wrong">a) XVIe si&#232;cle.</div>
+    <div class="option wrong">b) XVIIe si&#232;cle.</div>
+    <div class="option correct">c) XVIIIe si&#232;cle.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le si&#232;cle des lumi&#232;res d&#233;signe le XVIIIe si&#232;cle (ann&#233;es 1700), p&#233;riode marqu&#233;e par un mouvement intellectuel pr&#244;nant la raison, la science et la libert&#233;. Ses grandes figures incluent Voltaire, Montesquieu, Rousseau et Diderot.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">14</span><span class="q-text">L'acteur afro-am&#233;ricain Will Smith a &#233;t&#233; r&#233;v&#233;l&#233; au grand public gr&#226;ce &#224; la s&#233;rie :</span></div>
+  <div class="options">
+    <div class="option wrong">a) 21 Jump Street.</div>
+    <div class="option correct">b) Le prince de Bel-Air.</div>
+    <div class="option wrong">c) La vie de famille.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> Will Smith a &#233;t&#233; r&#233;v&#233;l&#233; au grand public gr&#226;ce &#224; la sitcom "Le prince de Bel-Air" (The Fresh Prince of Bel-Air), diffus&#233;e de 1990 &#224; 1996. "21 Jump Street" mettait en vedette Johnny Depp et "La vie de famille" &#233;tait centr&#233;e sur la famille Winslow.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">15</span><span class="q-text">Qui a r&#233;alis&#233; le film "Le parrain" en 1972 ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Martin Scorsese.</div>
+    <div class="option wrong">b) Quentin Tarantino.</div>
+    <div class="option correct">c) Francis Coppola.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "Le parrain" (The Godfather, 1972) a &#233;t&#233; r&#233;alis&#233; par Francis Ford Coppola, d'apr&#232;s le roman de Mario Puzo. Ce film est consid&#233;r&#233; comme l'un des plus grands chefs-d'&#339;uvre du cin&#233;ma am&#233;ricain.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">16</span><span class="q-text">Le judoka David Douillet a remport&#233; lors des jeux olympiques d'Atlanta en 1996, la m&#233;daille :</span></div>
+  <div class="options">
+    <div class="option correct">a) Or.</div>
+    <div class="option wrong">b) Argent.</div>
+    <div class="option wrong">c) Bronze.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> David Douillet a remport&#233; la m&#233;daille d'or en judo dans la cat&#233;gorie des poids lourds (+95 kg) aux Jeux olympiques d'Atlanta en 1996. Il r&#233;p&#233;tera cet exploit aux Jeux de Sydney en 2000.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">17</span><span class="q-text">Dans la s&#233;rie ivoirienne "Ma famille", qui joue le r&#244;le de la "m&#232;re de Papouny", le fils ill&#233;gitime de Bohiri ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) M&#233;aka.</div>
+    <div class="option wrong">b) Mican.</div>
+    <div class="option correct">c) Marie Laure.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> dans la s&#233;rie t&#233;l&#233;vis&#233;e ivoirienne "Ma famille", cr&#233;&#233;e par Akissi Delta, le personnage de Marie Laure interpr&#232;te la m&#232;re de Papouny, le fils ill&#233;gitime de Bohiri. M&#233;aka et Mican sont d'autres personnages de la s&#233;rie.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">18</span><span class="q-text">L'auteur de l'album musical "Massada", sorti en 1992 :</span></div>
+  <div class="options">
+    <div class="option wrong">a) Lucky Dube.</div>
+    <div class="option correct">b) Alpha Blondy.</div>
+    <div class="option wrong">c) U Roy.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "Masada" (ou "Massada") est un album du chanteur ivoirien de reggae Alpha Blondy, sorti en 1992. Le titre fait r&#233;f&#233;rence &#224; la forteresse de Massada en Isra&#235;l. Alpha Blondy est l'un des artistes de reggae les plus c&#233;l&#232;bres d'Afrique.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">19</span><span class="q-text">Le quaranti&#232;me pr&#233;sident des USA :</span></div>
+  <div class="options">
+    <div class="option wrong">a) Richard Nixon.</div>
+    <div class="option wrong">b) Jimmy Carter.</div>
+    <div class="option correct">c) Ronald Reagan.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> Ronald Reagan a &#233;t&#233; le 40e pr&#233;sident des &#201;tats-Unis, en fonction de 1981 &#224; 1989. Richard Nixon &#233;tait le 37e pr&#233;sident et Jimmy Carter le 39e.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">20</span><span class="q-text">La r&#233;publique de Guin&#233;e a acc&#233;d&#233; &#224; l'ind&#233;pendance en :</span></div>
+  <div class="options">
+    <div class="option correct">a) 1958.</div>
+    <div class="option wrong">b) 1960.</div>
+    <div class="option wrong">c) 1962.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la r&#233;publique de Guin&#233;e a &#233;t&#233; le premier pays d'Afrique francophone &#224; acc&#233;der &#224; l'ind&#233;pendance, le 2 octobre 1958, apr&#232;s avoir vot&#233; "non" au r&#233;f&#233;rendum propos&#233; par le g&#233;n&#233;ral de Gaulle sous la direction de S&#233;kou Tour&#233;.</div>
+</div>
+
+</div>
+
+<!-- ===================== APTITUDE VERBALE ===================== -->
+<div class="section" id="av">
+<div class="section-header av">2. Aptitude verbale (questions 21 &#224; 40)</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">21</span><span class="q-text">Quel est le genre du mot &#171; ast&#233;risque &#187; dans &#171; les ast&#233;risques &#187; ?</span></div>
+  <div class="options">
+    <div class="option correct">a) Masculin.</div>
+    <div class="option wrong">b) F&#233;minin.</div>
+    <div class="option wrong">c) Masculin - pluriel.</div>
+    <div class="option wrong">d) F&#233;minin - pluriel.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le mot "ast&#233;risque" est un nom masculin. On dit "un ast&#233;risque". C'est une erreur fr&#233;quente de le consid&#233;rer comme f&#233;minin. La question porte sur le genre, et non sur le nombre, donc la r&#233;ponse est simplement "masculin".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">22</span><span class="q-text">Lequel de ces mots est correctement orthographi&#233; ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Un myrthe.</div>
+    <div class="option wrong">b) Quelques fois.</div>
+    <div class="option wrong">c) Un &#233;v&#232;nement.</div>
+    <div class="option correct">d) Disqualifier.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "disqualifier" est la seule orthographe incontestablement correcte. "Un myrthe" devrait s'&#233;crire "un myrte" (arbuste). "Quelques fois" en deux mots signifie "un petit nombre de fois", mais l'adverbe "quelquefois" (parfois) s'&#233;crit en un seul mot. "&#201;v&#232;nement" avec un accent grave est tol&#233;r&#233; depuis la r&#233;forme de 1990, mais la graphie traditionnelle reste "&#233;v&#233;nement".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">23</span><span class="q-text">Dans laquelle de ces phrases l'accord est-il correctement effectu&#233; ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Tu n'esp&#232;res pas que je t'aurai pardonn&#233;.</div>
+    <div class="option wrong">b) S'il est chez lui, comment se fait-il que tu ne l'as pas vu ?</div>
+    <div class="option wrong">c) Le patron souhaitait que le travail reprendra d&#232;s le lendemain.</div>
+    <div class="option correct">d) Je ne pouvais croire que le tableau f&#251;t son &#339;uvre.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la phrase d) est correcte. Apr&#232;s "croire que" &#224; la forme n&#233;gative au pass&#233;, on emploie le subjonctif imparfait "f&#251;t". En a), il faudrait "que je t'aie pardonn&#233;" (subjonctif pass&#233;). En b), il faudrait "que tu ne l'aies pas vu" (subjonctif). En c), il faudrait "que le travail repr&#238;t" (subjonctif imparfait) ou "reprenne" (subjonctif pr&#233;sent).</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">24</span><span class="q-text">Quelle est la bonne expression ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Il m'a encore une fois de plus appel&#233;.</div>
+    <div class="option wrong">b) Il m'a encore de plus appel&#233;.</div>
+    <div class="option wrong">c) Il m'a de plus appel&#233;.</div>
+    <div class="option correct">d) Il m'a encore appel&#233;.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "il m'a encore appel&#233;" est la seule formulation correcte. Les autres options contiennent des pl&#233;onasmes ou des constructions incorrectes : "encore une fois de plus" est redondant (encore = de plus = une fois de plus), et "de plus appel&#233;" n'est pas une construction valide en fran&#231;ais.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">25</span><span class="q-text">Lequel de ces verbes est-il correctement conjugu&#233; &#224; la 3e personne du singulier du pr&#233;sent de l'indicatif ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Il cout.</div>
+    <div class="option wrong">b) Il teind.</div>
+    <div class="option wrong">c) Il r&#233;sout.</div>
+    <div class="option correct">d) Il g&#238;t.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "il g&#238;t" est la conjugaison correcte du verbe "g&#233;sir" (&#234;tre couch&#233;, &#234;tre &#233;tendu) au pr&#233;sent de l'indicatif, 3e personne du singulier. On le retrouve dans l'expression "ci-g&#238;t". Pour les autres : "coudre" donne "il coud" (et non "il cout"), "teindre" donne "il teint" (et non "il teind"). Notons que "il r&#233;sout" (de r&#233;soudre) est &#233;galement correct, mais l'examen retient la r&#233;ponse d).</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">26</span><span class="q-text">Dans laquelle de ces phrases le pronom relatif est-il bien employ&#233; ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Les spectacles dont nous &#233;tions habitu&#233;s &#233;taient beaux.</div>
+    <div class="option wrong">b) Le projet sur qui j'ai pass&#233; des heures est termin&#233;.</div>
+    <div class="option wrong">c) La ville dont nous r&#234;vons de conna&#238;tre est Paris.</div>
+    <div class="option correct">d) Le camelot dont le discours nous amusait est beau.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> en d), "dont" remplace correctement "du camelot" dans "le discours du camelot" (compl&#233;ment du nom). En a), on est "habitu&#233; &#224;" et non "habitu&#233; de", il faudrait "auxquels". En b), "qui" ne s'emploie que pour des personnes et non pour des choses, il faudrait "sur lequel". En c), "dont" est mal employ&#233; : on dit "r&#234;ver de conna&#238;tre une ville", donc il faudrait "que nous r&#234;vons de conna&#238;tre".</div>
+</div>
+
+<!-- MISSING QUESTIONS 27-37 -->
+<div class="missing-block">
+  <p><strong>Questions 27 &#224; 37</strong></p>
+  <p>Ces questions ne sont pas disponibles dans le document source scann&#233; (page manquante dans le fichier original). Nous nous excusons pour cet inconv&#233;nient.</p>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">38</span><span class="q-text">Quel est le bon usage du connecteur logique ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Certes, je suis un homme ; cependant, je d&#233;teste les hommes.</div>
+    <div class="option wrong">b) Il est malade et il ne veut pas prendre de m&#233;dicaments.</div>
+    <div class="option wrong">c) La fille n'est pas belle, mais pas non plus intelligente.</div>
+    <div class="option correct">d) Il est admis, car il a bien travaill&#233;.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> en d), le connecteur "car" est correctement employ&#233; pour exprimer la cause. En a), la structure est grammaticalement acceptable mais logiquement bancale. En b), "et" exprime l'addition alors que le contexte implique une opposition (il devrait prendre des m&#233;dicaments puisqu'il est malade) : "mais" ou "pourtant" serait plus adapt&#233;. En c), la construction "mais pas non plus" est incorrecte, il faudrait "ni belle ni intelligente" ou "mais elle n'est pas non plus intelligente".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">39</span><span class="q-text">Laquelle de ces paires n'est pas correcte ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Boucher - bouch&#232;re.</div>
+    <div class="option correct">b) Pilote - pilotesse.</div>
+    <div class="option wrong">c) Auteur - auteure.</div>
+    <div class="option wrong">d) Docteur - docteure.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "pilotesse" n'existe pas en fran&#231;ais standard. Le f&#233;minin de "pilote" est "une pilote" (mot &#233;pic&#232;ne). Les autres paires sont correctes : "bouch&#232;re" est le f&#233;minin traditionnel de "boucher", et "auteure" et "docteure" sont des f&#233;minins r&#233;guliers accept&#233;s dans l'usage contemporain.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">40</span><span class="q-text">Quel est le COD de la phrase &#171; nous avons fait la f&#234;te pour les soixante ans de grand-m&#232;re &#187; ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Pour les soixante ans.</div>
+    <div class="option wrong">b) De ma grand-m&#232;re.</div>
+    <div class="option wrong">c) Nous.</div>
+    <div class="option correct">d) La f&#234;te.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le compl&#233;ment d'objet direct (COD) r&#233;pond &#224; la question "quoi ?" pos&#233;e apr&#232;s le verbe. "Nous avons fait quoi ?" → "la f&#234;te". "Pour les soixante ans" est un compl&#233;ment circonstanciel de cause et "de grand-m&#232;re" est un compl&#233;ment du nom.</div>
+</div>
+
+</div>
+
+<!-- ===================== ANGLAIS ===================== -->
+<div class="section" id="en">
+<div class="section-header en">3. Anglais (questions 41 &#224; 60)</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">41</span><span class="q-text">Thanks for your last e-mail! I know you like art, just I do, so I wanted ... you about the special trip my class went on last week.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Tell.</div>
+    <div class="option wrong">b) Told.</div>
+    <div class="option correct">c) To tell.</div>
+    <div class="option wrong">d) Telling.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> apr&#232;s le verbe "wanted", on utilise l'infinitif avec "to". La construction correcte est "I wanted to tell you". C'est une r&#232;gle fondamentale : want + to + infinitif.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">42</span><span class="q-text">If your family comes to ...... us this year, we can go to the art museum together.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Ask.</div>
+    <div class="option correct">b) Visit.</div>
+    <div class="option wrong">c) Look.</div>
+    <div class="option wrong">d) Return.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "visit" (rendre visite) est le verbe qui convient dans ce contexte. "Comes to visit us" signifie "vient nous rendre visite". Les autres verbes ne conviennent pas dans cette construction.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">43</span><span class="q-text">Yet judging by variety of life in it, Lake Victoria .... a much older body of water.</span></div>
+  <div class="options">
+    <div class="option correct">a) Resembles.</div>
+    <div class="option wrong">b) Portrays.</div>
+    <div class="option wrong">c) Views.</div>
+    <div class="option wrong">d) Likes.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "resembles" (ressemble &#224;) est le verbe correct. Le lac Victoria, par la diversit&#233; de sa vie aquatique, ressemble &#224; un plan d'eau beaucoup plus ancien. "Portrays" signifie "d&#233;peint", "views" signifie "voit" et "likes" signifie "aime".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">44</span><span class="q-text">........ commun for new lakes to contain only a small number of species.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Is.</div>
+    <div class="option correct">b) It is.</div>
+    <div class="option wrong">c) Being.</div>
+    <div class="option wrong">d) Because it is.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la structure impersonnelle "it is + adjectif + for + nom + to + infinitif" est correcte ici. "It is common for new lakes to contain..." signifie "il est courant que les nouveaux lacs ne contiennent...".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">45</span><span class="q-text">There are ... 500 different species of just this one type of fish.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Many.</div>
+    <div class="option correct">b) As many as.</div>
+    <div class="option wrong">c) Too many.</div>
+    <div class="option wrong">d) As many as core.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "as many as" utilis&#233; devant un nombre exprime la surprise face &#224; une grande quantit&#233;. "There are as many as 500 different species" signifie "il y a pas moins de 500 esp&#232;ces diff&#233;rentes". C'est une expression courante en anglais pour souligner un grand nombre.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">46</span><span class="q-text">It's impossible to do a day's work without ................</span></div>
+  <div class="options">
+    <div class="option wrong">a) To sleep.</div>
+    <div class="option wrong">b) Not to sleep.</div>
+    <div class="option correct">c) Sleeping.</div>
+    <div class="option wrong">d) Slept.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> apr&#232;s la pr&#233;position "without", on utilise le g&#233;rondif (verbe + -ing). "Without sleeping" est la forme grammaticalement correcte. On ne peut jamais utiliser l'infinitif apr&#232;s "without" en anglais.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">47</span><span class="q-text">This picture .... by Vermeer.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Is painting.</div>
+    <div class="option wrong">b) Will paint.</div>
+    <div class="option correct">c) Was painted.</div>
+    <div class="option wrong">d) Has painted.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> il faut utiliser la voix passive au pass&#233; : "was painted" (a &#233;t&#233; peint). Le tableau est l'objet de l'action de peindre, pas le sujet actif. Vermeer a peint ce tableau, donc ce tableau a &#233;t&#233; peint par Vermeer.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">48</span><span class="q-text">What differences are there ... the English spoken in the UK and the English spoken in the US?</span></div>
+  <div class="options">
+    <div class="option wrong">a) Among.</div>
+    <div class="option correct">b) Between.</div>
+    <div class="option wrong">c) Beside.</div>
+    <div class="option wrong">d) With.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "between" s'utilise pour comparer deux &#233;l&#233;ments (l'anglais britannique et l'anglais am&#233;ricain). "Among" s'utilise pour trois &#233;l&#233;ments ou plus. "Beside" signifie "&#224; c&#244;t&#233; de" et "with" signifie "avec".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">49</span><span class="q-text">At this time tomorrow, I ...... to Canada.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Will fly.</div>
+    <div class="option correct">b) Will have been flying.</div>
+    <div class="option wrong">c) Will fly.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> l'expression "at this time tomorrow" (&#224; cette heure-ci demain) appelle normalement le futur continu ("will be flying"). Parmi les options propos&#233;es, "will have been flying" (futur parfait continu) est la r&#233;ponse la plus adapt&#233;e, car elle indique une action en cours &#224; un moment pr&#233;cis dans le futur. "Will fly" (futur simple) ne convient pas pour exprimer une action en cours.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">50</span><span class="q-text">I had taken the pen before she ...</span></div>
+  <div class="options">
+    <div class="option wrong">a) Did.</div>
+    <div class="option correct">b) Took.</div>
+    <div class="option wrong">c) Had taken.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> quand la proposition principale est au past perfect ("had taken"), la subordonn&#233;e introduite par "before" se met au pr&#233;t&#233;rit simple ("took"). Le past perfect exprime d&#233;j&#224; l'ant&#233;riorit&#233;, il n'est pas n&#233;cessaire de le r&#233;p&#233;ter dans la subordonn&#233;e.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">51</span><span class="q-text">Very surprised by the news, all the candidates looked at ...</span></div>
+  <div class="options">
+    <div class="option wrong">a) Themselves.</div>
+    <div class="option correct">b) One another.</div>
+    <div class="option wrong">c) Them.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "one another" est le pronom r&#233;ciproque utilis&#233; pour exprimer que les candidats se sont regard&#233;s mutuellement (les uns les autres). "Themselves" est r&#233;fl&#233;chi (chacun se serait regard&#233; soi-m&#234;me). "Them" renverrait &#224; d'autres personnes.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">52</span><span class="q-text">This English book belongs ... my brother and me.</span></div>
+  <div class="options">
+    <div class="option correct">a) To.</div>
+    <div class="option wrong">b) At.</div>
+    <div class="option wrong">c) For.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le verbe "belong" se construit avec la pr&#233;position "to". "This book belongs to my brother and me" signifie "ce livre appartient &#224; mon fr&#232;re et &#224; moi".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">53</span><span class="q-text">She comes from ... European country, but I don't know which one.</span></div>
+  <div class="options">
+    <div class="option wrong">a) An.</div>
+    <div class="option correct">b) A.</div>
+    <div class="option wrong">c) The.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> bien que "European" commence par la voyelle "e" &#224; l'&#233;crit, sa prononciation commence par le son consonantique /j/ (comme "you"). On utilise donc l'article "a" et non "an". R&#232;gle : le choix entre "a" et "an" d&#233;pend du son initial, pas de la lettre initiale.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">54</span><span class="q-text">The mother ... the child to the kindergarten, but now she does not.</span></div>
+  <div class="options">
+    <div class="option wrong">a) Is taking.</div>
+    <div class="option correct">b) Used to take.</div>
+    <div class="option wrong">c) Has taken.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "used to + infinitif" exprime une habitude pass&#233;e qui n'existe plus. "But now she does not" indique clairement que cette action n'a plus lieu. "Used to take" signifie "avait l'habitude d'emmener".</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">55</span><span class="q-text">Cinema is the ...</span></div>
+  <div class="options">
+    <div class="option wrong">a) 10th art.</div>
+    <div class="option wrong">b) First art.</div>
+    <div class="option correct">c) 7th art.</div>
+    <div class="option wrong">d) Final art.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le cin&#233;ma est traditionnellement d&#233;sign&#233; comme le "7e art", selon la classification &#233;tablie par le critique italien Ricciotto Canudo en 1911. Les six premiers arts sont : l'architecture, la sculpture, la peinture, la musique, la po&#233;sie et la danse.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">56</span><span class="q-text">A slimming diet is meant for:</span></div>
+  <div class="options">
+    <div class="option wrong">a) Kind people.</div>
+    <div class="option correct">b) Fat people.</div>
+    <div class="option wrong">c) Tall people.</div>
+    <div class="option wrong">d) Slim people.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> un "slimming diet" (r&#233;gime amaigrissant) est destin&#233; aux personnes en surpoids ("fat people") qui souhaitent perdre du poids. Le but du r&#233;gime est de les aider &#224; devenir plus minces ("slim").</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">57</span><span class="q-text">The basic of religion is:</span></div>
+  <div class="options">
+    <div class="option correct">a) Faith.</div>
+    <div class="option wrong">b) Passion.</div>
+    <div class="option wrong">c) Id&#233;ologie.</div>
+    <div class="option wrong">d) Mithology.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "faith" (la foi) est le fondement de la religion. La foi d&#233;signe la croyance en un principe sup&#233;rieur ou divin, qui est au c&#339;ur de toute pratique religieuse. "Passion", "id&#233;ologie" et "mythologie" sont des concepts diff&#233;rents.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">58</span><span class="q-text">A plane can take off:</span></div>
+  <div class="options">
+    <div class="option wrong">a) Anywhere.</div>
+    <div class="option wrong">b) At the station.</div>
+    <div class="option wrong">c) In the air.</div>
+    <div class="option correct">d) At the airport.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> un avion d&#233;colle ("takes off") &#224; l'a&#233;roport ("at the airport"), sur une piste d'atterrissage. Il ne d&#233;colle pas d'une gare ("station"), ni depuis les airs ("in the air"), et pas de n'importe o&#249; ("anywhere").</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">59</span><span class="q-text">A mammoth is:</span></div>
+  <div class="options">
+    <div class="option wrong">a) An animal in India.</div>
+    <div class="option correct">b) An extinct species.</div>
+    <div class="option wrong">c) A huge saurian.</div>
+    <div class="option wrong">d) A deadly poison.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> le mammouth est une esp&#232;ce &#233;teinte ("extinct species") de grands mammif&#232;res de la famille des &#233;l&#233;phantid&#233;s. Les derniers mammouths ont disparu il y a environ 4 000 ans. Ce n'est ni un saurien (reptile) ni un poison.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">60</span><span class="q-text">Andy went to the bank for:</span></div>
+  <div class="options">
+    <div class="option wrong">a) Crush.</div>
+    <div class="option wrong">b) Flash.</div>
+    <div class="option correct">c) Cash.</div>
+    <div class="option wrong">d) Crack.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> "cash" (argent liquide, esp&#232;ces) est le seul mot qui a un sens logique dans cette phrase. "Andy went to the bank for cash" signifie "Andy est all&#233; &#224; la banque pour retirer de l'argent".</div>
+</div>
+
+</div>
+
+<!-- ===================== APTITUDE NUMERIQUE ===================== -->
+<div class="section" id="an">
+<div class="section-header an">4. Aptitude num&#233;rique (questions 61 &#224; 70)</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">61</span><span class="q-text">Si Lucie a obtenu 8 &#224; son premier devoir affect&#233; d'un coefficient 1, et que sa moyenne est de 12/20, quelle note a-t-elle obtenu &#224; son second devoir affect&#233; d'un coefficient 2 ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 18.</div>
+    <div class="option wrong">b) 16.</div>
+    <div class="option wrong">c) 07.</div>
+    <div class="option correct">d) 14.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> soit x la note du second devoir. La moyenne pond&#233;r&#233;e se calcule ainsi : (8 &#215; 1 + x &#215; 2) / (1 + 2) = 12. Donc 8 + 2x = 36, soit 2x = 28, donc x = 14.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">62</span><span class="q-text">Quatre personnes ayant pris trois plats identiques pour leur d&#233;jeuner paient une addition d'un montant de 56 000 francs. Le plat principal co&#251;te deux fois plus cher que le dessert. Le dessert co&#251;te deux fois plus cher que l'entr&#233;e. Combien co&#251;te le plat principal par personne ?</span></div>
+  <div class="options">
+    <div class="option correct">a) 8 000.</div>
+    <div class="option wrong">b) 7 500.</div>
+    <div class="option wrong">c) 9 000.</div>
+    <div class="option wrong">d) 6 000.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> soit x le prix de l'entr&#233;e. Le dessert co&#251;te 2x et le plat principal co&#251;te 4x. Le prix total par personne pour trois plats est : x + 2x + 4x = 7x. Pour 4 personnes : 4 &#215; 7x = 28x = 56 000. Donc x = 2 000 francs. Le plat principal co&#251;te 4 &#215; 2 000 = 8 000 francs par personne.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">63</span><span class="q-text">Un train roule &#224; une vitesse de 144 km/h lorsqu'il entre dans un tunnel de 5,6 km de long. Le train mesure 400 m de long (0,4 km). Combien de temps lui faut-il pour traverser le tunnel, entre le moment o&#249; l'avant du train entre dans le tunnel et le moment o&#249; l'arri&#232;re en sort ?</span></div>
+  <div class="options">
+    <div class="option correct">a) 2 mn 30 s.</div>
+    <div class="option wrong">b) 4 mn.</div>
+    <div class="option wrong">c) 3 mn.</div>
+    <div class="option wrong">d) 1 mn 45 s.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> la distance totale &#224; parcourir est la longueur du tunnel plus la longueur du train : 5,6 + 0,4 = 6 km. La vitesse est de 144 km/h, soit 144/60 = 2,4 km/min. Le temps est donc 6 / 2,4 = 2,5 minutes, soit 2 minutes et 30 secondes.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">64</span><span class="q-text">&#192; combien de minutes sommes-nous de midi, si quinze minutes plus t&#244;t l'heure &#233;quivalait &#224; quatre fois plus de minutes pass&#233;es de 9 heures ?</span></div>
+  <div class="options">
+    <div class="option correct">a) 33.</div>
+    <div class="option wrong">b) 27.</div>
+    <div class="option wrong">c) 34.</div>
+    <div class="option wrong">d) 35.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> soit x le nombre de minutes nous s&#233;parant de midi. Il y a 15 minutes, nous &#233;tions &#224; (x + 15) minutes de midi. &#192; ce moment-l&#224;, les minutes pass&#233;es apr&#232;s l'heure pleine &#233;taient (60 - (x + 15)) = (45 - x) si nous sommes entre 11h et midi. La condition donne : (x + 15) = 4 &#215; (45 - x), soit x + 15 = 180 - 4x, donc 5x = 165 et x = 33. V&#233;rification : actuellement il est 11h27, il y a 15 min il &#233;tait 11h12. Les minutes pass&#233;es de l'heure = 12. Et 4 &#215; 12 = 48 = minutes restantes jusqu'&#224; midi &#224; 11h12.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">65</span><span class="q-text">Combien y a-t-il de marches jusqu'au sommet de la Tour Eiffel ? demande le touriste. &#171; 896 marches, plus la moiti&#233; du nombre de marches &#187;, r&#233;pond le gendarme. Quel est le nombre de marches ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 8 000.</div>
+    <div class="option wrong">b) 1 338.</div>
+    <div class="option wrong">c) Autre.</div>
+    <div class="option correct">d) 1 792.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> soit N le nombre total de marches. D'apr&#232;s l'&#233;nonc&#233; : N = 896 + N/2. Donc N - N/2 = 896, soit N/2 = 896, donc N = 1 792 marches.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">66</span><span class="q-text">Un bus roule pendant la moiti&#233; de son trajet sur autoroute, &#224; une vitesse moyenne de 64 km/h, et la seconde moiti&#233; de son trajet, &#224; une vitesse moyenne de 96,5 km/h. Quelle est la vitesse moyenne pour la totalit&#233; de son trajet ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 72,2 km/h.</div>
+    <div class="option correct">b) 77,2 km/h.</div>
+    <div class="option wrong">c) 72,7 km/h.</div>
+    <div class="option wrong">d) 70,2 km/h.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> pour deux distances &#233;gales, la vitesse moyenne est la moyenne harmonique : V = 2 / (1/v1 + 1/v2) = (2 &#215; 64 &#215; 96,5) / (64 + 96,5) = 12 352 / 160,5 &#8776; 77 km/h. La r&#233;ponse la plus proche est 77,2 km/h.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">67</span><span class="q-text">Un sculpteur est en train de tailler une statue. La pi&#232;ce originale en marbre p&#232;se 250 kg. La premi&#232;re semaine il en coupe 30 %. La deuxi&#232;me semaine 20 %. La troisi&#232;me semaine, la statue est termin&#233;e lorsque 25 % de ce qui reste est coup&#233;. Au final, combien p&#232;se la statue ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 85 kg.</div>
+    <div class="option wrong">b) 87,5 kg.</div>
+    <div class="option correct">c) 105 kg.</div>
+    <div class="option wrong">d) 250 kg.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> semaine 1 : 250 &#215; 0,70 = 175 kg restants. Semaine 2 : 175 &#215; 0,80 = 140 kg restants. Semaine 3 : 140 &#215; 0,75 = 105 kg restants. La statue p&#232;se donc 105 kg.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">68</span><span class="q-text">Lors d'une enqu&#234;te, 2 000 personnes sont interrog&#233;es sur les fruits qu'elles pr&#233;f&#232;rent : 900 pr&#233;f&#232;rent les pommes, 480 les fraises et toutes les autres les abricots. Quel est le pourcentage de personnes pr&#233;f&#233;rant les pommes, les fraises, les abricots ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 36 % ; 34 % ; 30 %.</div>
+    <div class="option correct">b) 45 % ; 24 % ; 31 %.</div>
+    <div class="option wrong">c) 40 % ; 25 % ; 35 %.</div>
+    <div class="option wrong">d) 31 % ; 45 % ; 24 %.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> pommes : 900 / 2 000 = 0,45 = 45 %. Fraises : 480 / 2 000 = 0,24 = 24 %. Abricots : (2 000 - 900 - 480) / 2 000 = 620 / 2 000 = 0,31 = 31 %. Total : 45 % + 24 % + 31 % = 100 %.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">69</span><span class="q-text">&#192; elles deux, Alice et Barbara ont 132 ans, Barbara et Catherine ont 152 ans &#224; elles deux, et Alice et Catherine 142 ans. Quels sont les &#226;ges respectifs d'Alice, de Barbara et de Catherine ?</span></div>
+  <div class="options">
+    <div class="option correct">a) 61 ; 71 ; 81.</div>
+    <div class="option wrong">b) 71 ; 61 ; 81.</div>
+    <div class="option wrong">c) 81 ; 61 ; 71.</div>
+    <div class="option wrong">d) 61 ; 81 ; 71.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> soit A, B et C les &#226;ges respectifs. On a : A + B = 132, B + C = 152, A + C = 142. En additionnant : 2(A + B + C) = 426, donc A + B + C = 213. Ainsi C = 213 - 132 = 81, A = 213 - 152 = 61, B = 213 - 142 = 71. Alice a 61 ans, Barbara 71 ans et Catherine 81 ans.</div>
+</div>
+
+<div class="question-block">
+  <div class="q-header"><span class="q-number">70</span><span class="q-text">Quel est le tiers d'un quart d'un cinqui&#232;me d'un demi de 120 ?</span></div>
+  <div class="options">
+    <div class="option wrong">a) 12.</div>
+    <div class="option correct">b) 1.</div>
+    <div class="option wrong">c) 10.</div>
+    <div class="option wrong">d) 3.</div>
+  </div>
+  <div class="explanation"><strong>Explication :</strong> on proc&#232;de &#233;tape par &#233;tape en partant de la fin : un demi de 120 = 60. Un cinqui&#232;me de 60 = 12. Un quart de 12 = 3. Un tiers de 3 = 1. On peut aussi calculer directement : 120 &#215; 1/2 &#215; 1/5 &#215; 1/4 &#215; 1/3 = 120/120 = 1.</div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center; padding:2rem; margin-top:2rem; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border);">
+  Correction QCM ENA — Cycle sup&#233;rieur — Session 2016-2017<br>
+  Propri&#233;t&#233; intellectuelle de Passeport concours ENA
+</div>
+
+</div>
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">&larr; Session 2014-2015</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

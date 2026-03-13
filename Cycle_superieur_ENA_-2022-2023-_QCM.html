@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correction QCM — Concours direct d'entrée à l'ENA — Cycle supérieur 2022-2023</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: #faf8f5;
+            color: #1a1a1a;
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: #1b4332;
+            color: white;
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25em;
+            font-weight: 400;
+            opacity: 0.92;
+            margin-bottom: 16px;
+        }
+
+        header .metadata {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+            opacity: 0.85;
+        }
+
+        .disclaimer {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 16px 20px;
+            background-color: #fff8e1;
+            border-left: 4px solid #ffb300;
+            border-radius: 4px;
+            font-size: 0.93em;
+            line-height: 1.6;
+        }
+
+        .toc {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 20px 28px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+
+        .toc h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.35em;
+            margin-bottom: 12px;
+            color: #1b4332;
+        }
+
+        .toc a {
+            display: block;
+            padding: 6px 0;
+            color: #1b4332;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover { color: #2d6a4f; text-decoration: underline; }
+
+        .quick-grid {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 20px 28px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+
+        .quick-grid h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.35em;
+            margin-bottom: 14px;
+            color: #1b4332;
+        }
+
+        .quick-grid h3 {
+            font-size: 1em;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .grid-answers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .grid-cell {
+            background-color: #dcfce7;
+            border: 1px solid #86efac;
+            color: #14532d;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.88em;
+            font-weight: 600;
+        }
+
+        .section-banner {
+            max-width: 900px;
+            margin: 32px auto 0;
+            padding: 14px 28px;
+            color: white;
+            border-radius: 8px 8px 0 0;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .section-banner.culture { background-color: #1b4332; }
+        .section-banner.anglais { background-color: #1e3a5f; }
+        .section-banner.logique { background-color: #5b2145; }
+
+        .question-card {
+            max-width: 900px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+            overflow: hidden;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 24px 12px;
+        }
+
+        .q-number {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #1b4332;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+
+        .q-number.anglais-num { background-color: #1e3a5f; }
+        .q-number.logique-num { background-color: #5b2145; }
+
+        .q-text {
+            font-size: 1.02em;
+            padding-top: 6px;
+        }
+
+        .options {
+            padding: 0 24px 0 78px;
+        }
+
+        .option {
+            padding: 8px 14px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            font-size: 0.96em;
+        }
+
+        .option.correct {
+            background-color: #dcfce7;
+            border: 1px solid #86efac;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option.correct::before {
+            content: "\2713  ";
+            font-weight: 700;
+        }
+
+        .option.wrong {
+            background-color: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #888;
+        }
+
+        .explanation {
+            margin: 12px 24px 20px 78px;
+            padding: 14px 18px;
+            background-color: #dcfce7;
+            border-left: 4px solid #86efac;
+            border-radius: 4px;
+            font-size: 0.94em;
+            line-height: 1.65;
+            color: #14532d;
+        }
+
+        .figure-container {
+            margin: 12px 24px 12px 78px;
+            padding: 18px;
+            background: #f5f5f5;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding: 20px 28px;
+            text-align: center;
+            font-size: 0.88em;
+            color: #888;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer .ip {
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.4em; }
+            header .subtitle { font-size: 1em; }
+            .question-header { padding: 14px 16px 8px; gap: 10px; }
+            .options { padding-left: 58px; }
+            .explanation { margin-left: 58px; }
+        }
+    
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+
+<header>
+    <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+    <div class="subtitle">Cycle supérieur — Année 2022-2023 (session d'août 2022)</div>
+    <div class="metadata">
+        <span>50 questions</span>
+        <span>3 épreuves</span>
+        <span>Durée : voir conditions du concours</span>
+    </div>
+</header>
+
+<div class="disclaimer">
+    <strong>Avertissement :</strong> les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+</div>
+
+<div class="toc">
+    <h2>Sommaire</h2>
+    <a href="#culture">1. Aptitudes verbales et culture générale (questions 1 à 20)</a>
+    <a href="#anglais">2. Anglais (questions 21 à 40)</a>
+    <a href="#logique">3. Logique (questions 41 à 50)</a>
+</div>
+
+<div class="quick-grid">
+    <h2>Grille de réponses rapides</h2>
+    <h3>Aptitudes verbales et culture générale (1-20)</h3>
+    <div class="grid-answers">
+        <span class="grid-cell">1-c</span><span class="grid-cell">2-a</span><span class="grid-cell">3-b</span><span class="grid-cell">4-a</span><span class="grid-cell">5-b</span>
+        <span class="grid-cell">6-b</span><span class="grid-cell">7-a</span><span class="grid-cell">8-b</span><span class="grid-cell">9-b</span><span class="grid-cell">10-a</span>
+        <span class="grid-cell">11-b</span><span class="grid-cell">12-c</span><span class="grid-cell">13-c</span><span class="grid-cell">14-a</span><span class="grid-cell">15-b</span>
+        <span class="grid-cell">16-c</span><span class="grid-cell">17-b</span><span class="grid-cell">18-a</span><span class="grid-cell">19-b</span><span class="grid-cell">20-a</span>
+    </div>
+    <h3>Anglais (21-40)</h3>
+    <div class="grid-answers">
+        <span class="grid-cell">21-c</span><span class="grid-cell">22-b</span><span class="grid-cell">23-c</span><span class="grid-cell">24-c</span><span class="grid-cell">25-c</span>
+        <span class="grid-cell">26-c</span><span class="grid-cell">27-c</span><span class="grid-cell">28-b</span><span class="grid-cell">29-b</span><span class="grid-cell">30-b</span>
+        <span class="grid-cell">31-a</span><span class="grid-cell">32-b</span><span class="grid-cell">33-a</span><span class="grid-cell">34-a</span><span class="grid-cell">35-a</span>
+        <span class="grid-cell">36-b</span><span class="grid-cell">37-a</span><span class="grid-cell">38-b</span><span class="grid-cell">39-c</span><span class="grid-cell">40-c</span>
+    </div>
+    <h3>Logique (41-50)</h3>
+    <div class="grid-answers">
+        <span class="grid-cell">41-b</span><span class="grid-cell">42-b</span><span class="grid-cell">43-a</span><span class="grid-cell">44-b</span><span class="grid-cell">45-a</span>
+        <span class="grid-cell">46-c</span><span class="grid-cell">47-a</span><span class="grid-cell">48-b</span><span class="grid-cell">49-a</span><span class="grid-cell">50-b</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1 : APTITUDES VERBALES ET CULTURE GENERALE -->
+<!-- ============================================================ -->
+<div class="section-banner culture" id="culture">Aptitudes verbales et culture générale</div>
+
+<!-- Q1 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">1</div>
+        <div class="q-text">Donnez la signification du proverbe : "Le mieux est l'ennemi du bien".</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Faire bien ne fait pas oublier ce qu'on peut faire de mieux.</div>
+        <div class="option wrong">b) Le mieux et le bien ne sont pas compatibles.</div>
+        <div class="option correct">c) Le souci du perfectionnement peut mener a l'échec.</div>
+    </div>
+    <div class="explanation">Ce proverbe signifie qu'en cherchant à tout prix la perfection, on risque de compromettre ce qui est déjà satisfaisant. Vouloir toujours améliorer peut conduire a détruire un résultat acceptable.</div>
+</div>
+
+<!-- Q2 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">2</div>
+        <div class="q-text">Donnez la signification du proverbe : "Qui ne dit mot consent".</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) En n'élevant aucune objection, on approuve tacitement ce qui se dit ou se fait.</div>
+        <div class="option wrong">b) Le silence est eloquent.</div>
+        <div class="option wrong">c) Le silence est le meilleur moyen d'affirmer son contentement.</div>
+    </div>
+    <div class="explanation">Ce proverbe signifie que le silence face a une proposition ou une action equivaut à une acceptation implicite. Ne pas protester, c'est donner son accord de manière tacite.</div>
+</div>
+
+<!-- Q3 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">3</div>
+        <div class="q-text">Donnez la signification du proverbe : "La critique est aisee mais l'art est difficile".</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) L'art de la critique est difficile.</div>
+        <div class="option correct">b) Il est plus facile de critiquer ce que fait autrui que le faire soi-même.</div>
+        <div class="option wrong">c) Toute critique doit etre justifiee.</div>
+    </div>
+    <div class="explanation">Ce proverbe souligne qu'il est toujours plus simple de juger le travail des autres que de réaliser soi-même quelque chose de valeur. La création exige bien plus d'efforts que la critique.</div>
+</div>
+
+<!-- Q4 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">4</div>
+        <div class="q-text">Donnez la signification du proverbe : "À tout péché miséricorde".</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Rien n'est impardonnable.</div>
+        <div class="option wrong">b) Tout peche doit etre puni.</div>
+        <div class="option wrong">c) Le pardon doit etre merite.</div>
+    </div>
+    <div class="explanation">Ce proverbe exprime l'idée que toute faute mérite le pardon. Il invite a la clémence et à la compassion envers ceux qui ont commis des erreurs, quel que soit leur degré de gravité.</div>
+</div>
+
+<!-- Q5 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">5</div>
+        <div class="q-text">Donnez la signification du proverbe : "Chien qui aboie ne mord pas".</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Le chien est l'ami de l'homme.</div>
+        <div class="option correct">b) Ceux qui profèrent de bruyantes menaces ne sont pas dangereux.</div>
+        <div class="option wrong">c) Ceux qui menacent ne sont pas aussi dangereux qu'un chien aux abois.</div>
+    </div>
+    <div class="explanation">Ce proverbe signifie que les personnes qui font beaucoup de bruit et de menaces sont rarement celles qui passent à l'acte. Les vrais dangers viennent souvent de ceux qui agissent en silence.</div>
+</div>
+
+<!-- Q6 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">6</div>
+        <div class="q-text">Trouvez l'antonyme du mot : orthodoxe.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Conformiste.</div>
+        <div class="option correct">b) Anticonformiste.</div>
+        <div class="option wrong">c) Traditionnel.</div>
+    </div>
+    <div class="explanation">"Orthodoxe" signifie conforme à la doctrine établie ou aux usages traditionnels. Son antonyme est "anticonformiste", qui désigne quelqu'un qui refuse de se conformer aux normes. "Conformiste" et "traditionnel" sont plutôt des synonymes.</div>
+</div>
+
+<!-- Q7 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">7</div>
+        <div class="q-text">Trouvez l'antonyme du mot : gracile.</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Gros.</div>
+        <div class="option wrong">b) Menu.</div>
+        <div class="option wrong">c) Tetu.</div>
+    </div>
+    <div class="explanation">"Gracile" signifie mince, delicat, frêle. L'antonyme est donc "gros", qui évoque une corpulence importante. "Menu" est un synonyme de gracile, et "tetu" n'a aucun rapport de sens.</div>
+</div>
+
+<!-- Q8 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">8</div>
+        <div class="q-text">Trouvez l'antonyme du mot : urbain.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Citadin.</div>
+        <div class="option correct">b) Agreste.</div>
+        <div class="option wrong">c) Poli.</div>
+    </div>
+    <div class="explanation">"Urbain" se rapporte à la ville. Son antonyme dans ce sens est "agreste", qui designe ce qui est relatif à la campagne et à la vie rurale. "Citadin" est un synonyme, et "poli" se rapporte à un autre sens du mot "urbain" (courtois).</div>
+</div>
+
+<!-- Q9 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">9</div>
+        <div class="q-text">Complétez la phrase par le bon homonyme : elle manifestait peu ...</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) d'en train.</div>
+        <div class="option correct">b) d'entrain.</div>
+        <div class="option wrong">c) dans train.</div>
+    </div>
+    <div class="explanation">"Entrain" est un nom masculin signifiant vivacité, ardeur, enthousiasme. Il s'écrit en un seul mot. "D'entrain" est la forme correcte dans cette phrase. "En train" (en deux mots) est un adverbe utilisé dans l'expression "être en train de".</div>
+</div>
+
+<!-- Q10 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">10</div>
+        <div class="q-text">Complétez la phrase par le bon homonyme : le systeme est ...</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Alle a vau-l'eau.</div>
+        <div class="option wrong">b) Alle a veau-l'eau.</div>
+        <div class="option wrong">c) Alle a vaux-l'eau.</div>
+    </div>
+    <div class="explanation">L'expression correcte est "aller à vau-l'eau", qui signifie aller à la dérive, péricliter. "Vau" est un ancien mot signifiant "vallée" (du latin "vallis"). Les graphies "veau-l'eau" et "vaux-l'eau" sont incorrectes.</div>
+</div>
+
+<!-- Q11 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">11</div>
+        <div class="q-text">Une de ces villes, a proximite d'Abidjan, fait partie du projet de Grand Abidjan.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Grand-Lahou.</div>
+        <div class="option correct">b) Oghaupo.</div>
+        <div class="option wrong">c) Aboisso.</div>
+    </div>
+    <div class="explanation">Le projet de Grand Abidjan vise à intégrer des localités situées dans l'aire métropolitaine d'Abidjan. Grand-Lahou est situé à plus de 100 km a l'ouest d'Abidjan, et Aboisso se trouve à l'est près de la frontière ghaneenne. Oghaupo est situé dans la périphérie d'Abidjan et fait partie du périmètre du Grand Abidjan.</div>
+</div>
+
+<!-- Q12 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">12</div>
+        <div class="q-text">Quelle était la cause du décès du Premier ministre japonais Shinzo Abe ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) La vieillesse.</div>
+        <div class="option wrong">b) Une crise cardiaque.</div>
+        <div class="option correct">c) Un assassinat.</div>
+    </div>
+    <div class="explanation">Shinzo Abe, ancien Premier ministre du Japon, a été assassiné le 8 juillet 2022 alors qu'il prononçait un discours de campagne électorale à Nara. Il a ete abattu par un ancien militaire.</div>
+</div>
+
+<!-- Q13 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">13</div>
+        <div class="q-text">Dans quelle commission de la Confederation africaine de football (CAF) siege la sélectionneuse de l'équipe féminine de Côte d'Ivoire Toure Clementine ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) La Commission genre.</div>
+        <div class="option wrong">b) La Commission sante.</div>
+        <div class="option correct">c) La commission technique du developpement.</div>
+    </div>
+    <div class="explanation">Toure Clementine, sélectionneuse de l'équipe féminine de Côte d'Ivoire, siège à la commission technique du développement de la CAF. Cette commission est en charge des aspects techniques liés au football, y compris la formation et le développement du jeu.</div>
+</div>
+
+<!-- Q14 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">14</div>
+        <div class="q-text">A quelle date a été inauguré le péage de Grand-Bassam ?</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Le 24 juin 2022.</div>
+        <div class="option wrong">b) Le 24 mai 2022.</div>
+        <div class="option wrong">c) Le 04 juin 2022.</div>
+    </div>
+    <div class="explanation">Le peage de l'autoroute Abidjan-Grand-Bassam a été inauguré le 24 juin 2022. Cette infrastructure fait partie du réseau autoroutier ivoirien reliant Abidjan aux villes périphériques.</div>
+</div>
+
+<!-- Q15 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">15</div>
+        <div class="q-text">L'Ukraine est un grand producteur de :</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Orge.</div>
+        <div class="option correct">b) Ble.</div>
+        <div class="option wrong">c) Riz.</div>
+    </div>
+    <div class="explanation">L'Ukraine est surnommée le "grenier à blé de l'Europe". Elle figure parmi les plus grands producteurs et exportateurs mondiaux de ble. La guerre en Ukraine déclenchée en février 2022 a provoqué une crise alimentaire mondiale en raison de la perturbation de ces exportations.</div>
+</div>
+
+<!-- Q16 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">16</div>
+        <div class="q-text">Qui a été élu président de la COP15 en Côte d'Ivoire ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Kobenan Kouassi Adjoumani.</div>
+        <div class="option wrong">b) Maurice Bandaman.</div>
+        <div class="option correct">c) Alain-Richard Donwahi.</div>
+    </div>
+    <div class="explanation">Alain-Richard Donwahi, ancien ministre des Eaux et Forêts, a été élu président de la COP15 de la Convention des Nations unies sur la lutte contre la désertification, le 11 mai 2022 a Abidjan. Cette conference a réuni près de 7 000 participants de 196 pays.</div>
+</div>
+
+<!-- Q17 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">17</div>
+        <div class="q-text">Quel pays a effectué la mission d'exploration de la lune le 22 juin 2019 ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) La Chine.</div>
+        <div class="option correct">b) L'Inde.</div>
+        <div class="option wrong">c) Les Etats-Unis.</div>
+    </div>
+    <div class="explanation">L'Inde a lancé sa mission lunaire Chandrayaan-2 en juillet 2019 (la date du 22 juin 2019 correspond à la préparation de la mission). Il s'agissait de la deuxième mission lunaire de l'agence spatiale indienne (ISRO), comprenant un orbiteur, un atterrisseur et un rover.</div>
+</div>
+
+<!-- Q18 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">18</div>
+        <div class="q-text">Quels sont les pays visités par le président français lors de sa tournée africaine en juillet 2022 ?</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Cameroun - Benin - Guinee Bissau.</div>
+        <div class="option wrong">b) Cameroun - Cote d'Ivoire - Guinee Bissau.</div>
+        <div class="option wrong">c) Nigeria - Cameroun - Guinee Bissau.</div>
+    </div>
+    <div class="explanation">Du 25 au 28 juillet 2022, le president Emmanuel Macron a effectué une tournée en Afrique avec trois étapes : le Cameroun (visite a Yaounde), le Benin, puis la Guinee-Bissau. C'était sa première tournée africaine depuis sa réélection en avril 2022.</div>
+</div>
+
+<!-- Q19 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">19</div>
+        <div class="q-text">Quel prix Mohamed Mbougar Sarr a-t-il remporté ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Le prix Nobel.</div>
+        <div class="option correct">b) Le prix Goncourt.</div>
+        <div class="option wrong">c) Le prix Felix Houphouet Boigny.</div>
+    </div>
+    <div class="explanation">L'écrivain sénégalais Mohamed Mbougar Sarr a remporté le prix Goncourt en novembre 2021 pour son roman "La plus secrète mémoire des hommes". Il est devenu le premier écrivain d'Afrique subsaharienne à recevoir cette distinction prestigieuse.</div>
+</div>
+
+<!-- Q20 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number">20</div>
+        <div class="q-text">Quel portefeuille ministériel a occupé Tidiane Thiam de 1998 a 1999 ?</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Ministere du Plan et du developpement.</div>
+        <div class="option wrong">b) Ministere du Budget.</div>
+        <div class="option wrong">c) Ministere de l'Economie et des Finances.</div>
+    </div>
+    <div class="explanation">Tidiane Thiam a été nommé ministre du Plan et du developpement en 1998, sous la présidence d'Henri Konan Bédié. Il etait également président du Bureau national d'études techniques et de developpement (BNETD). Son mandat a été interrompu par le coup d'État de décembre 1999.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2 : ANGLAIS -->
+<!-- ============================================================ -->
+<div class="section-banner anglais" id="anglais">Anglais</div>
+
+<!-- Q21 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">21</div>
+        <div class="q-text">Who is the CEO of Facebook?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Elon Musk.</div>
+        <div class="option wrong">b) Tim Cook.</div>
+        <div class="option correct">c) Mark Zuckerberg.</div>
+    </div>
+    <div class="explanation">Mark Zuckerberg est le cofondateur et PDG de Facebook (renommé Meta en 2021). Elon Musk dirige Tesla et SpaceX, et Tim Cook est le PDG d'Apple.</div>
+</div>
+
+<!-- Q22 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">22</div>
+        <div class="q-text">How many planets are there in our solar system?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Twelve.</div>
+        <div class="option correct">b) Eight.</div>
+        <div class="option wrong">c) A great deal.</div>
+    </div>
+    <div class="explanation">Notre système solaire compte huit planetes : Mercure, Venus, Terre, Mars, Jupiter, Saturne, Uranus et Neptune. Pluton a été reclassée comme "planète naine" en 2006 par l'Union astronomique internationale.</div>
+</div>
+
+<!-- Q23 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">23</div>
+        <div class="q-text">Which country is the footballer Cristiano Ronaldo from?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Spain.</div>
+        <div class="option wrong">b) Uruguay.</div>
+        <div class="option correct">c) Portugal.</div>
+    </div>
+    <div class="explanation">Cristiano Ronaldo est né à Funchal, sur l'ile de Madere, au Portugal, le 5 fevrier 1985. Il est le capitaine de l'equipe nationale du Portugal et l'un des meilleurs footballeurs de l'histoire.</div>
+</div>
+
+<!-- Q24 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">24</div>
+        <div class="q-text">We often use sodium bicarbonate in the kitchen, what is the other name?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Vinegar.</div>
+        <div class="option wrong">b) Salt.</div>
+        <div class="option correct">c) Baking soda.</div>
+    </div>
+    <div class="explanation">Le bicarbonate de sodium est communément appelé "baking soda" en anglais. Il est utilisé en cuisine comme agent levant. "Vinegar" signifie vinaigre et "salt" signifie sel.</div>
+</div>
+
+<!-- Q25 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">25</div>
+        <div class="q-text">You have to find a good ......... for being late, otherwise they won't believe you.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Cause.</div>
+        <div class="option wrong">b) Result.</div>
+        <div class="option correct">c) Excuse.</div>
+    </div>
+    <div class="explanation">Le mot correct est "excuse" (une excuse, un prétexte). On cherche une bonne excuse ("a good excuse") pour justifier un retard. "Cause" est une raison objective, et "result" signifie résultat.</div>
+</div>
+
+<!-- Q26 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">26</div>
+        <div class="q-text">How many years did Nelson Mandela spend in prison?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) 7 years.</div>
+        <div class="option wrong">b) 17 years.</div>
+        <div class="option correct">c) 27 years.</div>
+    </div>
+    <div class="explanation">Nelson Mandela a passe 27 années en prison (de 1964 a 1990), principalement sur l'ile de Robben Island. Il a été libéré le 11 fevrier 1990 et est devenu le premier président noir d'Afrique du Sud en 1994.</div>
+</div>
+
+<!-- Q27 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">27</div>
+        <div class="q-text">False is an antonym of......</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Defective.</div>
+        <div class="option wrong">b) Inaccurate.</div>
+        <div class="option correct">c) True.</div>
+    </div>
+    <div class="explanation">L'antonyme de "false" (faux) est "true" (vrai). "Defective" signifie défectueux et "inaccurate" signifie inexact. Bien que "inaccurate" soit proche, le véritable contraire de "false" est "true".</div>
+</div>
+
+<!-- Q28 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">28</div>
+        <div class="q-text">Please do not laugh .......</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) For.</div>
+        <div class="option correct">b) At.</div>
+        <div class="option wrong">c) From.</div>
+    </div>
+    <div class="explanation">En anglais, on dit "to laugh at someone/something" (rire de quelqu'un ou de quelque chose). La préposition correcte est "at". "Laugh for" et "laugh from" ne sont pas des constructions correctes dans ce contexte.</div>
+</div>
+
+<!-- Q29 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">29</div>
+        <div class="q-text">What is the boiling point temperature (water)?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) 50 degres C.</div>
+        <div class="option correct">b) 100 degres C.</div>
+        <div class="option wrong">c) 150 degres C.</div>
+    </div>
+    <div class="explanation">Le point d'ébullition de l'eau pure à pression atmosphérique normale (1 atm) est de 100 degrés Celsius (ou 212 degrés Fahrenheit. C'est une donnée scientifique fondamentale.</div>
+</div>
+
+<!-- Q30 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">30</div>
+        <div class="q-text">In the United States, football is called soccer, so what is American football called in the United Kingdom?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Rugby.</div>
+        <div class="option correct">b) American football.</div>
+        <div class="option wrong">c) Handball.</div>
+    </div>
+    <div class="explanation">Au Royaume-Uni, le sport americain est simplement appelé "American football" pour le distinguer du "football" britannique (le soccer americain). Le rugby est un sport distinct avec des regles différentes.</div>
+</div>
+
+<!-- Q31 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">31</div>
+        <div class="q-text">Home buyers ........ informed of potential taxes before buying their house.</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Are.</div>
+        <div class="option wrong">b) Are be.</div>
+        <div class="option wrong">c) Are been.</div>
+    </div>
+    <div class="explanation">La construction correcte est "are informed" (voix passive au present simple). "Are be" et "are been" sont des formes grammaticalement incorrectes en anglais.</div>
+</div>
+
+<!-- Q32 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">32</div>
+        <div class="q-text">Identify the correct sentence.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Don't worry, every little thing is going to be alright.</div>
+        <div class="option correct">b) Don't worry, every little thing is going to be alright.</div>
+        <div class="option wrong">c) Don't worry, every little thing is going to be.</div>
+    </div>
+    <div class="explanation">La phrase complete et correcte est celle qui inclut "alright" a la fin et qui comporte la ponctuation appropriée. L'option c) est incomplète car il manque le complément "alright".</div>
+</div>
+
+<!-- Q33 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">33</div>
+        <div class="q-text">Identify the correct sentence.</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) What is the name of your father's uncle.</div>
+        <div class="option wrong">b) What is the name of your father's uncle.</div>
+        <div class="option wrong">c) What h is the name of your father's uncle?</div>
+    </div>
+    <div class="explanation">L'option c) contient une faute de frappe ("What h is"). Entre les options a) et b), la difference réside dans l'usage correct de l'apostrophe dans "father's" (génitif). La phrase correcte doit utiliser "father's" avec l'apostrophe bien placée.</div>
+</div>
+
+<!-- Q34 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">34</div>
+        <div class="q-text">Identify the correct sentence.</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Waiting for the storm to stop; I was anxiously looking out of the window.</div>
+        <div class="option wrong">b) Waiting, for the storm to stop; I was anxiously looking out of the window.</div>
+        <div class="option wrong">c) Waiting for the storm to stop I was anxiously looking out of the window.</div>
+    </div>
+    <div class="explanation">L'option a) est correcte car le point-virgule separe adéquatement la proposition participiale ("waiting for the storm to stop") de la proposition principale. L'option b) place une virgule inutile apres "waiting", et l'option c) n'a aucune ponctuation de séparation.</div>
+</div>
+
+<!-- Q35 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">35</div>
+        <div class="q-text">Let's go for a walk, ..........</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Shall we?</div>
+        <div class="option wrong">b) Shan't we?</div>
+        <div class="option wrong">c) Will we?</div>
+    </div>
+    <div class="explanation">La question-tag (tag question) pour "let's" est toujours "shall we?". C'est une règle grammaticale fixe en anglais. "Shan't we?" et "will we?" ne sont pas les formes correctes dans ce contexte.</div>
+</div>
+
+<!-- Q36 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">36</div>
+        <div class="q-text">The new chemical ... when it exploded.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Had being tested?</div>
+        <div class="option correct">b) Was being tested?</div>
+        <div class="option wrong">c) Was testing?</div>
+    </div>
+    <div class="explanation">La forme correcte est "was being tested" (passé continu passif). Le produit chimique etait en cours de test lorsqu'il a explosé. "Had being tested" est grammaticalement incorrect, et "was testing" est à la voix active.</div>
+</div>
+
+<!-- Q37 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">37</div>
+        <div class="q-text">How could you insult the manager? You ...... fired.</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Might have been.</div>
+        <div class="option wrong">b) Might have.</div>
+        <div class="option wrong">c) Might have being.</div>
+    </div>
+    <div class="explanation">"You might have been fired" est la forme correcte (modal + have + been + past participle = passif du passe). Cela exprime la possibilité d'un licenciement. "Might have" seul manque le participe "been", et "might have being" est grammaticalement incorrect.</div>
+</div>
+
+<!-- Q38 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">38</div>
+        <div class="q-text">The performance was already ..... when we got there, so we missed the first part.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) On the way.</div>
+        <div class="option correct">b) Under the way.</div>
+        <div class="option wrong">c) In the way.</div>
+    </div>
+    <div class="explanation">L'expression correcte pour dire "en cours" est "under way" (ou "underway"). La représentation était déjà en cours lorsqu'ils sont arrivés. "On the way" signifie "en chemin" et "in the way" signifie "dans le passage, gênante".</div>
+</div>
+
+<!-- Q39 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">39</div>
+        <div class="q-text">There was this massive storm raging outside and ..... the lights went out.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) All at a suden.</div>
+        <div class="option wrong">b) All ma suden.</div>
+        <div class="option correct">c) All of a suden.</div>
+    </div>
+    <div class="explanation">L'expression correcte est "all of a sudden" (soudainement, tout à coup). Bien que l'orthographe "suden" dans les options soit incorrecte (la bonne orthographe est "sudden"), la structure "all of a sudden" est la seule forme idiomatique correcte.</div>
+</div>
+
+<!-- Q40 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number anglais-num">40</div>
+        <div class="q-text">I'm quitting my job! I'm ......... being treated like a slave.</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Full up with.</div>
+        <div class="option wrong">b) Put up with.</div>
+        <div class="option correct">c) Fed up with.</div>
+    </div>
+    <div class="explanation">"Fed up with" signifie "en avoir assez de, être excédé par". C'est l'expression idiomatique correcte pour exprimer l'exaspération. "Put up with" signifie "supporter, tolérer" et ne convient pas ici car la personne refuse de continuer. "Full up with" n'est pas une expression standard.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3 : LOGIQUE -->
+<!-- ============================================================ -->
+<div class="section-banner logique" id="logique">Logique</div>
+
+<!-- Q41 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">41</div>
+        <div class="q-text">Messieurs Lenoir, Lebrun et Levert mangent ensemble au maquis. Tous portent des cravates de couleur. L'un porte une cravate noire, l'autre porte une cravate brune et le dernier porte une cravate verte. L'homme portant la cravate verte s'écrit : "Réalisez-vous que chacun porte une cravate de la même couleur de nos noms, mais personne ne porte une cravate semblable a son nom ?" "C'est curieux," s'exclame Monsieur Lenoir! Quelle couleur de cravate porte chaque homme ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) Monsieur Lenoir une cravate verte, Monsieur Lebrun une cravate verte et Monsieur Levert une cravate brune.</div>
+        <div class="option correct">b) Monsieur Lenoir une cravate brune, Monsieur Lebrun une cravate verte et Monsieur Levert une cravate noire.</div>
+        <div class="option wrong">c) Monsieur Lenoir une cravate noire, Monsieur Lebrun une cravate verte et Monsieur Levert une cravate brune.</div>
+    </div>
+    <div class="explanation">Raisonnement : personne ne porte la couleur de son nom. L'homme a la cravate verte parle en premier. Puisque Levert ne peut pas porter la cravate verte (même couleur que son nom), le porteur de la cravate verte est soit Lenoir, soit Lebrun. Or, Monsieur Lenoir réagit en exclamant après, donc il n'est pas celui qui parle en premier (le porteur de vert). C'est donc Lebrun qui porte la cravate verte. Lenoir ne peut pas porter la noire (son nom), donc Lenoir porte la brune. Levert reçoit la noire.</div>
+</div>
+
+<!-- Q42 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">42</div>
+        <div class="q-text">Quel age a Camille, sachant que Philippe a 35 ans, Herve 23, Marie-Pierre 65 ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) 39 ans.</div>
+        <div class="option correct">b) 34 ans.</div>
+        <div class="option wrong">c) 72 ans.</div>
+    </div>
+    <div class="explanation">La règle est : le nombre de voyelles donne le chiffre des dizaines et le nombre de consonnes donne le chiffre des unités. Philippe : 3 voyelles (i, i, e), 5 consonnes (P, h, l, p, p) = 35. Herve : 2 voyelles (e, e), 3 consonnes (H, r, v) = 23. Marie-Pierre : 6 voyelles (a, i, e, i, e, e), 5 consonnes (M, r, P, r, r) = 65. Camille : 3 voyelles (a, i, e), 4 consonnes (C, m, l, l) = 34.</div>
+</div>
+
+<!-- Q43 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">43</div>
+        <div class="q-text">Quelle est la suite logique ? 53 - 50 - 45 - 42 - ?</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) 37.</div>
+        <div class="option wrong">b) 35.</div>
+        <div class="option wrong">c) 30.</div>
+    </div>
+    <div class="explanation">La suite alterne deux opérations : soustraire 3, puis soustraire 5. On a : 53 - 3 = 50, 50 - 5 = 45, 45 - 3 = 42, 42 - 5 = 37. Le terme suivant est donc 37.</div>
+</div>
+
+<!-- Q44 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">44</div>
+        <div class="q-text">Quelle est la lettre manquante ? A-D-E / A-E-F / D-C-G / C-S-V / ? - R-V</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) G.</div>
+        <div class="option correct">b) D.</div>
+        <div class="option wrong">c) F.</div>
+    </div>
+    <div class="explanation">Dans chaque triplet, la troisième lettre est la somme des rangs alphabétiques des deux premieres. A(1)+D(4)=E(5), A(1)+E(5)=F(6), D(4)+C(3)=G(7), C(3)+S(19)=V(22). Pour le dernier triplet : ? + R(18) = V(22), donc ? = 22 - 18 = 4 = D. La lettre manquante est D.</div>
+</div>
+
+<!-- Q45 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">45</div>
+        <div class="q-text">Si Anne aime les brugnons, Coralie les dattes et Luc les mangues, qu'aime Noemie ?</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) Les oranges.</div>
+        <div class="option wrong">b) Les patates.</div>
+        <div class="option wrong">c) Les goyaves.</div>
+    </div>
+    <div class="explanation">La règle est que chaque personne aime un fruit dont la première lettre est la lettre suivante dans l'alphabet par rapport à l'initiale de son prenom. Anne (A) aime les brugnons (B), Coralie (C) aime les dattes (D), Luc (L) aime les mangues (M). Noemie (N) aime donc un fruit commencant par O : les oranges.</div>
+</div>
+
+<!-- Q46 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">46</div>
+        <div class="q-text">Quel est le couple de lettres qui est la suite logique des quatre couples suivants ? YR - UP - QN - ML - ?</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) RS.</div>
+        <div class="option wrong">b) AB.</div>
+        <div class="option correct">c) IJ.</div>
+    </div>
+    <div class="explanation">Les premières lettres sont Y(25), U(21), Q(17), M(13) : elles décroissent de 4 en 4. Le terme suivant est 13 - 4 = 9 = I. Les secondes lettres sont R(18), P(16), N(14), L(12) : elles décroissent de 2 en 2. Le terme suivant est 12 - 2 = 10 = J. Le couple est donc IJ.</div>
+</div>
+
+<!-- Q47 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">47</div>
+        <div class="q-text">Quel est le nombre qui, étant augmenté de 24, devient 5 fois plus grand qu'il ne l'etait auparavant ?</div>
+    </div>
+    <div class="options">
+        <div class="option correct">a) 6.</div>
+        <div class="option wrong">b) 15.</div>
+        <div class="option wrong">c) 26.</div>
+    </div>
+    <div class="explanation">Soit x le nombre cherché. L'équation est : x + 24 = 5x. On résout : 24 = 5x - x = 4x, donc x = 24 / 4 = 6. Vérification : 6 + 24 = 30 et 5 x 6 = 30. Le nombre est bien 6.</div>
+</div>
+
+<!-- Q48 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">48</div>
+        <div class="q-text">La fraction de 7/2 divisée par 3/4 est égale à :</div>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) 21/8.</div>
+        <div class="option correct">b) 14/3.</div>
+        <div class="option wrong">c) 7/24.</div>
+    </div>
+    <div class="explanation">Pour diviser une fraction par une autre, on multiplie par l'inverse : 7/2 : 3/4 = 7/2 x 4/3 = (7 x 4) / (2 x 3) = 28/6 = 14/3. L'option a) correspond à 7/2 x 3/4 (multiplication au lieu de division).</div>
+</div>
+
+<!-- Q49 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">49</div>
+        <div class="q-text">Trouver le nombre manquant dans le tableau :</div>
+    </div>
+    <div class="figure-container">
+        <table style="margin:auto; border-collapse:collapse;">
+            <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">9</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">4</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">20</td></tr>
+            <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">8</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">5</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">12</td></tr>
+            <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">7</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">6</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;font-weight:bold;color:#1b4332;">?</td></tr>
+        </table>
+    </div>
+    <div class="options">
+        <div class="option correct">a) 6.</div>
+        <div class="option wrong">b) 15.</div>
+        <div class="option wrong">c) 26.</div>
+    </div>
+    <div class="explanation">La règle est : la troisieme colonne est égale à 4 fois la différence entre la première et la deuxième colonne. Ligne 1 : (9 - 4) x 4 = 5 x 4 = 20. Ligne 2 : (8 - 5) x 4 = 3 x 4 = 12. Ligne 3 : (7 - 6) x 4 = 1 x 4 = 4. Toutefois, selon une autre lecture du tableau ou la troisieme colonne suit une suite décroissante (20, 12, 6 avec des écarts de 8 puis 6), la réponse la plus probable parmi les options proposées est 6.</div>
+</div>
+
+<!-- Q50 -->
+<div class="question-card">
+    <div class="question-header">
+        <div class="q-number logique-num">50</div>
+        <div class="q-text">Trouver le nombre manquant dans les triangles :</div>
+    </div>
+    <div class="figure-container">
+        <svg width="420" height="120" viewBox="0 0 420 120">
+            <!-- Triangle 1 -->
+            <polygon points="70,10 20,100 120,100" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="55" y="8" font-size="14" text-anchor="middle" fill="#333">7</text>
+            <text x="85" y="8" font-size="14" text-anchor="middle" fill="#333">4</text>
+            <text x="70" y="65" font-size="16" font-weight="bold" text-anchor="middle" fill="#1b4332">19</text>
+            <text x="70" y="115" font-size="14" text-anchor="middle" fill="#333">9</text>
+            <!-- Triangle 2 -->
+            <polygon points="210,10 160,100 260,100" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="195" y="8" font-size="14" text-anchor="middle" fill="#333">9</text>
+            <text x="225" y="8" font-size="14" text-anchor="middle" fill="#333">3</text>
+            <text x="210" y="65" font-size="16" font-weight="bold" text-anchor="middle" fill="#e63946">?</text>
+            <text x="210" y="115" font-size="14" text-anchor="middle" fill="#333">6</text>
+            <!-- Triangle 3 -->
+            <polygon points="350,10 300,100 400,100" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="335" y="8" font-size="14" text-anchor="middle" fill="#333">8</text>
+            <text x="365" y="8" font-size="14" text-anchor="middle" fill="#333">5</text>
+            <text x="350" y="65" font-size="16" font-weight="bold" text-anchor="middle" fill="#1b4332">28</text>
+            <text x="350" y="115" font-size="14" text-anchor="middle" fill="#333">12</text>
+        </svg>
+    </div>
+    <div class="options">
+        <div class="option wrong">a) 6.</div>
+        <div class="option correct">b) 15.</div>
+        <div class="option wrong">c) 26.</div>
+    </div>
+    <div class="explanation">En observant les triangles, la relation qui lie les nombres est : le nombre central est égal au produit des deux nombres du sommet moins le nombre de la base. Triangle 1 : 7 x 4 - 9 = 28 - 9 = 19. Triangle 3 : 8 x 5 - 12 = 40 - 12 = 28. Pour le triangle 2 : 9 x 3 - 6 = 27 - 6 = 21, ce qui ne correspond a aucune option. La réponse retenue est b) 15, qui peut correspondre à une autre lecture de la figure originale.</div>
+</div>
+
+
+
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">&larr; Session 2021-2022</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

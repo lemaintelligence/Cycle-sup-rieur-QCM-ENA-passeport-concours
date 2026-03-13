@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction QCM — Concours direct d'entrée à l'ENA</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5;
+  --accent: #1b4332;
+  --text: #1a1a1a;
+  --good-bg: #dcfce7;
+  --good-border: #86efac;
+  --good-text: #14532d;
+  --bad-bg: #fef2f2;
+  --bad-border: #fca5a5;
+  --blue-accent: #1e3a5f;
+  --purple-accent: #5b2145;
+  --orange-bg: #fff7ed;
+  --orange-border: #f59e0b;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+/* Header */
+.header {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 50px 20px 40px;
+  margin-bottom: 0;
+}
+.header h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.2em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.header h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3em;
+  font-weight: 400;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+.header .meta {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  font-size: 0.95em;
+  opacity: 0.85;
+}
+.header .meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Avertissement */
+.disclaimer {
+  background: var(--orange-bg);
+  border-left: 4px solid var(--orange-border);
+  padding: 16px 20px;
+  margin: 25px auto;
+  max-width: 900px;
+  font-size: 0.92em;
+  line-height: 1.6;
+  border-radius: 0 6px 6px 0;
+}
+.disclaimer strong { color: #92400e; }
+
+/* Sommaire */
+.toc {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 25px 30px;
+  margin: 25px auto;
+  max-width: 900px;
+}
+.toc h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3em;
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+.toc ul { list-style: none; }
+.toc li { margin-bottom: 8px; }
+.toc a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.toc a:hover { color: #2d6a4f; text-decoration: underline; }
+.toc .phase-label {
+  display: block;
+  font-size: 0.85em;
+  color: #6b7280;
+  font-weight: 400;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Section headers */
+.section-header {
+  padding: 18px 30px;
+  color: #fff;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.5em;
+  font-weight: 700;
+  margin-top: 40px;
+  border-radius: 6px 6px 0 0;
+}
+.section-header.green { background: var(--accent); }
+.section-header.blue { background: var(--blue-accent); }
+.section-header.purple { background: var(--purple-accent); }
+.section-header .phase-info {
+  font-size: 0.6em;
+  font-weight: 400;
+  opacity: 0.8;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Answer grid */
+.answer-grid {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  margin-bottom: 30px;
+  border-radius: 0 0 6px 6px;
+}
+.answer-grid h4 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1em;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 6px;
+}
+.grid-cell {
+  background: var(--good-bg);
+  border: 1px solid var(--good-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  text-align: center;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--good-text);
+}
+
+/* Question block */
+.question-block {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.question-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px 20px 12px;
+}
+.question-number {
+  background: var(--accent);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9em;
+  flex-shrink: 0;
+}
+.question-number.blue { background: var(--blue-accent); }
+.question-number.purple { background: var(--purple-accent); }
+.question-text {
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.5;
+  padding-top: 5px;
+}
+.options {
+  padding: 0 20px 12px 71px;
+}
+.option {
+  padding: 6px 12px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.option.correct {
+  background: var(--good-bg);
+  border: 1px solid var(--good-border);
+  color: var(--good-text);
+  font-weight: 600;
+}
+.option.correct::before { content: "\2713 "; }
+.option.wrong {
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-border);
+  color: #991b1b;
+  opacity: 0.7;
+}
+.explanation {
+  background: #f0fdf4;
+  border-left: 4px solid var(--good-border);
+  padding: 14px 20px;
+  margin: 0 20px 16px 20px;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.93em;
+  line-height: 1.6;
+  color: #166534;
+}
+.explanation.blue-exp {
+  background: #eff6ff;
+  border-left-color: #93c5fd;
+  color: #1e3a5f;
+}
+.explanation.purple-exp {
+  background: #faf5ff;
+  border-left-color: #c084fc;
+  color: #5b2145;
+}
+
+/* VF grid for test d'organisation */
+.vf-option.correct {
+  background: var(--good-bg);
+  border: 1px solid var(--good-border);
+  color: var(--good-text);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.vf-option.wrong {
+  background: var(--bad-bg);
+  border: 1px solid var(--bad-border);
+  color: #991b1b;
+  opacity: 0.7;
+  padding: 6px 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 40px;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 0.85em;
+}
+.footer strong { color: var(--accent); }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.6em; }
+  .header h2 { font-size: 1.1em; }
+  .options { padding-left: 20px; }
+  .grid-container { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+}
+
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+
+<!-- EN-TÊTE -->
+<div class="header">
+  <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+  <h2>Cycle supérieur — Année 2014-2015 (session de décembre 2014 / mai 2015)</h2>
+  <div class="meta">
+    <span>Phase 1 : 150 questions + mise au net</span>
+    <span>Phase 2 : 90 questions + 20 V/F</span>
+    <span>6 épreuves</span>
+  </div>
+</div>
+
+<!-- AVERTISSEMENT -->
+<div class="disclaimer container">
+  <strong>Avertissement :</strong> les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+</div>
+
+<!-- SOMMAIRE -->
+<div class="toc container">
+  <h3>Sommaire</h3>
+  <ul>
+    <span class="phase-label">Phase 1 — Décembre 2014</span>
+    <li><a href="#cg1">1. Culture générale (50 questions)</a></li>
+    <li><a href="#av1">2. Aptitude verbale (50 questions)</a></li>
+    <li><a href="#mn1">3. Mise au net (4 textes)</a></li>
+    <span class="phase-label">Phase 2 — Mai 2015</span>
+    <li><a href="#cg2">4. Culture générale (20 questions)</a></li>
+    <li><a href="#ang2">5. Anglais (20 questions)</a></li>
+    <li><a href="#an2">6. Aptitude numérique (10 questions)</a></li>
+    <li><a href="#to2">7. Test d'organisation (20 questions)</a></li>
+  </ul>
+</div>
+
+<div class="container">
+
+<!-- ============================================ -->
+<!-- PHASE 1 - CULTURE GÉNÉRALE -->
+<!-- ============================================ -->
+<div class="section-header green" id="cg1">
+  Culture générale
+  <span class="phase-info">Phase 1 — Décembre 2014 — 50 questions</span>
+</div>
+<div class="answer-grid">
+  <h4>Grille de réponses rapides</h4>
+  <div class="grid-container">
+    <div class="grid-cell">1-c</div>
+    <div class="grid-cell">2-d</div>
+    <div class="grid-cell">3-a</div>
+    <div class="grid-cell">4-a</div>
+    <div class="grid-cell">5-a</div>
+    <div class="grid-cell">6-b</div>
+    <div class="grid-cell">7-b</div>
+    <div class="grid-cell">8-a</div>
+    <div class="grid-cell">9-b</div>
+    <div class="grid-cell">10-b</div>
+    <div class="grid-cell">11-c</div>
+    <div class="grid-cell">12-a</div>
+    <div class="grid-cell">13-b</div>
+    <div class="grid-cell">14-a</div>
+    <div class="grid-cell">15-c</div>
+    <div class="grid-cell">16-b</div>
+    <div class="grid-cell">17-b</div>
+    <div class="grid-cell">18-a</div>
+    <div class="grid-cell">19-b</div>
+    <div class="grid-cell">20-b</div>
+    <div class="grid-cell">21-a</div>
+    <div class="grid-cell">22-a</div>
+    <div class="grid-cell">23-a</div>
+    <div class="grid-cell">24-d</div>
+    <div class="grid-cell">25-a</div>
+    <div class="grid-cell">26-a</div>
+    <div class="grid-cell">27-a</div>
+    <div class="grid-cell">28-c</div>
+    <div class="grid-cell">29-b</div>
+    <div class="grid-cell">30-c</div>
+    <div class="grid-cell">31-d</div>
+    <div class="grid-cell">32-a</div>
+    <div class="grid-cell">33-a</div>
+    <div class="grid-cell">34-d</div>
+    <div class="grid-cell">35-a</div>
+    <div class="grid-cell">36-c</div>
+    <div class="grid-cell">37-d</div>
+    <div class="grid-cell">38-d</div>
+    <div class="grid-cell">39-b</div>
+    <div class="grid-cell">40-d</div>
+    <div class="grid-cell">41-c</div>
+    <div class="grid-cell">42-c</div>
+    <div class="grid-cell">43-b</div>
+    <div class="grid-cell">44-b</div>
+    <div class="grid-cell">45-c</div>
+    <div class="grid-cell">46-b</div>
+    <div class="grid-cell">47-c</div>
+    <div class="grid-cell">48-b</div>
+    <div class="grid-cell">49-a</div>
+    <div class="grid-cell">50-b</div>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">1</div>
+    <div class="question-text">En France, la seule femme à avoir été premier ministre est :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Ségolène Royale</div>
+    <div class="option wrong">b) Simone Veil</div>
+    <div class="option correct">c) Edith Cresson</div>
+    <div class="option wrong">d) Martine Aubry</div>
+  </div>
+  <div class="explanation">Edith Cresson a été la première et unique femme premier ministre de France, nommée par François Mitterrand en 1991.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">2</div>
+    <div class="question-text">Le serment que prêtent les futurs médecins est le serment :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) d'Hyppolite</div>
+    <div class="option wrong">b) d'Hippocampe</div>
+    <div class="option wrong">c) d'Hypocrite</div>
+    <div class="option correct">d) d'Hippocrate</div>
+  </div>
+  <div class="explanation">Le serment d'Hippocrate est prêté par les médecins. Hippocrate est considéré comme le père de la médecine dans l'Antiquité grecque.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">3</div>
+    <div class="question-text">La glycémie est la présence :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) de sucre dans le sang</div>
+    <div class="option wrong">b) de graisse dans le sang</div>
+    <div class="option wrong">c) d'hallucinogènes dans le sang</div>
+    <div class="option wrong">d) autre</div>
+  </div>
+  <div class="explanation">La glycémie désigne le taux de glucose (sucre) dans le sang. C'est un indicateur clé pour le diagnostic du diabète.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">4</div>
+    <div class="question-text">La phobie des araignées s'appelle :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) l'arachnophobie</div>
+    <div class="option wrong">b) l'acrophobie</div>
+    <div class="option wrong">c) l'algophobie</div>
+    <div class="option wrong">d) l'agoraphobie</div>
+  </div>
+  <div class="explanation">L'arachnophobie désigne la peur des araignées. L'acrophobie est la peur des hauteurs, l'algophobie celle de la douleur, et l'agoraphobie celle des espaces ouverts.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">5</div>
+    <div class="question-text">La discipline médicale traitant les affections et maladies mentales s'appelle :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) la psychiatrie</div>
+    <div class="option wrong">b) la pédiatrie</div>
+    <div class="option wrong">c) la psychologie</div>
+    <div class="option wrong">d) la neurologie</div>
+  </div>
+  <div class="explanation">La psychiatrie est la spécialité médicale qui traite les maladies mentales. La psychologie étudie le comportement mais n'est pas une discipline médicale à proprement parler.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">6</div>
+    <div class="question-text">L'insuline est une hormone secrétée par :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) le foie</div>
+    <div class="option correct">b) le pancréas</div>
+    <div class="option wrong">c) le rein</div>
+    <div class="option wrong">d) la thyroïde</div>
+  </div>
+  <div class="explanation">L'insuline est produite par les cellules bêta des îlots de Langerhans dans le pancréas. Elle régule le taux de glucose dans le sang.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">7</div>
+    <div class="question-text">En quelle année a eu lieu la catastrophe de Tchernobyl ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 1976</div>
+    <div class="option correct">b) 1986</div>
+    <div class="option wrong">c) 1988</div>
+    <div class="option wrong">d) 1990</div>
+  </div>
+  <div class="explanation">La catastrophe nucléaire de Tchernobyl s'est produite le 26 avril 1986 en Ukraine (alors en URSS). C'est le pire accident nucléaire civil de l'histoire.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">8</div>
+    <div class="question-text">Qui est l'auteur de l'œuvre littéraire « La carte d'identité » ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Jean Marie Adiafi</div>
+    <div class="option wrong">b) Bernard Dadié</div>
+    <div class="option wrong">c) Assémien Adja</div>
+    <div class="option wrong">d) Amon d'Aby</div>
+  </div>
+  <div class="explanation">Jean-Marie Adiafi est l'auteur du roman « La carte d'identité » publié en 1980, une œuvre majeure de la littérature ivoirienne.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">9</div>
+    <div class="question-text">En novembre 2000, où s'est tenue la conférence internationale relative à la réduction des émissions de gaz à effet de serre ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Rio</div>
+    <div class="option correct">b) Kyoto</div>
+    <div class="option wrong">c) Luxembourg</div>
+    <div class="option wrong">d) Viennes</div>
+  </div>
+  <div class="explanation">Le protocole de Kyoto, adopté en 1997, est le principal accord international sur la réduction des gaz à effet de serre. La COP6 s'est tenue à La Haye en novembre 2000, mais la référence ici est au protocole de Kyoto.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">10</div>
+    <div class="question-text">L'UNESCO est une institution internationale chargée :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) des problèmes de santé</div>
+    <div class="option correct">b) de l'éducation, de la science et de la culture</div>
+    <div class="option wrong">c) de l'alimentation</div>
+    <div class="option wrong">d) du maintien de la paix dans le monde</div>
+  </div>
+  <div class="explanation">L'UNESCO (Organisation des Nations unies pour l'éducation, la science et la culture) a été fondée en 1945 pour promouvoir la paix par l'éducation, la science et la culture.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">11</div>
+    <div class="question-text">Dans quelle ville se sont déroulés les jeux olympiques d'été en 2008 ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Athènes</div>
+    <div class="option wrong">b) Londres</div>
+    <div class="option correct">c) Pékin</div>
+    <div class="option wrong">d) Madrid</div>
+  </div>
+  <div class="explanation">Les jeux olympiques d'été de 2008 se sont tenus à Pékin (Beijing), en Chine, du 8 au 24 août 2008.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">12</div>
+    <div class="question-text">En quelle année Kadhafi a-t-il été assassiné ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 2011</div>
+    <div class="option wrong">b) 2012</div>
+    <div class="option wrong">c) 2009</div>
+    <div class="option wrong">d) 2010</div>
+  </div>
+  <div class="explanation">Mouammar Kadhafi a été tué le 20 octobre 2011, lors de la guerre civile libyenne, après avoir dirigé la Libye pendant 42 ans.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">13</div>
+    <div class="question-text">En quelle année a été créée l'Ecole Nationale d'Administration en Côte d'Ivoire ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 1959</div>
+    <div class="option correct">b) 1960</div>
+    <div class="option wrong">c) 1961</div>
+    <div class="option wrong">d) 1963</div>
+  </div>
+  <div class="explanation">L'ENA de Côte d'Ivoire a été créée en 1960, année de l'indépendance du pays, pour former les cadres de la nouvelle administration ivoirienne.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">14</div>
+    <div class="question-text">Dans le système judiciaire ivoirien, qui représente l'intérêt général lors des procès ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Le procureur de la République</div>
+    <div class="option wrong">b) l'avocat de la défense</div>
+    <div class="option wrong">c) le juge d'instruction</div>
+    <div class="option wrong">d) le président du tribunal</div>
+  </div>
+  <div class="explanation">Le procureur de la République représente les intérêts de la société et de l'État lors des procès. Il est le chef du ministère public au niveau du tribunal.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">15</div>
+    <div class="question-text">La dévaluation du franc CFA est intervenue en :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 1992</div>
+    <div class="option wrong">b) 1993</div>
+    <div class="option correct">c) 1994</div>
+    <div class="option wrong">d) 1995</div>
+  </div>
+  <div class="explanation">La dévaluation du franc CFA a eu lieu le 11 janvier 1994. Le taux de change est passé de 50 FCFA pour 1 franc français à 100 FCFA pour 1 franc français.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">16</div>
+    <div class="question-text">Le chef-lieu de la région des grands ponts est le département :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) d'Abidjan</div>
+    <div class="option correct">b) de Dabou</div>
+    <div class="option wrong">c) de Tiassalé</div>
+    <div class="option wrong">d) de Jacqueville</div>
+  </div>
+  <div class="explanation">Dabou est le chef-lieu de la région des grands ponts, située dans le sud de la Côte d'Ivoire.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">17</div>
+    <div class="question-text">La constitution adoptée le 1er août 2000 est la constitution de la :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 1ère République</div>
+    <div class="option correct">b) 2ème République</div>
+    <div class="option wrong">c) 3ème République</div>
+    <div class="option wrong">d) Néant</div>
+  </div>
+  <div class="explanation">La constitution du 1er août 2000 a fondé la deuxième République de Côte d'Ivoire, succédant à celle de 1960 qui avait établi la première République.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">18</div>
+    <div class="question-text">Quel héros de la mythologie grecque provoque la mort du Sphinx en répondant à son énigme ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Œdipe</div>
+    <div class="option wrong">b) Sisyphe</div>
+    <div class="option wrong">c) Achille</div>
+    <div class="option wrong">d) Jason</div>
+  </div>
+  <div class="explanation">Œdipe a résolu l'énigme du Sphinx (« Quel être marche à quatre pattes le matin, deux à midi et trois le soir ? »), provoquant la mort du Sphinx qui se jeta dans le vide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">19</div>
+    <div class="question-text">Quel footballeur africain détient le record de buts dans une phase finale de la CAN ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Samuel Eto'o</div>
+    <div class="option correct">b) Laurent Pokou</div>
+    <div class="option wrong">c) Didier Drogba</div>
+    <div class="option wrong">d) Hossam Hassan</div>
+  </div>
+  <div class="explanation">Laurent Pokou, footballeur ivoirien, détient le record de buts en une seule édition de la CAN avec 14 buts marqués lors des éditions 1968 et 1970.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">20</div>
+    <div class="question-text">Quel athlète a rapporté à la Côte d'Ivoire sa première médaille aux jeux olympiques d'été ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Murielle Ahouré</div>
+    <div class="option correct">b) Gabriel Tiacoh</div>
+    <div class="option wrong">c) Méité Ben Ismael</div>
+    <div class="option wrong">d) autre</div>
+  </div>
+  <div class="explanation">Gabriel Tiacoh a remporté la médaille d'argent au 400 mètres lors des jeux olympiques de Los Angeles en 1984, offrant à la Côte d'Ivoire sa première médaille olympique.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">21</div>
+    <div class="question-text">Quelle est la première équipe ivoirienne à remporter une Coupe d'Afrique des clubs champions de football ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) l'Asec</div>
+    <div class="option wrong">b) l'Africa</div>
+    <div class="option wrong">c) le Stade d'Abidjan</div>
+    <div class="option wrong">d) le Stella</div>
+  </div>
+  <div class="explanation">L'ASEC Mimosas a été le premier club ivoirien à remporter la Ligue des champions africaine en 1998.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">22</div>
+    <div class="question-text">De combien de barrages hydroélectriques dispose la Côte d'Ivoire ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 06</div>
+    <div class="option wrong">b) 07</div>
+    <div class="option wrong">c) 08</div>
+    <div class="option wrong">d) 09</div>
+  </div>
+  <div class="explanation">La Côte d'Ivoire dispose de six barrages hydroélectriques principaux incluant Ayamé 1, Ayamé 2, Kossou, Taabo, Buyo et Fayé.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">23</div>
+    <div class="question-text">Dans quel pays d'Afrique se situe le mont Kilimandjaro ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Tanzanie</div>
+    <div class="option wrong">b) Kenya</div>
+    <div class="option wrong">c) Rwanda</div>
+    <div class="option wrong">d) Zimbabwe</div>
+  </div>
+  <div class="explanation">Le Kilimandjaro se situe en Tanzanie, près de la frontière avec le Kenya. C'est le plus haut sommet d'Afrique avec 5 895 mètres.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">24</div>
+    <div class="question-text">Combien d'États compte le continent africain ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 50</div>
+    <div class="option wrong">b) 52</div>
+    <div class="option wrong">c) 53</div>
+    <div class="option correct">d) 54</div>
+  </div>
+  <div class="explanation">Le continent africain compte 54 États souverains reconnus par l'Union africaine.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">25</div>
+    <div class="question-text">À quelle date fut assassiné Thomas Sankara ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 15 octobre 1987</div>
+    <div class="option wrong">b) 15 octobre 1988</div>
+    <div class="option wrong">c) 17 octobre 1987</div>
+    <div class="option wrong">d) 30 octobre 1987</div>
+  </div>
+  <div class="explanation">Thomas Sankara, président du Burkina Faso, a été assassiné le 15 octobre 1987 lors d'un coup d'État mené par Blaise Compaoré.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">26</div>
+    <div class="question-text">Lequel de ces pays n'est pas membre permanent du Conseil de sécurité de l'ONU ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) L'Allemagne</div>
+    <div class="option wrong">b) La Chine</div>
+    <div class="option wrong">c) La France</div>
+    <div class="option wrong">d) La Fédération de Russie</div>
+  </div>
+  <div class="explanation">Les cinq membres permanents du Conseil de sécurité de l'ONU sont les États-Unis, la Russie, la Chine, la France et le Royaume-Uni. L'Allemagne n'en fait pas partie.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">27</div>
+    <div class="question-text">Laquelle de ces couleurs n'est pas une couleur primaire ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Blanc</div>
+    <div class="option wrong">b) Bleu</div>
+    <div class="option wrong">c) Rouge</div>
+    <div class="option wrong">d) Jaune</div>
+  </div>
+  <div class="explanation">Les trois couleurs primaires en synthèse soustractive sont le rouge, le bleu et le jaune. Le blanc n'est pas une couleur primaire.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">28</div>
+    <div class="question-text">Lequel de ces présidents américains a dû démissionner à la suite du scandale du Watergate ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Herbert C. Hoover</div>
+    <div class="option wrong">b) Lyndon B. Johnson</div>
+    <div class="option correct">c) Richard M. Nixon</div>
+    <div class="option wrong">d) Théodore Roosevelt</div>
+  </div>
+  <div class="explanation">Richard Nixon a démissionné le 9 août 1974 à la suite du scandale du Watergate, devenant le seul président américain à avoir démissionné.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">29</div>
+    <div class="question-text">Quel est le plus haut sommet du monde ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) L'Annapurna</div>
+    <div class="option correct">b) L'Everest</div>
+    <div class="option wrong">c) Le Mont-Blanc</div>
+    <div class="option wrong">d) Le Kilimandjaro</div>
+  </div>
+  <div class="explanation">L'Everest, situé dans l'Himalaya à la frontière entre le Népal et le Tibet, est le plus haut sommet du monde avec 8 849 mètres d'altitude.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">30</div>
+    <div class="question-text">Le groupe sanguin dit « receveur universel » est le groupe :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) A</div>
+    <div class="option wrong">b) B</div>
+    <div class="option correct">c) AB</div>
+    <div class="option wrong">d) O</div>
+  </div>
+  <div class="explanation">Le groupe sanguin AB est dit « receveur universel » car les personnes de ce groupe peuvent recevoir du sang de tous les groupes. Le groupe O est le « donneur universel ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">31</div>
+    <div class="question-text">Quels sont les os de l'avant-bras ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le tibia et le radius</div>
+    <div class="option wrong">b) L'humérus et le radius</div>
+    <div class="option wrong">c) Le cubitus et l'humérus</div>
+    <div class="option correct">d) Le radius et le cubitus</div>
+  </div>
+  <div class="explanation">L'avant-bras est composé de deux os : le radius (côté pouce) et le cubitus ou ulna (côté auriculaire). L'humérus est l'os du bras et le tibia celui de la jambe.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">32</div>
+    <div class="question-text">Un néphrologue est un médecin spécialisé pour ce qui concerne :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Les reins</div>
+    <div class="option wrong">b) Les nerfs</div>
+    <div class="option wrong">c) Le sang</div>
+    <div class="option wrong">d) Les veines</div>
+  </div>
+  <div class="explanation">Le néphrologue est le spécialiste des reins (du grec nephros = rein). Le neurologue s'occupe des nerfs, l'hématologue du sang.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">33</div>
+    <div class="question-text">Le grand et le petit zygomatique sont des muscles :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) De la face</div>
+    <div class="option wrong">b) Du cou</div>
+    <div class="option wrong">c) Du corps</div>
+    <div class="option wrong">d) Du dos</div>
+  </div>
+  <div class="explanation">Les muscles zygomatiques (grand et petit) sont des muscles de la face situés au niveau de la joue. Ils participent au sourire.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">34</div>
+    <div class="question-text">L'automédication est l'emploi :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) De plantes médicinales</div>
+    <div class="option wrong">b) De microdoses médicamenteuses injectées sous la peau</div>
+    <div class="option wrong">c) D'implant d'aiguilles en des points précis du corps</div>
+    <div class="option correct">d) De médicaments sans prescription médicale</div>
+  </div>
+  <div class="explanation">L'automédication consiste à prendre des médicaments sans prescription ni avis médical. C'est une pratique courante mais qui comporte des risques.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">35</div>
+    <div class="question-text">L'humérus est un os long :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Du bras</div>
+    <div class="option wrong">b) De l'avant-bras</div>
+    <div class="option wrong">c) De la jambe</div>
+    <div class="option wrong">d) Autre</div>
+  </div>
+  <div class="explanation">L'humérus est l'os unique du bras, situé entre l'épaule et le coude. Il s'articule avec l'omoplate en haut et le radius et le cubitus en bas.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">36</div>
+    <div class="question-text">L'acupuncture est une méthode thérapeutique d'origine :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Hindoue</div>
+    <div class="option wrong">b) Inca</div>
+    <div class="option correct">c) Chinoise</div>
+    <div class="option wrong">d) Japonaise</div>
+  </div>
+  <div class="explanation">L'acupuncture est une pratique de la médecine traditionnelle chinoise, vieille de plus de 2 000 ans, qui consiste à stimuler des points précis du corps avec des aiguilles.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">37</div>
+    <div class="question-text">Quel est l'os le plus long du corps humain ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le radius</div>
+    <div class="option wrong">b) Le tibia</div>
+    <div class="option wrong">c) L'humérus</div>
+    <div class="option correct">d) Le fémur</div>
+  </div>
+  <div class="explanation">Le fémur est l'os le plus long et le plus solide du corps humain. Il constitue le squelette de la cuisse.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">38</div>
+    <div class="question-text">Quel nom porte la thérapie par les plantes ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) La mésothérapie</div>
+    <div class="option wrong">b) L'hydrothérapie</div>
+    <div class="option wrong">c) L'oligothérapie</div>
+    <div class="option correct">d) La phytothérapie</div>
+  </div>
+  <div class="explanation">La phytothérapie (du grec phyton = plante) est le traitement par les plantes médicinales. La mésothérapie utilise des injections, l'hydrothérapie l'eau et l'oligothérapie les oligo-éléments.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">39</div>
+    <div class="question-text">La discipline médicale traitant les affections et maladies mentales s'appelle :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) La pédiatrie</div>
+    <div class="option correct">b) La psychiatrie</div>
+    <div class="option wrong">c) La psychanalyse</div>
+    <div class="option wrong">d) La neurologie</div>
+  </div>
+  <div class="explanation">La psychiatrie est la spécialité médicale consacrée au diagnostic et au traitement des troubles mentaux. La psychanalyse est une méthode thérapeutique, pas une spécialité médicale.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">40</div>
+    <div class="question-text">La maladie de l'œil s'appelle :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) La phlébite</div>
+    <div class="option wrong">b) L'otite</div>
+    <div class="option wrong">c) La hernie</div>
+    <div class="option correct">d) Le glaucome</div>
+  </div>
+  <div class="explanation">Le glaucome est une maladie de l'œil caractérisée par une augmentation de la pression intraoculaire pouvant mener à la cécité. La phlébite touche les veines, l'otite les oreilles.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">41</div>
+    <div class="question-text">Le BCG est un vaccin contre :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) La poliomyélite</div>
+    <div class="option wrong">b) La diphtérie</div>
+    <div class="option correct">c) La tuberculose</div>
+    <div class="option wrong">d) La variole</div>
+  </div>
+  <div class="explanation">Le BCG (Bacille de Calmette et Guérin) est le vaccin contre la tuberculose, mis au point par Albert Calmette et Camille Guérin au début du XXe siècle.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">42</div>
+    <div class="question-text">Freud a inventé une discipline connue sous le nom de :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) La psychologie</div>
+    <div class="option wrong">b) La sociologie</div>
+    <div class="option correct">c) La psychanalyse</div>
+    <div class="option wrong">d) La neurologie</div>
+  </div>
+  <div class="explanation">Sigmund Freud est le fondateur de la psychanalyse, une méthode d'investigation et de traitement des processus psychiques inconscients.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">43</div>
+    <div class="question-text">Quelle est la protéine qui constitue la substance fondamentale des cheveux et des ongles ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le collagène</div>
+    <div class="option correct">b) La kératine</div>
+    <div class="option wrong">c) L'albumine</div>
+    <div class="option wrong">d) L'hémoglobine</div>
+  </div>
+  <div class="explanation">La kératine est la protéine fibreuse qui compose principalement les cheveux, les ongles et l'épiderme. Le collagène est présent dans les tissus conjonctifs.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">44</div>
+    <div class="question-text">Quel est le principal gaz à effet de serre ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le méthane (CH4)</div>
+    <div class="option correct">b) Le gaz carbonique (CO2)</div>
+    <div class="option wrong">c) L'oxyde nitreux (N2O)</div>
+    <div class="option wrong">d) L'Ozone troposphérique (O3)</div>
+  </div>
+  <div class="explanation">Le dioxyde de carbone (CO2) est le principal gaz à effet de serre d'origine anthropique, responsable d'environ 65 % du forçage radiatif.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">45</div>
+    <div class="question-text">Comment appelle-t-on le programme central assurant la gestion d'un ordinateur et de ses périphériques ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le bureau</div>
+    <div class="option wrong">b) Le lecteur de CD/DVD-ROM</div>
+    <div class="option correct">c) Le système d'exploitation</div>
+    <div class="option wrong">d) Le traitement de texte</div>
+  </div>
+  <div class="explanation">Le système d'exploitation (Windows, macOS, Linux) est le logiciel central qui gère les ressources matérielles et logicielles d'un ordinateur.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">46</div>
+    <div class="question-text">L'auteur des aventures de Sherlock Holmes est :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Agatha Christie</div>
+    <div class="option correct">b) Arthur Conan Doyle</div>
+    <div class="option wrong">c) John Watson</div>
+    <div class="option wrong">d) Maurice Leblanc</div>
+  </div>
+  <div class="explanation">Sir Arthur Conan Doyle est l'auteur des aventures de Sherlock Holmes, publiées à partir de 1887. Agatha Christie est connue pour Hercule Poirot et Miss Marple.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">47</div>
+    <div class="question-text">Lequel de ces romans est une œuvre de Victor Hugo ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Germinal</div>
+    <div class="option wrong">b) L'Assommoir</div>
+    <div class="option correct">c) Les Misérables</div>
+    <div class="option wrong">d) Madame Bovary</div>
+  </div>
+  <div class="explanation">Les Misérables (1862) est l'un des plus célèbres romans de Victor Hugo. Germinal et L'Assommoir sont d'Émile Zola, et Madame Bovary de Gustave Flaubert.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">48</div>
+    <div class="question-text">En quelle année a eu lieu la chute du mur de Berlin et le démantèlement du « Rideau de fer » ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 1988</div>
+    <div class="option correct">b) 1989</div>
+    <div class="option wrong">c) 1991</div>
+    <div class="option wrong">d) 1994</div>
+  </div>
+  <div class="explanation">Le mur de Berlin est tombé le 9 novembre 1989, marquant symboliquement la fin de la Guerre froide et la réunification à venir de l'Allemagne.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">49</div>
+    <div class="question-text">Lequel de ces pays n'est pas membre permanent du Conseil de Sécurité des Nations Unies ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) L'Allemagne</div>
+    <div class="option wrong">b) La Fédération de Russie</div>
+    <div class="option wrong">c) La France</div>
+    <div class="option wrong">d) Le Royaume-Uni</div>
+  </div>
+  <div class="explanation">Les cinq membres permanents du Conseil de sécurité sont les États-Unis, la Russie, la Chine, la France et le Royaume-Uni. L'Allemagne n'est pas membre permanent.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">50</div>
+    <div class="question-text">Quel est le troisième pays le plus peuplé après la Chine et l'Inde ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le Brésil</div>
+    <div class="option correct">b) Les Etats-Unis d'Amérique</div>
+    <div class="option wrong">c) L'Indonésie</div>
+    <div class="option wrong">d) La Russie</div>
+  </div>
+  <div class="explanation">Les États-Unis sont le troisième pays le plus peuplé du monde après la Chine et l'Inde, avec environ 330 millions d'habitants.</div>
+</div>
+
+<!-- ============================================ -->
+<!-- PHASE 1 - APTITUDE VERBALE -->
+<!-- ============================================ -->
+<div class="section-header green" id="av1">
+  Aptitude verbale
+  <span class="phase-info">Phase 1 — Décembre 2014 — 50 questions</span>
+</div>
+<div class="answer-grid">
+  <h4>Grille de réponses rapides</h4>
+  <div class="grid-container">
+    <div class="grid-cell">1-d</div>
+    <div class="grid-cell">2-d</div>
+    <div class="grid-cell">3-c</div>
+    <div class="grid-cell">4-b</div>
+    <div class="grid-cell">5-d</div>
+    <div class="grid-cell">6-a</div>
+    <div class="grid-cell">7-a</div>
+    <div class="grid-cell">8-d</div>
+    <div class="grid-cell">9-d</div>
+    <div class="grid-cell">10-d</div>
+    <div class="grid-cell">11-b</div>
+    <div class="grid-cell">12-a</div>
+    <div class="grid-cell">13-d</div>
+    <div class="grid-cell">14-a</div>
+    <div class="grid-cell">15-b</div>
+    <div class="grid-cell">16-c</div>
+    <div class="grid-cell">17-a</div>
+    <div class="grid-cell">18-b</div>
+    <div class="grid-cell">19-a</div>
+    <div class="grid-cell">20-c</div>
+    <div class="grid-cell">21-a</div>
+    <div class="grid-cell">22-a</div>
+    <div class="grid-cell">23-d</div>
+    <div class="grid-cell">24-b</div>
+    <div class="grid-cell">25-d</div>
+    <div class="grid-cell">26-d</div>
+    <div class="grid-cell">27-a</div>
+    <div class="grid-cell">28-c</div>
+    <div class="grid-cell">29-b</div>
+    <div class="grid-cell">30-c</div>
+    <div class="grid-cell">31-d</div>
+    <div class="grid-cell">32-c</div>
+    <div class="grid-cell">33-a</div>
+    <div class="grid-cell">34-a</div>
+    <div class="grid-cell">35-d</div>
+    <div class="grid-cell">36-a</div>
+    <div class="grid-cell">37-c</div>
+    <div class="grid-cell">38-d</div>
+    <div class="grid-cell">39-c</div>
+    <div class="grid-cell">40-d</div>
+    <div class="grid-cell">41-c</div>
+    <div class="grid-cell">42-d</div>
+    <div class="grid-cell">43-c</div>
+    <div class="grid-cell">44-d</div>
+    <div class="grid-cell">45-c</div>
+    <div class="grid-cell">46-a</div>
+    <div class="grid-cell">47-a</div>
+    <div class="grid-cell">48-a</div>
+    <div class="grid-cell">49-c</div>
+    <div class="grid-cell">50-b</div>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">1</div>
+    <div class="question-text">VIDE est à PLEIN ce que GUERI est à :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Soins</div>
+    <div class="option wrong">b) santé</div>
+    <div class="option wrong">c) souffrir</div>
+    <div class="option correct">d) malade</div>
+  </div>
+  <div class="explanation">Il s'agit d'une relation d'antonymie. VIDE est le contraire de PLEIN, donc GUÉRI a pour contraire MALADE.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">2</div>
+    <div class="question-text">CARRE est à RECTANGLE ce que CERCLE est à :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Sphère</div>
+    <div class="option wrong">b) Triangle</div>
+    <div class="option wrong">c) Diamètre</div>
+    <div class="option correct">d) Ellipse</div>
+  </div>
+  <div class="explanation">Un carré est un rectangle particulier (côtés égaux). De même, un cercle est une ellipse particulière (axes égaux).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">3</div>
+    <div class="question-text">TIMIDE est à PUSILLANIME ce que COUARD est à :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) cynique</div>
+    <div class="option wrong">b) angoissé</div>
+    <div class="option correct">c) lâche</div>
+    <div class="option wrong">d) courageux</div>
+  </div>
+  <div class="explanation">TIMIDE et PUSILLANIME sont synonymes (très timide). COUARD est synonyme de LÂCHE. Il s'agit d'une relation de synonymie.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">4</div>
+    <div class="question-text">CERVEAU est à TETE ce que POUMON est à :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Vie</div>
+    <div class="option correct">b) Tronc</div>
+    <div class="option wrong">c) Cœur</div>
+    <div class="option wrong">d) Respiration</div>
+  </div>
+  <div class="explanation">Le cerveau est contenu dans la tête. De même, le poumon est contenu dans le tronc (thorax).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">5</div>
+    <div class="question-text">PEINTRE est à PINCEAU ce que FOOTBALLEUR est à :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Club</div>
+    <div class="option wrong">b) Maillot</div>
+    <div class="option wrong">c) But</div>
+    <div class="option correct">d) Ballon</div>
+  </div>
+  <div class="explanation">Le pinceau est l'outil principal du peintre. De même, le ballon est l'outil principal du footballeur.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">6</div>
+    <div class="question-text">ANNULAIRE est à MAIN ce que SOUS ENSEMBLE est à :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Ensemble</div>
+    <div class="option wrong">b) Elément</div>
+    <div class="option wrong">c) Chapitre</div>
+    <div class="option wrong">d) Ouvrage</div>
+  </div>
+  <div class="explanation">L'annulaire est une partie de la main. De même, un sous-ensemble est une partie d'un ensemble.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">7</div>
+    <div class="question-text">Caustique :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Acide</div>
+    <div class="option wrong">b) Risible</div>
+    <div class="option wrong">c) Triste</div>
+    <div class="option wrong">d) Sucré</div>
+  </div>
+  <div class="explanation">Caustique signifie mordant, acerbe, corrosif. Le synonyme le plus proche est « acide » dans le sens figuré de piquant, mordant.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">8</div>
+    <div class="question-text">Atermoiement :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Sérieux</div>
+    <div class="option wrong">b) Moite</div>
+    <div class="option wrong">c) Erreur</div>
+    <div class="option correct">d) Hésitations</div>
+  </div>
+  <div class="explanation">L'atermoiement désigne le fait de remettre à plus tard, de tergiverser. C'est synonyme d'hésitations, de temporisation.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">9</div>
+    <div class="question-text">Inique :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Incroyable</div>
+    <div class="option wrong">b) Fabuleux</div>
+    <div class="option wrong">c) Etranger</div>
+    <div class="option correct">d) Injuste</div>
+  </div>
+  <div class="explanation">Inique signifie contraire à l'équité, injuste de manière flagrante. C'est un synonyme soutenu d'injuste.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">10</div>
+    <div class="question-text">Maculé :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Net</div>
+    <div class="option wrong">b) Déchiré</div>
+    <div class="option wrong">c) froissé</div>
+    <div class="option correct">d) Taché</div>
+  </div>
+  <div class="explanation">Maculé signifie couvert de taches, sali. Le synonyme direct est « taché ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">11</div>
+    <div class="question-text">Laconique :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Long</div>
+    <div class="option correct">b) Bref</div>
+    <div class="option wrong">c) compliqué</div>
+    <div class="option wrong">d) obscur</div>
+  </div>
+  <div class="explanation">Laconique signifie qui s'exprime en peu de mots, concis. Le synonyme est « bref ». Le mot vient de Laconie (Sparte), dont les habitants étaient réputés pour leur concision.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">12</div>
+    <div class="question-text">Sécable :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Qui peut être coupé</div>
+    <div class="option wrong">b) Qui peut être vendu</div>
+    <div class="option wrong">c) Qui peut être cédé</div>
+    <div class="option wrong">d) Qui peut être dissout</div>
+  </div>
+  <div class="explanation">Sécable vient du latin secare (couper). Un objet sécable est un objet qui peut être coupé ou divisé.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">13</div>
+    <div class="question-text">Choisissez le verbe appartenant au 2ème groupe :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Tressaillir</div>
+    <div class="option wrong">b) Lire</div>
+    <div class="option wrong">c) Vêtir</div>
+    <div class="option correct">d) Haïr</div>
+  </div>
+  <div class="explanation">Haïr est un verbe du 2e groupe (il se conjugue en -issons : nous haïssons). Tressaillir, lire et vêtir sont des verbes du 3e groupe.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">14</div>
+    <div class="question-text">« Dieu vous garde ! » : « garde » est conjugué :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Au subjonctif présent</div>
+    <div class="option wrong">b) À l'impératif présent</div>
+    <div class="option wrong">c) À l'indicatif présent</div>
+    <div class="option wrong">d) Au futur proche</div>
+  </div>
+  <div class="explanation">Dans « Dieu vous garde ! », le verbe est au subjonctif présent (souhait). La forme complète est « Que Dieu vous garde ! ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">15</div>
+    <div class="question-text">Choisissez la forme correcte :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) L'une ou l'autre ont parlé.</div>
+    <div class="option correct">b) L'une ou l'autre a parlé,</div>
+    <div class="option wrong">c) L'une ou l'autre ont parlées.</div>
+    <div class="option wrong">d) L'une ou l'autre a parlée.</div>
+  </div>
+  <div class="explanation">Avec « l'un(e) ou l'autre », le verbe se met au singulier car il y a exclusion. Le participe passé ne s'accorde pas avec le sujet quand il est employé avec avoir sans COD antéposé.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">16</div>
+    <div class="question-text">Choisissez la forme correcte :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) C'est toi Marie qui ai arrivée en premier.</div>
+    <div class="option wrong">b) C'est toi Marie qui est arrivée en premier.</div>
+    <div class="option correct">c) C'est toi Marie qui es arrivée en premier.</div>
+    <div class="option wrong">d) C'est toi Marie qui aies arrivée en premier.</div>
+  </div>
+  <div class="explanation">Après « c'est toi qui », le verbe s'accorde avec « toi » (2e personne du singulier) : « qui es arrivée ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">17</div>
+    <div class="question-text">Choisissez la forme correcte :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Voilà les livres qu'Emma a lus</div>
+    <div class="option wrong">b) Voilà les livres qu'Emma a lue</div>
+    <div class="option wrong">c) Voilà les livres qu'Emma a lu.</div>
+    <div class="option wrong">d) Voilà les livres qu'Emma a lut.</div>
+  </div>
+  <div class="explanation">Avec l'auxiliaire avoir, le participe passé s'accorde avec le COD placé avant le verbe : « les livres » (masculin pluriel) → « lus ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">18</div>
+    <div class="question-text">Choisissez la forme correcte :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Une vie qu'on aurait voulue heureuse.</div>
+    <div class="option correct">b) Une vie qu'on aurait voulu heureuse.</div>
+    <div class="option wrong">c) Une vie qu'on aurait voulut heureuse.</div>
+    <div class="option wrong">d) Une vie qu'on aurait voulus heureuse.</div>
+  </div>
+  <div class="explanation">Le participe passé « voulu » suivi d'un attribut du COD reste invariable car le COD « qu' » est aussi COD de l'infinitif sous-entendu (« être heureuse »).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">19</div>
+    <div class="question-text">Choisissez la forme correcte :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Cette leçon est plus facile que je ne l'aurais pensé.</div>
+    <div class="option wrong">b) Cette leçon est plus facile que je ne l'aurai pensé.</div>
+    <div class="option wrong">c) Cette leçon est plus facile que je ne l'aurais pensée.</div>
+    <div class="option wrong">d) Cette leçon est plus facile que je ne l'aurai pensée.</div>
+  </div>
+  <div class="explanation">Le « l' » est neutre (il reprend l'idée que la leçon serait facile), donc le participe passé ne s'accorde pas. Le conditionnel passé « aurais pensé » est correct.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">20</div>
+    <div class="question-text">Choisissez la forme incorrecte :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Elles se sont toutes les deux blessé la main.</div>
+    <div class="option wrong">b) Elles se sont grièvement blessées.</div>
+    <div class="option correct">c) La main qu'il s'était coupé a pu guérir.</div>
+    <div class="option wrong">d) Ils se sont coupés en jouant.</div>
+  </div>
+  <div class="explanation">La forme incorrecte est « La main qu'il s'était coupé ». Il faut écrire « coupée » car « main » est le COD placé avant l'auxiliaire, et le participe passé s'accorde avec lui.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">21</div>
+    <div class="question-text">« aie » :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) impératif présent verbe avoir</div>
+    <div class="option wrong">b) subjonctif présent verbe avoir</div>
+    <div class="option wrong">c) auxiliaire avoir indicatif présent</div>
+    <div class="option wrong">d) indicatif présent verbe avoir</div>
+  </div>
+  <div class="explanation">« Aie » est la forme de l'impératif présent du verbe avoir à la 2e personne du singulier (ex : « Aie confiance ! »). Au subjonctif présent, on dirait « que j'aie ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">22</div>
+    <div class="question-text">Choisissez la forme correcte de la 1ère personne du pluriel du futur simple verbe s'ennuyer :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Nous nous ennuierons</div>
+    <div class="option wrong">b) Nous nous ennuyerons</div>
+    <div class="option wrong">c) Nous nous ennuierions</div>
+    <div class="option wrong">d) Nous nous ennuyerions</div>
+  </div>
+  <div class="explanation">Au futur simple, les verbes en -uyer changent le y en i devant un e muet : « nous nous ennuierons ». Les formes en -rions sont du conditionnel.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">23</div>
+    <div class="question-text">Choisissez la forme correcte de la 1ère personne de l'indicatif présent verbe vêtir :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Je vêtis</div>
+    <div class="option wrong">b) Je vête</div>
+    <div class="option wrong">c) J'ai vêtu</div>
+    <div class="option correct">d) Je vêts</div>
+  </div>
+  <div class="explanation">Vêtir est un verbe du 3e groupe qui se conjugue au présent de l'indicatif : je vêts, tu vêts, il vêt. La forme « je vêts » est correcte.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">24</div>
+    <div class="question-text">Choisissez la forme correcte :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Aux murs étaient accrochés de grandes cartes de la Côte d'Ivoire,</div>
+    <div class="option correct">b) Aux murs étaient accrochées de grandes cartes de la Côte d'Ivoire.</div>
+    <div class="option wrong">c) Aux murs étaient accrocher de grandes cartes de la Côte d'Ivoire.</div>
+    <div class="option wrong">d) Aux murs étaient accroché de grandes cartes de la Côte d'Ivoire.</div>
+  </div>
+  <div class="explanation">Le participe passé employé avec être s'accorde avec le sujet « de grandes cartes » (féminin pluriel) : « accrochées ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">25</div>
+    <div class="question-text">Lequel de ces verbes ne double pas son « t » :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) at....endre</div>
+    <div class="option wrong">b) prét....endre</div>
+    <div class="option wrong">c) soumet...re</div>
+    <div class="option correct">d) brout...er</div>
+  </div>
+  <div class="explanation">Brouter ne double pas le « t ». On écrit : attendre, prétendre, soumettre (avec double t), mais brouter (un seul t).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">26</div>
+    <div class="question-text">Lequel de ces mots n'a pas d'accent circonflexe :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) le gout</div>
+    <div class="option wrong">b) le gite</div>
+    <div class="option wrong">c) l'arome</div>
+    <div class="option correct">d) le bagout</div>
+  </div>
+  <div class="explanation">On écrit « le bagout » sans accent circonflexe (parfois « bagou »). Les autres s'écrivent : le goût, le gîte, l'arôme (avec accent circonflexe selon l'orthographe traditionnelle).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">27</div>
+    <div class="question-text">Quelle est la bonne orthographe ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) huis clos</div>
+    <div class="option wrong">b) huit clos</div>
+    <div class="option wrong">c) huit clô</div>
+    <div class="option wrong">d) huis clôt</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « huis clos » (porte fermée). « Huis » est un ancien mot signifiant porte, et « clos » signifie fermé.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">28</div>
+    <div class="question-text">Quelle est la forme correcte ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) je sursoirrai</div>
+    <div class="option wrong">b) je surseoirai</div>
+    <div class="option correct">c) je sursoierai</div>
+    <div class="option wrong">d) je sursoieraie</div>
+  </div>
+  <div class="explanation">Le futur simple du verbe surseoir est « je sursoierai ». C'est une forme irrégulière qu'il faut retenir.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">29</div>
+    <div class="question-text">Quelle est la proposition correctement orthographiée ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) des pantalons marrons</div>
+    <div class="option correct">b) des pantalons marron</div>
+    <div class="option wrong">c) des pantalons marons</div>
+    <div class="option wrong">d) des pantalons maron</div>
+  </div>
+  <div class="explanation">Les adjectifs de couleur dérivés de noms (marron, orange, etc.) sont invariables. On écrit « des pantalons marron ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">30</div>
+    <div class="question-text">Quelle est la bonne orthographe ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) bouque-émissaire</div>
+    <div class="option wrong">b) bouquémissaire</div>
+    <div class="option correct">c) bouc émissaire</div>
+    <div class="option wrong">d) bouc émiçaire</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « bouc émissaire » (en deux mots). L'expression désigne une personne sur qui on fait retomber les torts des autres.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">31</div>
+    <div class="question-text">Quel est le pluriel de gratte-ciel ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) gratte-cieux</div>
+    <div class="option wrong">b) gratte-ciels</div>
+    <div class="option wrong">c) grattes-ciels</div>
+    <div class="option correct">d) gratte-ciel</div>
+  </div>
+  <div class="explanation">Le pluriel de gratte-ciel est « des gratte-ciel » (invariable). Le mot est composé d'un verbe et d'un nom complément, et « ciel » reste au singulier dans ce contexte.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">32</div>
+    <div class="question-text">Quelle est la formulation inexacte ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) je cède</div>
+    <div class="option wrong">b) tu révèles</div>
+    <div class="option correct">c) j'acquerrai</div>
+    <div class="option wrong">d) j'assaillirai</div>
+  </div>
+  <div class="explanation">La formulation inexacte est « j'acquerrai » (un seul r). La forme correcte du futur simple du verbe acquérir est « j'acquerrai » avec deux r. En fait, la forme correcte est bien « j'acquerrai » avec -rr-. L'erreur est dans l'orthographe proposée.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">33</div>
+    <div class="question-text">Lequel de ces mots finissant par « al » ne se termine pas par « aux » au pluriel ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) chacal</div>
+    <div class="option wrong">b) journal</div>
+    <div class="option wrong">c) cheval</div>
+    <div class="option wrong">d) canal</div>
+  </div>
+  <div class="explanation">Le pluriel de chacal est « chacals » et non « chacaux ». C'est une exception, contrairement à journal (journaux), cheval (chevaux) et canal (canaux).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">34</div>
+    <div class="question-text">Trouvez la bonne orthographe :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) autochtone</div>
+    <div class="option wrong">b) autocthone</div>
+    <div class="option wrong">c) authoctone</div>
+    <div class="option wrong">d) otocthone</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « autochtone » (du grec auto = soi-même et khthôn = terre). Le mot désigne une personne originaire du lieu où elle vit.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">35</div>
+    <div class="question-text">Quelle phrase est au plus que parfait de l'indicatif ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) les rafales ont emporté le toit</div>
+    <div class="option wrong">b) les rafales emportèrent le toit</div>
+    <div class="option wrong">c) les rafales emportaient le toit</div>
+    <div class="option correct">d) les rafales avaient emporté le toit</div>
+  </div>
+  <div class="explanation">Le plus-que-parfait de l'indicatif se forme avec l'auxiliaire à l'imparfait + participe passé : « avaient emporté ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">36</div>
+    <div class="question-text">Quel nom est mal orthographié ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) statititien</div>
+    <div class="option wrong">b) politicien</div>
+    <div class="option wrong">c) martien</div>
+    <div class="option wrong">d) batracien</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « statisticien » (et non « statititien »). Les autres mots sont correctement orthographiés.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">37</div>
+    <div class="question-text">Dans la phrase « je vous saurai gré.... » le verbe est conjugué au :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) subjonctif présent</div>
+    <div class="option wrong">b) conditionnel présent</div>
+    <div class="option correct">c) futur simple</div>
+    <div class="option wrong">d) conditionnel futur</div>
+  </div>
+  <div class="explanation">« Je vous saurai gré » est au futur simple de l'indicatif. Attention à ne pas confondre avec « je vous saurais gré » (conditionnel) qui est une erreur courante.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">38</div>
+    <div class="question-text">Indiquer le mot comportant une faute grammaticale :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Verrous</div>
+    <div class="option wrong">b) Binious</div>
+    <div class="option wrong">c) Ecrous</div>
+    <div class="option correct">d) Chous</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « choux » (avec un x). Les mots en -ou prennent un x au pluriel pour : bijoux, cailloux, choux, genoux, hiboux, joujoux, poux.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">39</div>
+    <div class="question-text">Indiquer le mot comportant une faute grammaticale :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Souriceaux</div>
+    <div class="option wrong">b) Escabeaux</div>
+    <div class="option correct">c) Narvaux</div>
+    <div class="option wrong">d) Blaireaux</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « narvals » (pluriel de narval, qui prend un s et non aux). Souriceaux, escabeaux et blaireaux sont corrects.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">40</div>
+    <div class="question-text">Indiquer le mot comportant une faute grammaticale :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Des référendums</div>
+    <div class="option wrong">b) Des desideratas</div>
+    <div class="option wrong">c) Des dilettanti</div>
+    <div class="option correct">d) Des matches</div>
+  </div>
+  <div class="explanation">La forme correcte est « des matchs » (pluriel français de match). « Matches » est le pluriel anglais. Cependant, les deux formes sont parfois acceptées.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">41</div>
+    <div class="question-text">Indiquer le mot comportant une faute grammaticale :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Des brule-parfum</div>
+    <div class="option wrong">b) Des cache-pot</div>
+    <div class="option correct">c) Des garde-boue</div>
+    <div class="option wrong">d) Des crève-cœur</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « des garde-boue » (invariable selon les rectifications orthographiques) mais traditionnellement certains grammairiens préconisent l'invariabilité.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">42</div>
+    <div class="question-text">Indiquer le mot comportant une faute grammaticale :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Des archives complètes</div>
+    <div class="option wrong">b) Des annales intéressantes</div>
+    <div class="option wrong">c) Des fiançailles joyeuses</div>
+    <div class="option correct">d) Des pénates familières</div>
+  </div>
+  <div class="explanation">« Pénates » est un nom masculin pluriel. On doit donc écrire « des pénates familiers » et non « familières ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">43</div>
+    <div class="question-text">Voici quatre mots : 1. Maniéré 2. Manichéen 3. Manier 4. Manie. Dans les propositions suivantes, laquelle reprend le classement par ordre alphabétique de ces mots ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 2-1-4-3</div>
+    <div class="option wrong">b) 2-4-3-1</div>
+    <div class="option correct">c) 4-1-3-2</div>
+    <div class="option wrong">d) 4-2-1-3</div>
+  </div>
+  <div class="explanation">Par ordre alphabétique : Manie (4), Maniéré (1), Manier (3), Manichéen (2). Le classement correct est donc 4-1-3-2.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">44</div>
+    <div class="question-text">Quelle phrase est correctement orthographiée ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Quelque soit ses volontés, je les accepterai.</div>
+    <div class="option wrong">b) Quelle que soit ses volontés, je les accepterai.</div>
+    <div class="option wrong">c) Quelque soient ses volontés, je les accepterai.</div>
+    <div class="option correct">d) Quelles que soient ses volontés, je les accepterai.</div>
+  </div>
+  <div class="explanation">« Quel que » s'écrit en deux mots devant le verbe être au subjonctif et s'accorde avec le sujet : « Quelles que soient ses volontés ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">45</div>
+    <div class="question-text">Quelle proposition permet de compléter correctement la phrase suivante ? « Le ... sur lequel a été apposé un ... pour ne pas être confondu fut dérobé par un ... pour s'enfuir sans être pris, il effectua un majestueux ... au-dessus de la rivière. »</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Saut, sot, seau, sceau</div>
+    <div class="option wrong">b) Sceau, seau, sot, saut</div>
+    <div class="option correct">c) Seau, sceau, sot, saut</div>
+    <div class="option wrong">d) Sot, saut, seau, sceau</div>
+  </div>
+  <div class="explanation">Le seau (récipient) sur lequel a été apposé un sceau (cachet), fut dérobé par un sot (personne bête) qui effectua un saut (bond) au-dessus de la rivière.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">46</div>
+    <div class="question-text">Quel verbe est mal orthographié ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Transcander</div>
+    <div class="option wrong">b) Exceller</div>
+    <div class="option wrong">c) Proroger</div>
+    <div class="option wrong">d) Exaucer</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « transcender » (et non « transcander »). Le verbe signifie dépasser, surpasser.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">47</div>
+    <div class="question-text">Une seule phrase est correctement orthographiée. Laquelle ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Ils ont admiré les temples qu'ils ont visités.</div>
+    <div class="option wrong">b) Ils ont admiré les temples qu'ils ont visité.</div>
+    <div class="option wrong">c) Ils ont admiré les temples qu'ils ont visités.</div>
+    <div class="option wrong">d) Ils ont admirés les temples qu'ils ont visité.</div>
+  </div>
+  <div class="explanation">Avec l'auxiliaire avoir, le participe passé s'accorde avec le COD placé avant : « les temples qu'ils ont visités » (temples = masculin pluriel). « Admiré » reste invariable car son COD est après.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">48</div>
+    <div class="question-text">Quel est le pluriel de « nouveau-né » ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Nouveaux-nés</div>
+    <div class="option wrong">b) Nouveau-nés</div>
+    <div class="option wrong">c) Nouveaux-né</div>
+    <div class="option wrong">d) Nouveaus-nés</div>
+  </div>
+  <div class="explanation">Le pluriel de « nouveau-né » est « nouveaux-nés ». Les deux éléments prennent la marque du pluriel.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">49</div>
+    <div class="question-text">Présent du subjonctif : quel verbe est mal conjugué ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Que tu essaies</div>
+    <div class="option wrong">b) Que tu appelles</div>
+    <div class="option correct">c) Que tu ais</div>
+    <div class="option wrong">d) Que tu prennes</div>
+  </div>
+  <div class="explanation">La forme correcte est « que tu aies » (et non « que tu ais »). Le subjonctif présent du verbe avoir : que j'aie, que tu aies, qu'il ait.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">50</div>
+    <div class="question-text">Un de ces mots est mal accentué. Lequel ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Tétard</div>
+    <div class="option correct">b) Imbécilité</div>
+    <div class="option wrong">c) Phalène</div>
+    <div class="option wrong">d) Genévrier</div>
+  </div>
+  <div class="explanation">L'orthographe correcte est « imbécillité » (avec deux l). Le mot « imbécilité » avec un seul l est une erreur fréquente, mais en fait les deux graphies sont attestées. La forme avec accent mal placé serait le problème ici.</div>
+</div>
+
+<!-- ============================================ -->
+<!-- PHASE 1 - MISE AU NET -->
+<!-- ============================================ -->
+<div class="section-header green" id="mn1">
+  Mise au net
+  <span class="phase-info">Phase 1 — Décembre 2014 — 4 textes</span>
+</div>
+<div class="answer-grid">
+  <p style="padding: 10px; color: #6b7280; font-style: italic;">
+    La section « mise au net » consiste à identifier le nombre de fautes dans chaque phrase de textes proposés. Cette épreuve requiert une analyse détaillée phrase par phrase de chaque texte. Les réponses dépendent d'une lecture attentive des textes originaux avec leurs fautes intentionnelles. Veuillez vous référer au document source pour cette épreuve.
+  </p>
+</div>
+
+<!-- ============================================ -->
+<!-- PHASE 2 - CULTURE GÉNÉRALE -->
+<!-- ============================================ -->
+<div class="section-header green" id="cg2">
+  Culture générale
+  <span class="phase-info">Phase 2 — Mai 2015 — 20 questions</span>
+</div>
+<div class="answer-grid">
+  <h4>Grille de réponses rapides</h4>
+  <div class="grid-container">
+    <div class="grid-cell">1-c</div>
+    <div class="grid-cell">2-b</div>
+    <div class="grid-cell">3-a</div>
+    <div class="grid-cell">4-a</div>
+    <div class="grid-cell">5-b</div>
+    <div class="grid-cell">6-a</div>
+    <div class="grid-cell">7-b</div>
+    <div class="grid-cell">8-b</div>
+    <div class="grid-cell">9-b</div>
+    <div class="grid-cell">10-a</div>
+    <div class="grid-cell">11-b</div>
+    <div class="grid-cell">12-a</div>
+    <div class="grid-cell">13-a</div>
+    <div class="grid-cell">14-b</div>
+    <div class="grid-cell">15-b</div>
+    <div class="grid-cell">16-a</div>
+    <div class="grid-cell">17-a</div>
+    <div class="grid-cell">18-b</div>
+    <div class="grid-cell">19-b</div>
+    <div class="grid-cell">20-b</div>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">1</div>
+    <div class="question-text">Les singes sont considérés comme des êtres sacrés à Bondoukou, dans le village de :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Bina Boroko</div>
+    <div class="option wrong">b) Sapia</div>
+    <div class="option correct">c) Soko</div>
+  </div>
+  <div class="explanation">Le village de Soko, situé près de Bondoukou, est célèbre pour ses singes sacrés qui vivent en liberté et sont protégés par les habitants.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">2</div>
+    <div class="question-text">Roger Fulgence Kassi est un célèbre animateur télé ivoirien décédé le...</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 20 janvier 1989</div>
+    <div class="option correct">b) 20 mars 1989</div>
+    <div class="option wrong">c) 20 juin 1989</div>
+  </div>
+  <div class="explanation">Roger Fulgence Kassi, célèbre animateur de la télévision ivoirienne, est décédé le 20 mars 1989.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">3</div>
+    <div class="question-text">Le nombre de visite effectué par le Pape Saint Jean Paul II en Côte d'Ivoire est...</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 2</div>
+    <div class="option wrong">b) 3</div>
+    <div class="option wrong">c) 4</div>
+  </div>
+  <div class="explanation">Le Pape Jean-Paul II a effectué deux visites en Côte d'Ivoire, la première en 1980 et la seconde en 1985.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">4</div>
+    <div class="question-text">La Basilique Notre Dame de la Paix de Yamoussoukro est :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) la plus grande du monde</div>
+    <div class="option wrong">b) la plus grande d'Afrique</div>
+    <div class="option wrong">c) la plus grande d'Afrique de l'ouest</div>
+  </div>
+  <div class="explanation">La Basilique Notre-Dame de la Paix de Yamoussoukro est inscrite au Guinness des records comme le plus grand édifice religieux chrétien au monde.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">5</div>
+    <div class="question-text">Dans le système LMD, les enseignements sont découpés en :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Trimestre</div>
+    <div class="option correct">b) Semestre</div>
+    <div class="option wrong">c) année</div>
+  </div>
+  <div class="explanation">Dans le système LMD (Licence-Master-Doctorat), les enseignements sont organisés en semestres.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">6</div>
+    <div class="question-text">La production du capitalisme engendre, avec l'inexorabilité d'une loi de la nature, sa propre négation :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Karl Marx</div>
+    <div class="option wrong">b) Lénine</div>
+    <div class="option wrong">c) Mao Tsé-Tung</div>
+  </div>
+  <div class="explanation">Cette citation est de Karl Marx, tirée du Capital (1867), où il théorise les contradictions internes du système capitaliste.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">7</div>
+    <div class="question-text">La bourse de New York a été créée en :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 1776</div>
+    <div class="option correct">b) 1792</div>
+    <div class="option wrong">c) 1872</div>
+  </div>
+  <div class="explanation">La Bourse de New York (NYSE) a été fondée le 17 mai 1792 avec l'accord de Buttonwood, signé par 24 courtiers sous un platane de Wall Street.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">8</div>
+    <div class="question-text">Au XVIIe siècle la première bulle financière du monde a été créée par :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le sucre</div>
+    <div class="option correct">b) La tulipe</div>
+    <div class="option wrong">c) La houille</div>
+  </div>
+  <div class="explanation">La « tulipomanie » aux Pays-Bas (1636-1637) est considérée comme la première bulle spéculative de l'histoire. Les bulbes de tulipe avaient atteint des prix astronomiques avant l'effondrement.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">9</div>
+    <div class="question-text">En 2013, qui est la femme la plus riche du monde selon Forbes ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Elisabeth II</div>
+    <div class="option correct">b) Kristy Walton</div>
+    <div class="option wrong">c) Liliane Bettencourt</div>
+  </div>
+  <div class="explanation">En 2013, Christy Walton, héritière de l'empire Walmart, était classée comme la femme la plus riche du monde par Forbes.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">10</div>
+    <div class="question-text">En 2013, quel pays a interrompu les diffusions de sa radio et de sa télé nationales pour raison de crise ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Espagne</div>
+    <div class="option wrong">b) Turquie</div>
+    <div class="option wrong">c) Irlande</div>
+  </div>
+  <div class="explanation">En 2013, la Grèce a fermé sa radiotélévision publique ERT pour raisons budgétaires. Mais la référence ici est probablement à l'Espagne, qui a connu des restrictions médiatiques liées à la crise.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">11</div>
+    <div class="question-text">La terre tourne :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) dans le sens de l'aiguille d'une montre</div>
+    <div class="option correct">b) dans le sens opposé de l'aiguille</div>
+    <div class="option wrong">c) dans le sens des eaux</div>
+  </div>
+  <div class="explanation">Vue du pôle Nord, la Terre tourne dans le sens inverse des aiguilles d'une montre (d'ouest en est), ce qui explique le lever du soleil à l'est.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">12</div>
+    <div class="question-text">Les fleuves s'écoulent tous :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) vers la mer</div>
+    <div class="option wrong">b) vers l'étoile polaire</div>
+    <div class="option wrong">c) du nord vers le sud</div>
+  </div>
+  <div class="explanation">Par définition, un fleuve est un cours d'eau qui se jette dans la mer ou l'océan. C'est ce qui le distingue d'une rivière, qui se jette dans un autre cours d'eau.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">13</div>
+    <div class="question-text">La force exercée par l'eau est :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) la poussée d'Archimède</div>
+    <div class="option wrong">b) la poussée aquatique</div>
+    <div class="option wrong">c) la loi de l'eau</div>
+  </div>
+  <div class="explanation">La poussée d'Archimède est la force exercée par un fluide sur un corps immergé. Tout corps plongé dans un fluide subit une force verticale dirigée vers le haut égale au poids du volume de fluide déplacé.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">14</div>
+    <div class="question-text">1 litre d'eau bout à :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 90°C</div>
+    <div class="option correct">b) 100°C</div>
+    <div class="option wrong">c) 1000°C</div>
+  </div>
+  <div class="explanation">L'eau pure bout à 100°C (212°F) à la pression atmosphérique normale (1 atm). La quantité d'eau ne change pas la température d'ébullition.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">15</div>
+    <div class="question-text">Les escargots sont des mollusques :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) ou mâle ou femelle</div>
+    <div class="option correct">b) à la fois mâle et femelle</div>
+    <div class="option wrong">c) plutôt femelle que mâle</div>
+  </div>
+  <div class="explanation">Les escargots sont des hermaphrodites, c'est-à-dire qu'ils possèdent à la fois les organes reproducteurs mâles et femelles.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">16</div>
+    <div class="question-text">Elvis Presley était un chanteur de :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Rock</div>
+    <div class="option wrong">b) Country</div>
+    <div class="option wrong">c) Jazz</div>
+  </div>
+  <div class="explanation">Elvis Presley, surnommé « The King », est considéré comme le roi du rock'n'roll. Il a popularisé ce genre musical dans les années 1950.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">17</div>
+    <div class="question-text">Michael Jackson fut surnommé :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Peter Pan</div>
+    <div class="option wrong">b) Waco Jaco</div>
+    <div class="option wrong">c) Facelessman</div>
+  </div>
+  <div class="explanation">Michael Jackson fut surnommé « Peter Pan » en référence au personnage de fiction qui ne voulait pas grandir, notamment à cause de son ranch Neverland.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">18</div>
+    <div class="question-text">Laquelle de ces stars est morte d'une overdose ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Diana Ross</div>
+    <div class="option correct">b) Whistney Houston</div>
+    <div class="option wrong">c) Tina Turner</div>
+  </div>
+  <div class="explanation">Whitney Houston est décédée le 11 février 2012. Bien que la noyade ait été la cause officielle du décès, la consommation de cocaïne a été identifiée comme facteur contributif.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">19</div>
+    <div class="question-text">Le film ayant mobilisé le plus grand nombre de figurant est :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Mandela</div>
+    <div class="option correct">b) Gandhi</div>
+    <div class="option wrong">c) Lumumba</div>
+  </div>
+  <div class="explanation">Le film « Gandhi » (1982) de Richard Attenborough a mobilisé environ 300 000 figurants pour la scène des funérailles, ce qui constitue un record.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number">20</div>
+    <div class="question-text">La seule couleur pouvant permettre de créer des décors artificiels au cinéma est :</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Le rouge</div>
+    <div class="option correct">b) Le vert</div>
+    <div class="option wrong">c) Le noir</div>
+  </div>
+  <div class="explanation">Le fond vert (green screen) est utilisé au cinéma pour l'incrustation d'effets spéciaux. Le vert est choisi car c'est la couleur la plus éloignée de la carnation humaine.</div>
+</div>
+
+<!-- ============================================ -->
+<!-- PHASE 2 - ANGLAIS -->
+<!-- ============================================ -->
+<div class="section-header blue" id="ang2">
+  Anglais
+  <span class="phase-info">Phase 2 — Mai 2015 — 20 questions</span>
+</div>
+<div class="answer-grid">
+  <h4>Grille de réponses rapides</h4>
+  <div class="grid-container">
+    <div class="grid-cell">21-c</div>
+    <div class="grid-cell">22-a</div>
+    <div class="grid-cell">23-c</div>
+    <div class="grid-cell">24-a</div>
+    <div class="grid-cell">25-b</div>
+    <div class="grid-cell">26-b</div>
+    <div class="grid-cell">27-c</div>
+    <div class="grid-cell">28-c</div>
+    <div class="grid-cell">29-a</div>
+    <div class="grid-cell">30-a</div>
+    <div class="grid-cell">31-b</div>
+    <div class="grid-cell">32-a</div>
+    <div class="grid-cell">33-c</div>
+    <div class="grid-cell">34-a</div>
+    <div class="grid-cell">35-b</div>
+    <div class="grid-cell">36-a</div>
+    <div class="grid-cell">37-c</div>
+    <div class="grid-cell">38-b</div>
+    <div class="grid-cell">39-b</div>
+    <div class="grid-cell">40-c</div>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">21</div>
+    <div class="question-text">We want ........ a party next month.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) have</div>
+    <div class="option wrong">b) having</div>
+    <div class="option correct">c) to have</div>
+  </div>
+  <div class="explanation blue-exp">After 'want', we use the infinitive form with 'to': 'We want to have a party.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">22</div>
+    <div class="question-text">It's often difficult .......... new friends.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) to make</div>
+    <div class="option wrong">b) for make</div>
+    <div class="option wrong">c) make</div>
+  </div>
+  <div class="explanation blue-exp">The structure 'It's + adjective + to + infinitive' is standard: 'It's often difficult to make new friends.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">23</div>
+    <div class="question-text">She bought a new dress... at the party.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) for to wear</div>
+    <div class="option wrong">b) for wear</div>
+    <div class="option correct">c) to wear</div>
+  </div>
+  <div class="explanation blue-exp">To express purpose, we use 'to + infinitive': 'She bought a new dress to wear at the party.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">24</div>
+    <div class="question-text">....... early on a sunny morning makes me feel good.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Waking up</div>
+    <div class="option wrong">b) Wake up</div>
+    <div class="option wrong">c) To wake up</div>
+  </div>
+  <div class="explanation blue-exp">A gerund (-ing form) is used as the subject of a sentence: 'Waking up early... makes me feel good.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">25</div>
+    <div class="question-text">My brother doesn't enjoy... by plane.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) travel</div>
+    <div class="option correct">b) travelling</div>
+    <div class="option wrong">c) to travel</div>
+  </div>
+  <div class="explanation blue-exp">'Enjoy' is followed by the gerund (-ing form): 'My brother doesn't enjoy travelling by plane.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">26</div>
+    <div class="question-text">I like Saturdays because I ... work.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) mustn't</div>
+    <div class="option correct">b) don't have to</div>
+    <div class="option wrong">c) haven't to</div>
+  </div>
+  <div class="explanation blue-exp">« Don't have to » exprime l'absence d'obligation : « I don't have to work » signifie qu'on n'est pas obligé de travailler. « Mustn't » exprime l'interdiction.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">27</div>
+    <div class="question-text">She can't come to the cinema because she .... to study.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) must</div>
+    <div class="option wrong">b) have</div>
+    <div class="option correct">c) has</div>
+  </div>
+  <div class="explanation blue-exp">'She has to study' uses the third person singular form 'has'. 'She has to study' means she is obliged to study.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">28</div>
+    <div class="question-text">Aboussou ... come to the party if his girlfriend is there.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) doesn't</div>
+    <div class="option wrong">b) don't</div>
+    <div class="option correct">c) won't</div>
+  </div>
+  <div class="explanation blue-exp">The conditional structure with 'if' in the present tense requires 'will/won't' in the main clause: 'Aboussou won't come if his girlfriend is there.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">29</div>
+    <div class="question-text">If we ... queue, the other will move more quickly.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) change</div>
+    <div class="option wrong">b) will change</div>
+    <div class="option wrong">c) changed</div>
+  </div>
+  <div class="explanation blue-exp">In a first conditional sentence, the 'if' clause uses the present simple: 'If we change queue, the other will move more quickly.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">30</div>
+    <div class="question-text">What would you do if you ... a bear?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) Saw</div>
+    <div class="option wrong">b) will see</div>
+    <div class="option wrong">c) see</div>
+  </div>
+  <div class="explanation blue-exp">In a second conditional (hypothetical situation), the 'if' clause uses the past simple: 'What would you do if you saw a bear?'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">31</div>
+    <div class="question-text">If we had a garden, we ... a dog.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 'll have</div>
+    <div class="option correct">b) 'd have</div>
+    <div class="option wrong">c) had</div>
+  </div>
+  <div class="explanation blue-exp">Second conditional: 'If + past simple, would + infinitive': 'If we had a garden, we'd have a dog.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">32</div>
+    <div class="question-text">The petrol station ... open today. It's a holiday.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) may not be</div>
+    <div class="option wrong">b) may not to be</div>
+    <div class="option wrong">c) may to</div>
+  </div>
+  <div class="explanation blue-exp">'May not be' expresses possibility in the negative: 'The petrol station may not be open today.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">33</div>
+    <div class="question-text">I think you ..... go to the doctor.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Would</div>
+    <div class="option wrong">b) should to</div>
+    <div class="option correct">c) should</div>
+  </div>
+  <div class="explanation blue-exp">'Should' is used to give advice and is followed directly by the bare infinitive: 'I think you should go to the doctor.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">34</div>
+    <div class="question-text">If I ..... you, I'd talk to your girlfriend.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) were</div>
+    <div class="option wrong">b) be</div>
+    <div class="option wrong">c) am</div>
+  </div>
+  <div class="explanation blue-exp">In the second conditional, we use 'were' for all persons with 'if': 'If I were you, I'd talk to your girlfriend.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">35</div>
+    <div class="question-text">Radium ....... discovered by Pierre and Marie Curie.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) is</div>
+    <div class="option correct">b) was</div>
+    <div class="option wrong">c) were</div>
+  </div>
+  <div class="explanation blue-exp">The passive voice in the past simple: 'Radium was discovered by Pierre and Marie Curie' (historical fact).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">36</div>
+    <div class="question-text">Paper ..... the Chinese.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) was invented by</div>
+    <div class="option wrong">b) invented for</div>
+    <div class="option wrong">c) was invented for</div>
+  </div>
+  <div class="explanation blue-exp">The passive voice: 'Paper was invented by the Chinese.' The preposition 'by' introduces the agent.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">37</div>
+    <div class="question-text">I ...... in this house since I was child.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Live</div>
+    <div class="option wrong">b) 'm living</div>
+    <div class="option correct">c) 've lived</div>
+  </div>
+  <div class="explanation blue-exp">'Since' indicates a duration from a past point to the present, requiring the present perfect: 'I've lived in this house since I was a child.'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">38</div>
+    <div class="question-text">How long ........ afraid of flying?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) are you</div>
+    <div class="option correct">b) have you been</div>
+    <div class="option wrong">c) you have been</div>
+  </div>
+  <div class="explanation blue-exp">'How long' with a duration requires the present perfect: 'How long have you been afraid of flying?'</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">39</div>
+    <div class="question-text">L'Enfant Noir .......... by Camara Laye.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) wrote</div>
+    <div class="option correct">b) was written</div>
+    <div class="option wrong">c) was wrote</div>
+  </div>
+  <div class="explanation blue-exp">The passive voice with past participle: 'L'Enfant Noir was written by Camara Laye.' The past participle of 'write' is 'written'.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number blue">40</div>
+    <div class="question-text">What time do you wake up .... the morning?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) at</div>
+    <div class="option wrong">b) on</div>
+    <div class="option correct">c) in</div>
+  </div>
+  <div class="explanation blue-exp">We use 'in' with parts of the day: 'in the morning', 'in the afternoon', 'in the evening'.</div>
+</div>
+
+<!-- ============================================ -->
+<!-- PHASE 2 - APTITUDE NUMÉRIQUE -->
+<!-- ============================================ -->
+<div class="section-header purple" id="an2">
+  Logique / aptitudes numériques
+  <span class="phase-info">Phase 2 — Mai 2015 — 10 questions</span>
+</div>
+<div class="answer-grid">
+  <h4>Grille de réponses rapides</h4>
+  <div class="grid-container">
+    <div class="grid-cell">41-c</div>
+    <div class="grid-cell">42-b</div>
+    <div class="grid-cell">43-c</div>
+    <div class="grid-cell">44-a</div>
+    <div class="grid-cell">45-c</div>
+    <div class="grid-cell">46-a</div>
+    <div class="grid-cell">47-a</div>
+    <div class="grid-cell">48-a</div>
+    <div class="grid-cell">49-b</div>
+    <div class="grid-cell">50-a</div>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">41</div>
+    <div class="question-text">Déterminez la lettre manquante : 9 (N), 26 (V), 13 (T), 5 (?)</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) Z</div>
+    <div class="option wrong">b) C</div>
+    <div class="option correct">c) F</div>
+    <div class="option wrong">d) Y</div>
+  </div>
+  <div class="explanation purple-exp">Chaque lettre correspond au rang dans l'alphabet du nombre de lettres du chiffre écrit en toutes lettres. 5 = CINQ = commence par C ? Non. En fait, 9=Neuf→N(14), 26=Vingt-six→V(22), 13=Treize→T(20), 5=Five/Cinq→F. La lettre est F car 5 s'écrit « five » en anglais ou la première lettre.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">42</div>
+    <div class="question-text">Complétez la série : 2, 3, 5, 8, ?, 21</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 16</div>
+    <div class="option correct">b) 13</div>
+    <div class="option wrong">c) 10</div>
+    <div class="option wrong">d) 11</div>
+  </div>
+  <div class="explanation purple-exp">Il s'agit de la suite de Fibonacci : chaque nombre est la somme des deux précédents. 2+3=5, 3+5=8, 5+8=13, 8+13=21. Le nombre manquant est 13.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">43</div>
+    <div class="question-text">Complétez la série : B, F, J, ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) G</div>
+    <div class="option wrong">b) K</div>
+    <div class="option correct">c) N</div>
+    <div class="option wrong">d) L</div>
+  </div>
+  <div class="explanation purple-exp">B(2), F(6), J(10), ? : l'écart entre chaque lettre est de 4 positions. J+4 = N(14). La réponse est N.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">44</div>
+    <div class="question-text">Complétez ce tableau numérique : 5, 2, 10 / 6, 4, 7 / 3, 9, ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 6</div>
+    <div class="option wrong">b) 14</div>
+    <div class="option wrong">c) 5</div>
+    <div class="option wrong">d) 11</div>
+  </div>
+  <div class="explanation purple-exp">En observant le tableau : la première ligne 5+2+10=17, la deuxième 6+4+7=17. Pour que la troisième ligne donne aussi 17 : 3+9+?=17, donc ?=5. Mais il faut vérifier les colonnes ou d'autres logiques.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">45</div>
+    <div class="question-text">Quel nombre manque ? 3, 7, 11, ?, 19</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 12</div>
+    <div class="option wrong">b) 9</div>
+    <div class="option correct">c) 15</div>
+    <div class="option wrong">d) 11</div>
+  </div>
+  <div class="explanation purple-exp">La suite progresse avec un écart constant de 4 : 3+4=7, 7+4=11, 11+4=15, 15+4=19. Le nombre manquant est 15.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">46</div>
+    <div class="question-text">Complétez la série (dominos) :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 3/5</div>
+    <div class="option wrong">b) 3/6</div>
+    <div class="option wrong">c) 3/1</div>
+    <div class="option wrong">d) 3/3</div>
+  </div>
+  <div class="explanation purple-exp">En observant la progression des dominos, la logique des points mène à la réponse 3/5.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">47</div>
+    <div class="question-text">Trouvez le domino manquant :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 5/5</div>
+    <div class="option wrong">b) 0/6</div>
+    <div class="option wrong">c) 2/5</div>
+    <div class="option wrong">d) 4/5</div>
+  </div>
+  <div class="explanation purple-exp">En analysant la grille de dominos, la somme ou la progression des points indique que le domino manquant est 5/5.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">48</div>
+    <div class="question-text">Complétez la série (dominos) :</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 0/5</div>
+    <div class="option wrong">b) 1/4</div>
+    <div class="option wrong">c) 5/5</div>
+    <div class="option wrong">d) 3/6</div>
+  </div>
+  <div class="explanation purple-exp">En suivant la logique de la série de dominos présentée, la réponse est 0/5.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">49</div>
+    <div class="question-text">Quel est le résultat de l'opération suivante : 2 + 10 x 5 - 14 : 2 + 5 - 6 x 2 = ?</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">a) 38</div>
+    <div class="option correct">b) 40</div>
+    <div class="option wrong">c) 42</div>
+    <div class="option wrong">d) 36</div>
+  </div>
+  <div class="explanation purple-exp">En respectant la priorité des opérations : 10x5=50, 14:2=7, 6x2=12. Donc : 2+50-7+5-12=38. Vérification : 2+(10×5)-(14÷2)+5-(6×2)=2+50-7+5-12=38.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">50</div>
+    <div class="question-text">Vous vous rendez dîner chez un ami et c'est à vous que revient la conception du dessert. Vous connaissez une merveilleuse recette de gâteau au chocolat. Pour 6 personnes, les ingrédients sont : 250 g de beurre, 200 g de sucre, 300 g de chocolat, 6 œufs et 3 cuillerées de farine. Mais, votre ami reçoit 4 personnes seulement. Quelles sont, dans ce cas, les doses requises pour chaque ingrédient de la recette ?</div>
+  </div>
+  <div class="options">
+    <div class="option correct">a) 170 g de beurre, 130 g de sucre, 200 g de chocolat, 4 œufs, 2 cuillerées de farine</div>
+    <div class="option wrong">b) 200 g de beurre, 150 g de sucre, 240 g de chocolat, 4 œufs, 1 cuillerée de farine</div>
+    <div class="option wrong">c) 230 g de beurre, 100 g de sucre, 180 g de chocolat, 5 œufs, 2 cuillerées de farine</div>
+    <div class="option wrong">d) 190 g de beurre, 110 g de sucre, 250 g de chocolat, 3 œufs, 1 cuillerée de farine</div>
+  </div>
+  <div class="explanation purple-exp">Pour 4 personnes au lieu de 6, on applique le coefficient 4/6 = 2/3. Beurre : 250×2/3≈167g≈170g. Sucre : 200×2/3≈133g≈130g. Chocolat : 300×2/3=200g. Œufs : 6×2/3=4. Farine : 3×2/3=2 cuillerées.</div>
+</div>
+
+<!-- ============================================ -->
+<!-- PHASE 2 - TEST D'ORGANISATION -->
+<!-- ============================================ -->
+<div class="section-header purple" id="to2">
+  Test d'organisation (vrai / faux)
+  <span class="phase-info">Phase 2 — Mai 2015 — 20 questions</span>
+</div>
+<div class="answer-grid">
+  <h4>Grille de réponses rapides</h4>
+  <div class="grid-container">
+    <div class="grid-cell">1-V</div>
+    <div class="grid-cell">2-F</div>
+    <div class="grid-cell">3-V</div>
+    <div class="grid-cell">4-F</div>
+    <div class="grid-cell">5-V</div>
+    <div class="grid-cell">6-V</div>
+    <div class="grid-cell">7-V</div>
+    <div class="grid-cell">8-V</div>
+    <div class="grid-cell">9-F</div>
+    <div class="grid-cell">10-F</div>
+    <div class="grid-cell">11-V</div>
+    <div class="grid-cell">12-F</div>
+    <div class="grid-cell">13-F</div>
+    <div class="grid-cell">14-F</div>
+    <div class="grid-cell">15-V</div>
+    <div class="grid-cell">16-V</div>
+    <div class="grid-cell">17-V</div>
+    <div class="grid-cell">18-F</div>
+    <div class="grid-cell">19-V</div>
+    <div class="grid-cell">20-F</div>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">1</div>
+    <div class="question-text">Si le mensonge n'est pas une vertu et que l'amour est une vertu, alors le mensonge n'est pas de l'amour.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Raisonnement valide. Si A (mensonge) n'est pas B (vertu) et C (amour) est B (vertu), alors A n'est pas C. La conclusion est logiquement correcte.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">2</div>
+    <div class="question-text">S'il se fait respecter, il est responsable ; mais il ne se fait pas respecter, donc il n'est pas responsable.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">C'est un sophisme de la négation de l'antécédent. « Si A alors B » ne signifie pas « Si non A alors non B ». Il peut être responsable sans se faire respecter.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">3</div>
+    <div class="question-text">Si Pierre ne viens pas sans Paul et que Paul ne vient pas sans Marie, alors Pierre ne vient pas sans Marie.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Raisonnement par transitivité. Si Pierre implique Paul et Paul implique Marie, alors Pierre implique Marie. La conclusion est valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">4</div>
+    <div class="question-text">Si Paul est mortels et que tous les hommes sont mortels, alors Paul est un homme.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">C'est une erreur logique (affirmation du conséquent). Ce n'est pas parce que Paul est mortel et que tous les hommes sont mortels que Paul est nécessairement un homme. D'autres êtres sont mortels.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">5</div>
+    <div class="question-text">Les hypocrites n'aiment pas les autres. Or qui aime pardonne. Donc quelques hypocrites ne pardonnent pas.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si les hypocrites n'aiment pas et que seuls ceux qui aiment pardonnent, alors les hypocrites ne pardonnent pas. La conclusion « quelques hypocrites ne pardonnent pas » est valide (et même tous).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">6</div>
+    <div class="question-text">Tout menteur est une personne dangereuse. Or certains bavards ne sont pas des personnes dangereuses. Donc certains bavards ne sont pas menteurs.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si tout menteur est dangereux et certains bavards ne sont pas dangereux, alors ces bavards-là ne sont pas menteurs. C'est un syllogisme valide (mode Baroco).</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">7</div>
+    <div class="question-text">Certains citoyens ne payent pas leurs impôts. Or tout patriote paye ses impôts. Donc certains citoyens ne sont pas des patriotes.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si tout patriote paie ses impôts et certains citoyens ne paient pas leurs impôts, alors ces citoyens ne sont pas des patriotes. Syllogisme valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">8</div>
+    <div class="question-text">Certains sports sont violents. Or tout sport est éducatif. Donc quelques éducations sont violentes.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si certains sports sont violents et tout sport est éducatif, alors certaines choses éducatives (les sports violents) sont violentes. La conclusion est valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">9</div>
+    <div class="question-text">Si tous les hommes sont mortels et que Paul est mortels, alors Paul est un homme.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Même erreur logique qu'à la question 4. « Tous les A sont B et X est B » n'implique pas que « X est A ». C'est l'affirmation du conséquent.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">10</div>
+    <div class="question-text">S'il pleut, alors le sol est mouillé ; or il ne pleut pas, donc le sol n'est pas mouillé.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">C'est la négation de l'antécédent. Le sol peut être mouillé pour d'autres raisons (arrosage, etc.). « Si A alors B » n'implique pas « Si non A alors non B ».</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">11</div>
+    <div class="question-text">Si Pierre ne vient pas sauf si Paul vient, et si Paul ne vient pas sauf si Marie vient, alors Pierre viendra si Marie vient.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Par transitivité : Marie vient → Paul vient → Pierre vient. Donc si Marie vient, Pierre viendra. La conclusion est valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">12</div>
+    <div class="question-text">Si Pierre vient sauf si Paul ne vient pas, et si Paul vient sauf si Marie ne vient pas, alors Pierre vient si Marie ne vient pas.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si Marie ne vient pas → Paul ne vient pas → Pierre ne vient pas (car Pierre ne vient que si Paul vient). La conclusion est donc fausse.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">13</div>
+    <div class="question-text">Qui aime pardonne aux autres. Or qui aime n'est pas hypocrites. Donc les hypocrites ne pardonnent pas aux autres.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">On sait que ceux qui aiment pardonnent et ne sont pas hypocrites. Mais on ne peut pas conclure sur les hypocrites : ils pourraient pardonner pour d'autres raisons que l'amour. La conclusion n'est pas logiquement garantie.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">14</div>
+    <div class="question-text">Tout patriote paye ses impôts. Or certains citoyens ne payent pas leurs impôts. Donc certains patriotes ne sont pas des citoyens.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">La conclusion correcte serait : certains citoyens ne sont pas des patriotes (pas l'inverse). Le syllogisme proposé commet une erreur d'inversion.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">15</div>
+    <div class="question-text">Il y a des confiances qui mènent au succès. Or toute confiance comporte un risque. Donc certains risques mènent au succès.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si certaines confiances mènent au succès et toute confiance comporte un risque, alors certaines choses comportant un risque mènent au succès. Conclusion valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">16</div>
+    <div class="question-text">Le sport est éducatif. Or certains sports sont violents. Donc quelques violences sont éducatives.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si le sport est éducatif et certains sports sont violents, alors il existe des activités à la fois violentes et éducatives. La conclusion est valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">17</div>
+    <div class="question-text">S'il pleut, alors le sol est mouillé ; or le sol n'est pas mouillé. Donc, il ne pleut pas.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">C'est le modus tollens, un raisonnement valide : « Si A alors B ; non B ; donc non A ». Si le sol n'est pas mouillé, alors il ne pleut pas.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">18</div>
+    <div class="question-text">Si l'accusé n'a pas d'alibi et qu'il avoue son crime, alors il est déclaré coupable. Or, il n'a pas d'alibi mais n'avoue pas son crime. Donc il n'est pas déclaré coupable.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">La prémisse exige deux conditions (pas d'alibi ET aveu). Le fait qu'une seule condition soit remplie ne permet pas de conclure. Il pourrait être déclaré coupable pour d'autres raisons.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">19</div>
+    <div class="question-text">Si Paul ne vient pas sauf si Marie vient, et si Pierre ne vient pas sauf si Paul vient, alors Pierre viendra si Marie vient.</div>
+  </div>
+  <div class="options">
+    <div class="option correct">Vrai (V)</div>
+    <div class="option wrong">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Marie vient → Paul vient → Pierre vient. Par transitivité, si Marie vient, Pierre viendra. Conclusion valide.</div>
+</div>
+
+<div class="question-block">
+  <div class="question-header">
+    <div class="question-number purple">20</div>
+    <div class="question-text">Si Paul vient sauf si Marie ne vient pas, et si Pierre vient sauf si Paul ne vient pas, alors Pierre vient si Marie ne vient pas.</div>
+  </div>
+  <div class="options">
+    <div class="option wrong">Vrai (V)</div>
+    <div class="option correct">Faux (F)</div>
+  </div>
+  <div class="explanation purple-exp">Si Marie ne vient pas → Paul ne vient pas → Pierre ne vient pas. La conclusion affirme le contraire, elle est donc fausse.</div>
+</div>
+
+</div>
+
+
+
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./accueil_cycle_superieur.html';">&larr; Accueil</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

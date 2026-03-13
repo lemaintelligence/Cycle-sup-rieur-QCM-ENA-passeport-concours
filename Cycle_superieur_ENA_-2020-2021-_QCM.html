@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correction QCM — Concours direct d'entrée à l'ENA — Cycle supérieur 2020-2021</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: #faf8f5;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* EN-TÊTE */
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 3px solid #1b4332;
+        }
+
+        header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1b4332;
+            margin-bottom: 8px;
+        }
+
+        header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .metadata {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .metadata span {
+            background: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+
+        /* AVERTISSEMENT */
+        .disclaimer {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-left: 4px solid #ffa000;
+            padding: 16px 20px;
+            margin: 30px 0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #6d4c00;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #e65100;
+        }
+
+        /* SOMMAIRE */
+        .sommaire {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px 30px;
+            margin: 30px 0;
+        }
+
+        .sommaire h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: #1b4332;
+            margin-bottom: 14px;
+        }
+
+        .sommaire ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sommaire li {
+            margin-bottom: 8px;
+        }
+
+        .sommaire a {
+            text-decoration: none;
+            color: #1b4332;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .sommaire a:hover {
+            color: #2d6a4f;
+            text-decoration: underline;
+        }
+
+        .sommaire .badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            color: #fff;
+            margin-left: 8px;
+            font-weight: 400;
+        }
+
+        /* GRILLE DE RÉPONSES RAPIDES */
+        .grille-section {
+            margin: 30px 0;
+        }
+
+        .grille-section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: #1b4332;
+            margin-bottom: 14px;
+        }
+
+        .grille-matiere {
+            margin-bottom: 20px;
+        }
+
+        .grille-matiere h4 {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        .grille {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .grille-cell {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #14532d;
+        }
+
+        /* SECTIONS */
+        .section-matiere {
+            margin: 40px 0;
+        }
+
+        .section-header {
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .section-header h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* QUESTIONS */
+        .question-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 20px 12px;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: #1b4332;
+            color: #fff;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            padding-top: 6px;
+        }
+
+        .options {
+            padding: 0 20px 14px 70px;
+        }
+
+        .option {
+            padding: 8px 14px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .option.correct {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option.correct::before {
+            content: "✓ ";
+            font-weight: 700;
+        }
+
+        .option.wrong {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #888;
+        }
+
+        .explanation {
+            background: #f0fdf4;
+            border-left: 4px solid #86efac;
+            margin: 0 20px 18px 20px;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.92rem;
+            color: #1a1a1a;
+        }
+
+        .explanation strong {
+            color: #14532d;
+        }
+
+        /* PIED DE PAGE */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 2px solid #1b4332;
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        footer .footer-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            color: #1b4332;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* COULEURS DES SECTIONS */
+        .bg-culture { background-color: #1b4332; }
+        .bg-verbale { background-color: #1b4332; }
+        .bg-anglais { background-color: #1e3a5f; }
+        .bg-organisation { background-color: #5b2145; }
+        .bg-numerique { background-color: #5b2145; }
+
+        .qnum-culture { background-color: #1b4332; }
+        .qnum-verbale { background-color: #1b4332; }
+        .qnum-anglais { background-color: #1e3a5f; }
+        .qnum-organisation { background-color: #5b2145; }
+        .qnum-numerique { background-color: #5b2145; }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            header h2 { font-size: 1.1rem; }
+            .options { padding-left: 20px; }
+            .metadata { gap: 10px; }
+        }
+    
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+    <div class="container">
+
+        <!-- EN-TÊTE -->
+        <header>
+            <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+            <h2>Cycle supérieur — Année 2020-2021 (session de juin 2020)</h2>
+            <div class="metadata">
+                <span>75 questions</span>
+                <span>5 épreuves</span>
+                <span>Durée : 2h</span>
+            </div>
+        </header>
+
+        <!-- AVERTISSEMENT -->
+        <div class="disclaimer">
+            <strong>Avertissement</strong>
+            Les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+        </div>
+
+        <!-- SOMMAIRE -->
+        <div class="sommaire">
+            <h3>Sommaire</h3>
+            <ul>
+                <li><a href="#culture-generale">1. Culture générale</a> <span class="badge bg-culture">Q1 – Q20</span></li>
+                <li><a href="#aptitude-verbale">2. Aptitude verbale</a> <span class="badge bg-verbale">Q21 – Q40</span></li>
+                <li><a href="#anglais">3. Anglais</a> <span class="badge bg-anglais">Q41 – Q60</span></li>
+                <li><a href="#test-organisation">4. Test d'organisation</a> <span class="badge bg-organisation">Q61 – Q65</span></li>
+                <li><a href="#aptitude-numerique">5. Test d'aptitude numérique</a> <span class="badge bg-numerique">Q66 – Q75</span></li>
+            </ul>
+        </div>
+
+        <!-- GRILLE DE RÉPONSES RAPIDES -->
+        <div class="grille-section">
+            <h3>Grille de réponses rapides</h3>
+
+            <div class="grille-matiere">
+                <h4 class="bg-culture" style="display:inline-block;">Culture générale</h4>
+                <div class="grille">
+                    <span class="grille-cell">1-b</span><span class="grille-cell">2-b</span><span class="grille-cell">3-b</span><span class="grille-cell">4-a</span><span class="grille-cell">5-a</span>
+                    <span class="grille-cell">6-b</span><span class="grille-cell">7-a</span><span class="grille-cell">8-b</span><span class="grille-cell">9-c</span><span class="grille-cell">10-b</span>
+                    <span class="grille-cell">11-a</span><span class="grille-cell">12-b</span><span class="grille-cell">13-c</span><span class="grille-cell">14-b</span><span class="grille-cell">15-c</span>
+                    <span class="grille-cell">16-c</span><span class="grille-cell">17-c</span><span class="grille-cell">18-a</span><span class="grille-cell">19-b</span><span class="grille-cell">20-b</span>
+                </div>
+            </div>
+
+            <div class="grille-matiere">
+                <h4 class="bg-verbale" style="display:inline-block;">Aptitude verbale</h4>
+                <div class="grille">
+                    <span class="grille-cell">21-a</span><span class="grille-cell">22-a</span><span class="grille-cell">23-b</span><span class="grille-cell">24-a</span><span class="grille-cell">25-a</span>
+                    <span class="grille-cell">26-b</span><span class="grille-cell">27-a</span><span class="grille-cell">28-a</span><span class="grille-cell">29-b</span><span class="grille-cell">30-a</span>
+                    <span class="grille-cell">31-b</span><span class="grille-cell">32-c</span><span class="grille-cell">33-b</span><span class="grille-cell">34-a</span><span class="grille-cell">35-b</span>
+                    <span class="grille-cell">36-b</span><span class="grille-cell">37-a</span><span class="grille-cell">38-a</span><span class="grille-cell">39-c</span><span class="grille-cell">40-b</span>
+                </div>
+            </div>
+
+            <div class="grille-matiere">
+                <h4 class="bg-anglais" style="display:inline-block;">Anglais</h4>
+                <div class="grille">
+                    <span class="grille-cell">41-b</span><span class="grille-cell">42-c</span><span class="grille-cell">43-b</span><span class="grille-cell">44-b</span><span class="grille-cell">45-a</span>
+                    <span class="grille-cell">46-b</span><span class="grille-cell">47-c</span><span class="grille-cell">48-b</span><span class="grille-cell">49-a</span><span class="grille-cell">50-c</span>
+                    <span class="grille-cell">51-a</span><span class="grille-cell">52-b</span><span class="grille-cell">53-a</span><span class="grille-cell">54-c</span><span class="grille-cell">55-b</span>
+                    <span class="grille-cell">56-a</span><span class="grille-cell">57-b</span><span class="grille-cell">58-a</span><span class="grille-cell">59-b</span><span class="grille-cell">60-a</span>
+                </div>
+            </div>
+
+            <div class="grille-matiere">
+                <h4 class="bg-organisation" style="display:inline-block;">Test d'organisation</h4>
+                <div class="grille">
+                    <span class="grille-cell">61-a</span><span class="grille-cell">62-b</span><span class="grille-cell">63-c</span><span class="grille-cell">64-b</span><span class="grille-cell">65-b</span>
+                </div>
+            </div>
+
+            <div class="grille-matiere">
+                <h4 class="bg-numerique" style="display:inline-block;">Test d'aptitude numérique</h4>
+                <div class="grille">
+                    <span class="grille-cell">66-a</span><span class="grille-cell">67-b</span><span class="grille-cell">68-c</span><span class="grille-cell">69-a</span><span class="grille-cell">70-c</span>
+                    <span class="grille-cell">71-b</span><span class="grille-cell">72-a</span><span class="grille-cell">73-c</span><span class="grille-cell">74-b</span><span class="grille-cell">75-a</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1 : CULTURE GÉNÉRALE -->
+        <!-- ============================================================ -->
+        <div class="section-matiere" id="culture-generale">
+            <div class="section-header bg-culture">
+                <h3>Culture générale (questions 1 à 20)</h3>
+            </div>
+
+            <!-- Q1 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">1</span>
+                    <div class="question-text">En quelle année a été créée l'ENA de Côte d'Ivoire ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 1959</div>
+                    <div class="option correct">b) 1965</div>
+                    <div class="option wrong">c) 1960</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'École nationale d'administration (ENA) de Côte d'Ivoire a été créée en 1965, sous la présidence de Félix Houphouët-Boigny, afin de former les cadres de l'administration publique ivoirienne.
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">2</span>
+                    <div class="question-text">Quelle est l'huile la plus consommée dans le monde ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) L'huile d'olive</div>
+                    <div class="option correct">b) L'huile de palme</div>
+                    <div class="option wrong">c) L'huile de tournesol</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'huile de palme est l'huile végétale la plus consommée au monde. Elle est utilisée dans l'alimentation, les cosmétiques et les biocarburants. Les principaux producteurs sont l'Indonésie et la Malaisie.
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">3</span>
+                    <div class="question-text">Une bactérie est un être vivant constitué ...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) de plusieurs cellules</div>
+                    <div class="option correct">b) d'une seule cellule</div>
+                    <div class="option wrong">c) de zéro (0) cellule</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Les bactéries sont des organismes unicellulaires procaryotes, c'est-à-dire qu'elles sont composées d'une seule cellule dépourvue de noyau délimité par une membrane.
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">4</span>
+                    <div class="question-text">Quel est l'accord international sur le climat qui a été signé en décembre 1997 ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Protocole de Kyoto</div>
+                    <div class="option wrong">b) Protocole d'Oslo</div>
+                    <div class="option wrong">c) Protocole de Paris</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le protocole de Kyoto a été adopté le 11 décembre 1997 lors de la troisième conférence des parties (COP 3) à la Convention-cadre des Nations unies sur les changements climatiques. Il imposait aux pays industrialisés des objectifs de réduction des émissions de gaz à effet de serre.
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">5</span>
+                    <div class="question-text">Qu'invente en 1976, le "banquier des pauvres" bangladais Mohamed YUNUS ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Le micro-crédit</div>
+                    <div class="option wrong">b) Le prêt usurier</div>
+                    <div class="option wrong">c) La banque des femmes</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Muhammad Yunus, économiste bangladais surnommé le "banquier des pauvres", a inventé le concept de micro-crédit en 1976. Il a fondé la Grameen Bank pour accorder de petits prêts aux populations les plus démunies. Il a reçu le prix Nobel de la paix en 2006.
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">6</span>
+                    <div class="question-text">En quelle année les français se sont-ils installés à Assinie en Côte d'Ivoire ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) En 1893</div>
+                    <div class="option correct">b) En 1687</div>
+                    <div class="option wrong">c) En 1896</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Les Français se sont installés à Assinie en 1687, établissant un comptoir commercial sur la côte ivoirienne. Assinie fut l'un des premiers points de contact entre la France et le territoire qui deviendra la Côte d'Ivoire. La colonie de Côte d'Ivoire ne sera officiellement proclamée qu'en 1893.
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">7</span>
+                    <div class="question-text">Mamadou et Bineta sont...</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Deux personnages éponymes de l'ouvrage d'André Davesne</div>
+                    <div class="option wrong">b) Deux célèbres chanteurs maliens</div>
+                    <div class="option wrong">c) Deux personnages des contes d'Ahmadou COMBA</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "Mamadou et Bineta" est un célèbre manuel scolaire de lecture écrit par André Davesne, largement utilisé dans les écoles d'Afrique francophone durant la période coloniale et postcoloniale. Il constitue un repère culturel majeur de l'éducation en Afrique de l'Ouest.
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">8</span>
+                    <div class="question-text">L'Eco diplomatie envisage ...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) D'associer diplomatie et économie</div>
+                    <div class="option correct">b) La promotion des intérêts économiques de la Côte d'Ivoire</div>
+                    <div class="option wrong">c) L'attractivité de l'économie agro-industrielle</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'éco-diplomatie, telle que définie dans le contexte ivoirien, vise spécifiquement la promotion des intérêts économiques de la Côte d'Ivoire à travers l'action diplomatique. Elle utilise le réseau diplomatique pour attirer les investissements et développer les échanges commerciaux du pays.
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">9</span>
+                    <div class="question-text">L'ENA de Côte d'Ivoire compte depuis le 28 décembre 2016 une nouvelle Direction. Il s'agit de la ...........</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Direction de la Formation Continue</div>
+                    <div class="option wrong">b) Direction du Centre de Documentation Informatique</div>
+                    <div class="option correct">c) Direction de la Recherche, de la Veille Stratégique et de l'ingénierie Administrative</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Depuis le 28 décembre 2016, l'ENA de Côte d'Ivoire s'est dotée d'une Direction de la Recherche, de la Veille Stratégique et de l'ingénierie Administrative, témoignant de la volonté de moderniser l'institution et de renforcer ses capacités en matière de recherche appliquée à l'administration publique.
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">10</span>
+                    <div class="question-text">Plus de 300.000 manuscrits africains, datant du VIII<sup>ème</sup> au XVII<sup>ème</sup> sont conservés à ...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Djenné</div>
+                    <div class="option correct">b) Tombouctou</div>
+                    <div class="option wrong">c) Ouarzazate</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Tombouctou, au Mali, est célèbre pour ses manuscrits anciens. Plus de 300 000 manuscrits datant du VIII<sup>e</sup> au XVII<sup>e</sup> siècle y sont conservés dans des bibliothèques privées et publiques. Ces documents témoignent de la richesse intellectuelle de l'Afrique de l'Ouest à travers les siècles.
+                </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">11</span>
+                    <div class="question-text">En quelle année Abidjan est-elle devenue la capitale de la Côte d'Ivoire ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) 1933</div>
+                    <div class="option wrong">b) 1905</div>
+                    <div class="option wrong">c) 1948</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Abidjan est devenue la capitale de la Côte d'Ivoire en 1933, succédant à Bingerville. Elle a conservé ce statut jusqu'en 1983, date à laquelle Yamoussoukro est devenue la capitale politique et administrative du pays.
+                </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">12</span>
+                    <div class="question-text">Combien de pays compte la CEDEAO à ce jour ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 14</div>
+                    <div class="option correct">b) 15</div>
+                    <div class="option wrong">c) 16</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> La Communauté économique des États de l'Afrique de l'Ouest (CEDEAO) compte 15 États membres. Créée en 1975, elle regroupe les pays suivants : Bénin, Burkina Faso, Cap-Vert, Côte d'Ivoire, Gambie, Ghana, Guinée, Guinée-Bissau, Liberia, Mali, Niger, Nigeria, Sénégal, Sierra Leone et Togo.
+                </div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">13</span>
+                    <div class="question-text">Parmi ces ivoiriens, qui est celui qui n'a pas été Directeur Général de l'École Nationale d'Administration (ENA) de Côte d'Ivoire ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) SERELE-ZOUA Evelyne épse YAPO</div>
+                    <div class="option wrong">b) HAMZA Abdramane</div>
+                    <div class="option correct">c) OULAÏ Déazi André</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> OULAÏ Déazi André n'a pas occupé le poste de Directeur Général de l'ENA de Côte d'Ivoire, contrairement à SERELE-ZOUA Evelyne épse YAPO et HAMZA Abdramane qui ont tous deux dirigé cette institution.
+                </div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">14</span>
+                    <div class="question-text">Le Japon était également appelé</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) L'Empire du Dragon</div>
+                    <div class="option correct">b) L'Empire du Soleil Levant</div>
+                    <div class="option wrong">c) L'Empire de l'Orient</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le Japon est surnommé "l'Empire du Soleil Levant" en raison de sa position géographique à l'est de l'Asie continentale. Le nom japonais du pays, "Nihon" ou "Nippon", signifie littéralement "origine du soleil". L'Empire du Dragon désigne plutôt la Chine.
+                </div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">15</span>
+                    <div class="question-text">Dimbokro est le chef-lieu de la région du ...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Gboklê</div>
+                    <div class="option wrong">b) N'zi Comoé</div>
+                    <div class="option correct">c) N'zi</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Dimbokro est le chef-lieu de la région du N'zi, dans le centre de la Côte d'Ivoire. Depuis la réforme administrative de 2011, la région porte le nom de N'zi (et non plus N'zi-Comoé qui désignait l'ancien district).
+                </div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">16</span>
+                    <div class="question-text">Nelson MANDELA, Mahatma GANDHI et Félix HOUPHOUËT-BOIGNY étaient...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Des Chefs d'État émérites</div>
+                    <div class="option wrong">b) Des lauréats du prix Nobel de la Paix</div>
+                    <div class="option correct">c) Des hommes de paix et de non violences</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Ces trois personnalités sont reconnues comme des hommes de paix et de non-violence. Gandhi n'a jamais été chef d'État (option a éliminée). Seul Mandela a reçu le prix Nobel de la paix (1993), tandis que Gandhi ne l'a jamais reçu et Houphouët-Boigny a reçu le prix UNESCO pour la paix (option b éliminée). Le point commun qui les unit est leur engagement pour la paix et la non-violence.
+                </div>
+            </div>
+
+            <!-- Q17 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">17</span>
+                    <div class="question-text">L'Irak se situe ...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) En extrême-orient</div>
+                    <div class="option wrong">b) Au proche-orient</div>
+                    <div class="option correct">c) Au moyen-orient</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'Irak se situe au Moyen-Orient, une région qui s'étend de l'Iran à l'Égypte. Le Proche-Orient désigne plutôt la zone du Levant (Syrie, Liban, Palestine), tandis que l'Extrême-Orient fait référence à l'Asie de l'Est (Chine, Japon, Corée).
+                </div>
+            </div>
+
+            <!-- Q18 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">18</span>
+                    <div class="question-text">Quel pays est également appelé la nation "arc-en-ciel" ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) L'Afrique du Sud</div>
+                    <div class="option wrong">b) Les États-Unis</div>
+                    <div class="option wrong">c) La France</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'Afrique du Sud est surnommée la "nation arc-en-ciel" (Rainbow Nation), une expression popularisée par l'archevêque Desmond Tutu pour décrire la diversité culturelle et ethnique du pays après la fin de l'apartheid en 1994.
+                </div>
+            </div>
+
+            <!-- Q19 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">19</span>
+                    <div class="question-text">Combien de secondes, un jour contient-il ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 86.000 secondes</div>
+                    <div class="option correct">b) 86.400 secondes</div>
+                    <div class="option wrong">c) 96.800 secondes</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Un jour compte 24 heures, soit 24 x 60 minutes = 1 440 minutes, soit 1 440 x 60 secondes = 86 400 secondes.
+                </div>
+            </div>
+
+            <!-- Q20 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-culture">20</span>
+                    <div class="question-text">L'ancien Chef d'État africain élu à l'Académie Française était</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Félix HOUPHOUËT-BOIGNY</div>
+                    <div class="option correct">b) Léopold Sédar SENGHOR</div>
+                    <div class="option wrong">c) Kouamé N'KRUMAH</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Léopold Sédar Senghor, ancien président du Sénégal (1960-1980), poète et écrivain, a été élu à l'Académie française en 1983. Il est le premier Africain à avoir siégé parmi les "Immortels", occupant le fauteuil n° 16.
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2 : APTITUDE VERBALE -->
+        <!-- ============================================================ -->
+        <div class="section-matiere" id="aptitude-verbale">
+            <div class="section-header bg-verbale">
+                <h3>Aptitude verbale (questions 21 à 40)</h3>
+            </div>
+
+            <!-- Q21 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">21</span>
+                    <div class="question-text">Trouvez le couple de mots approprié à cette phrase : "... est à toujours ce que rien est à ..."</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Jamais ; tout</div>
+                    <div class="option wrong">b) Jamais ; trop</div>
+                    <div class="option wrong">c) Parfois ; peu</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Il s'agit d'une analogie fondée sur les antonymes. "Jamais" est l'antonyme de "toujours", tout comme "rien" est l'antonyme de "tout". La phrase complète est donc : "Jamais est à toujours ce que rien est à tout."
+                </div>
+            </div>
+
+            <!-- Q22 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">22</span>
+                    <div class="question-text">Trouvez le sens du mot souligné dans la phrase suivante : « Il se plaît à persifler les mœurs de la bourgeoisie. »</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Tourner en ridicule</div>
+                    <div class="option wrong">b) Critiquer violemment</div>
+                    <div class="option wrong">c) Mettre en chanson</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Persifler signifie railler quelqu'un ou quelque chose avec ironie, le tourner en ridicule de manière moqueuse. Ce verbe implique une moquerie fine et subtile, distincte d'une critique violente ou directe.
+                </div>
+            </div>
+
+            <!-- Q23 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">23</span>
+                    <div class="question-text">Quel est l'antonyme du mot IMPUTRESCIBLE ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Contaminé</div>
+                    <div class="option correct">b) Altérable</div>
+                    <div class="option wrong">c) Pollué</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Imputrescible signifie "qui ne peut pas pourrir, se décomposer ou s'altérer". Son antonyme est donc "altérable", c'est-à-dire qui peut subir une dégradation ou une détérioration. "Contaminé" et "pollué" décrivent des états résultants, non des propriétés contraires.
+                </div>
+            </div>
+
+            <!-- Q24 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">24</span>
+                    <div class="question-text">Quel est l'antonyme du mot ACQUIESCEMENT ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Opposition</div>
+                    <div class="option wrong">b) Adhésion</div>
+                    <div class="option wrong">c) Condamnation</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'acquiescement désigne le fait de donner son accord, d'accepter. Son antonyme est l'opposition, qui exprime un refus ou un désaccord. "Adhésion" est un synonyme d'acquiescement, et "condamnation" relève davantage du domaine judiciaire ou moral.
+                </div>
+            </div>
+
+            <!-- Q25 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">25</span>
+                    <div class="question-text">Choisissez la bonne réponse : « Je ne crois pas que Catherine .......... faire cela. »</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Ait pu</div>
+                    <div class="option wrong">b) Aie pu</div>
+                    <div class="option wrong">c) Ait put</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après l'expression "je ne crois pas que", on utilise le subjonctif. "Ait pu" est le subjonctif passé du verbe "pouvoir" à la 3<sup>e</sup> personne du singulier (qu'il/elle ait pu). "Aie pu" correspond à la 1<sup>re</sup> personne, et "ait put" est une faute d'orthographe.
+                </div>
+            </div>
+
+            <!-- Q26 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">26</span>
+                    <div class="question-text">Trouvez le couple de mots approprié à cette phrase : « La classe commence...demain : c'est... mieux pour moi. »</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Plutôt - plus tôt</div>
+                    <div class="option correct">b) Plus tôt - plutôt</div>
+                    <div class="option wrong">c) Plus-tôt - plutôt</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "Plus tôt" (en deux mots, sans trait d'union) signifie "à un moment antérieur" et s'oppose à "plus tard". "Plutôt" (en un mot) signifie "de préférence" ou "assez". La phrase complète est : "La classe commence plus tôt demain : c'est plutôt mieux pour moi."
+                </div>
+            </div>
+
+            <!-- Q27 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">27</span>
+                    <div class="question-text">Nous avons laissé les filles .....</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Seules à seules</div>
+                    <div class="option wrong">b) Seules-à-seules</div>
+                    <div class="option wrong">c) Seul à seul</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'expression "seul à seul" s'accorde en genre et en nombre avec le sujet auquel elle se rapporte. Ici, "les filles" étant un féminin pluriel, on écrit "seules à seules", sans trait d'union. L'option b) est incorrecte en raison des traits d'union.
+                </div>
+            </div>
+
+            <!-- Q28 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">28</span>
+                    <div class="question-text">... ces hommes, Pascaline serait morte.</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) N'eût été</div>
+                    <div class="option wrong">b) N'eu été</div>
+                    <div class="option wrong">c) N'eurent été</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> La locution correcte est "N'eût été", qui utilise le subjonctif plus-que-parfait du verbe "être" à la 3<sup>e</sup> personne du singulier. Elle signifie "sans" ou "s'il n'y avait pas eu". La phrase complète : "N'eût été ces hommes, Pascaline serait morte."
+                </div>
+            </div>
+
+            <!-- Q29 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">29</span>
+                    <div class="question-text">Beaucoup de gens que j'ai ...... depuis sont d'accord avec moi.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Vu</div>
+                    <div class="option correct">b) Vus</div>
+                    <div class="option wrong">c) Vû</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le complément d'objet direct "que" (représentant "gens", masculin pluriel) est placé avant le verbe "avoir". Le participe passé s'accorde donc avec ce COD : "vus" au masculin pluriel. "Vû" n'existe pas en français.
+                </div>
+            </div>
+
+            <!-- Q30 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">30</span>
+                    <div class="question-text">"La soirée ne sera pas triste" est-elle une .......</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Litote ?</div>
+                    <div class="option wrong">b) Métaphore ?</div>
+                    <div class="option wrong">c) Hyperbole ?</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> La litote consiste à dire le moins pour suggérer le plus. "La soirée ne sera pas triste" signifie en réalité "la soirée sera très joyeuse". L'utilisation de la négation ("ne...pas") pour exprimer une idée positive de façon atténuée est caractéristique de la litote.
+                </div>
+            </div>
+
+            <!-- Q31 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">31</span>
+                    <div class="question-text">"C'est de cela dont je parle". Est-ce .......</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Une redondance ?</div>
+                    <div class="option correct">b) Un pléonasme ?</div>
+                    <div class="option wrong">c) Une synecdoque</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Cette phrase contient un pléonasme grammatical. "De cela" et "dont" (qui signifie "de quoi") expriment la même idée, créant une double construction inutile. La forme correcte serait soit "C'est de cela que je parle", soit "C'est cela dont je parle".
+                </div>
+            </div>
+
+            <!-- Q32 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">32</span>
+                    <div class="question-text">Ma mère ........ face à la réponse de mon père.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Acquesçait</div>
+                    <div class="option wrong">b) Acquiessait</div>
+                    <div class="option correct">c) Acquiesçait</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le verbe "acquiescer" conjugué à l'imparfait de l'indicatif à la 3<sup>e</sup> personne du singulier donne "acquiesçait". La cédille sous le "c" est nécessaire devant le "a" pour conserver le son [s]. L'option a) comporte une faute ("acquesçait") et l'option b) double incorrectement le "s".
+                </div>
+            </div>
+
+            <!-- Q33 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">33</span>
+                    <div class="question-text">Il nie énergiquement ....... cela.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) N'avoir pas dit</div>
+                    <div class="option correct">b) Ne pas avoir dit</div>
+                    <div class="option wrong">c) Avoir dit</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Dans une construction infinitive négative au passé, les deux éléments de la négation ("ne pas") se placent ensemble devant l'auxiliaire : "ne pas avoir dit". La construction "n'avoir pas dit" est une forme vieillie et non standard.
+                </div>
+            </div>
+
+            <!-- Q34 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">34</span>
+                    <div class="question-text">La phrase "je suis mort de fatigue" est .............</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Une hyperbole</div>
+                    <div class="option wrong">b) Une allégorie</div>
+                    <div class="option wrong">c) Un chiasme</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'hyperbole est une figure de style qui consiste à exagérer pour produire un effet expressif. "Mort de fatigue" est une exagération manifeste, car la personne n'est pas littéralement morte. Une allégorie est une représentation symbolique, et un chiasme est un croisement syntaxique.
+                </div>
+            </div>
+
+            <!-- Q35 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">35</span>
+                    <div class="question-text">Trouvez le mot mal orthographié.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Orthodoxe</div>
+                    <div class="option correct">b) Aurifaire</div>
+                    <div class="option wrong">c) Kinésithérapeute</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le mot "Aurifaire" est mal orthographié. La bonne orthographe est "aurifère", qui signifie "qui contient de l'or" (du latin aurum, or, et ferre, porter). "Orthodoxe" et "kinésithérapeute" sont correctement écrits.
+                </div>
+            </div>
+
+            <!-- Q36 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">36</span>
+                    <div class="question-text">Choisissez la bonne orthographe du verbe dans la phrase suivante : « Quelques candidats s'étaient déjà ... à l'idée d'un échec ».</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Fait</div>
+                    <div class="option correct">b) Faits</div>
+                    <div class="option wrong">c) Fais</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le verbe pronominal "se faire" (au sens de "s'habituer") s'accorde avec le sujet lorsque le pronom réfléchi est complément d'objet direct. Ici, "les candidats se sont faits à l'idée" : le pronom "se" est COD, et "candidats" est masculin pluriel, d'où "faits".
+                </div>
+            </div>
+
+            <!-- Q37 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">37</span>
+                    <div class="question-text">Choisissez la bonne orthographe du verbe dans la phrase suivante : « Te souviens-tu des années noires que nous avons ...... »</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Vécues ?</div>
+                    <div class="option wrong">b) Vécue ?</div>
+                    <div class="option wrong">c) Vécu ?</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le verbe "vivre" est ici employé comme transitif direct au sens de "faire l'expérience de". Le COD "que" (représentant "des années noires", féminin pluriel) est placé avant le verbe, le participe passé s'accorde donc : "vécues".
+                </div>
+            </div>
+
+            <!-- Q38 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">38</span>
+                    <div class="question-text">Le synonyme du mot "tangible" est ...</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) Réel</div>
+                    <div class="option wrong">b) Tendu</div>
+                    <div class="option wrong">c) Douteux</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Tangible signifie "que l'on peut toucher, percevoir par les sens" et, par extension, "concret, réel". Le synonyme le plus approprié est donc "réel". "Tendu" et "douteux" n'ont aucun rapport de sens avec "tangible".
+                </div>
+            </div>
+
+            <!-- Q39 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">39</span>
+                    <div class="question-text">Le sens du mot aphasique est ...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Tonique</div>
+                    <div class="option wrong">b) Uniforme</div>
+                    <div class="option correct">c) Privé de la parole</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le mot "aphasique" dérive du grec "aphasia" (a- privatif + phasis, parole). Il désigne une personne atteinte d'aphasie, c'est-à-dire privée de la capacité de parler ou de comprendre le langage, généralement à la suite d'une lésion cérébrale.
+                </div>
+            </div>
+
+            <!-- Q40 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-verbale">40</span>
+                    <div class="question-text">Il arriva en courant, hors d'...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Alêne</div>
+                    <div class="option correct">b) Haleine</div>
+                    <div class="option wrong">c) Alène</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> L'expression correcte est "hors d'haleine", qui signifie "essoufflé, à bout de souffle". Une "alêne" (ou "alène") est un outil pointu utilisé en cordonnerie pour percer le cuir. Il ne faut pas confondre ces homophones.
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3 : ANGLAIS -->
+        <!-- ============================================================ -->
+        <div class="section-matiere" id="anglais">
+            <div class="section-header bg-anglais">
+                <h3>Anglais (questions 41 à 60)</h3>
+            </div>
+
+            <!-- Q41 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">41</span>
+                    <div class="question-text">I'm going to the swimming pool...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) monday</div>
+                    <div class="option correct">b) on monday</div>
+                    <div class="option wrong">c) on mondays</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> En anglais, on utilise la préposition "on" devant les jours de la semaine. Le présent continu "I'm going" indique une action ponctuelle prévue, d'où "on Monday" (au singulier). "On Mondays" (au pluriel) s'utiliserait pour une habitude régulière.
+                </div>
+            </div>
+
+            <!-- Q42 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">42</span>
+                    <div class="question-text">I go to the swimming pool...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) a monday</div>
+                    <div class="option wrong">b) on monday</div>
+                    <div class="option correct">c) on mondays</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le present simple "I go" exprime une habitude régulière. Pour indiquer une activité qui se répète chaque lundi, on utilise "on Mondays" avec le pluriel. "A monday" est incorrect grammaticalement.
+                </div>
+            </div>
+
+            <!-- Q43 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">43</span>
+                    <div class="question-text">Robert Grey was born ...1965.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) on</div>
+                    <div class="option correct">b) in</div>
+                    <div class="option wrong">c) at</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> En anglais, on utilise "in" devant les années : "born in 1965". La préposition "on" s'utilise devant les dates précises et "at" devant les heures.
+                </div>
+            </div>
+
+            <!-- Q44 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">44</span>
+                    <div class="question-text">He was born ... september.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) on</div>
+                    <div class="option correct">b) in</div>
+                    <div class="option wrong">c) at</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> On utilise "in" devant les mois : "born in September". La règle est la même que pour les années et les saisons.
+                </div>
+            </div>
+
+            <!-- Q45 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">45</span>
+                    <div class="question-text">My keys were ... the table</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) on</div>
+                    <div class="option wrong">b) from</div>
+                    <div class="option wrong">c) out</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "On" est la préposition de lieu qui indique qu'un objet se trouve sur une surface. "My keys were on the table" signifie "mes clés étaient sur la table".
+                </div>
+            </div>
+
+            <!-- Q46 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">46</span>
+                    <div class="question-text">Could you take the rubbish ..... ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) on</div>
+                    <div class="option correct">b) out</div>
+                    <div class="option wrong">c) at</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "Take out" est un phrasal verb qui signifie "sortir" ou "emporter dehors". "Could you take the rubbish out?" signifie "pourriez-vous sortir les poubelles ?".
+                </div>
+            </div>
+
+            <!-- Q47 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">47</span>
+                    <div class="question-text">I saw James today ... the bus stop.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) to</div>
+                    <div class="option wrong">b) on</div>
+                    <div class="option correct">c) at</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "At" s'utilise pour désigner un point précis ou un lieu spécifique. "At the bus stop" (à l'arrêt de bus) est la construction correcte.
+                </div>
+            </div>
+
+            <!-- Q48 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">48</span>
+                    <div class="question-text">Koné was going ... work.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) from to</div>
+                    <div class="option correct">b) to</div>
+                    <div class="option wrong">c) out</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "Go to work" est l'expression correcte pour dire "aller au travail". La préposition "to" indique la direction ou la destination.
+                </div>
+            </div>
+
+            <!-- Q49 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">49</span>
+                    <div class="question-text">I will be away ... the 10<sup>th</sup> ... the 21<sup>st</sup>.</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) from... to</div>
+                    <div class="option wrong">b) from ... in</div>
+                    <div class="option wrong">c) from... out</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Pour exprimer une période allant d'une date à une autre, on utilise "from... to...". "I will be away from the 10th to the 21st" signifie "je serai absent du 10 au 21".
+                </div>
+            </div>
+
+            <!-- Q50 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">50</span>
+                    <div class="question-text">She lives in London but she is... Ireland.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) to</div>
+                    <div class="option wrong">b) out</div>
+                    <div class="option correct">c) from</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> "To be from" exprime l'origine géographique d'une personne. "She is from Ireland" signifie "elle vient d'Irlande / elle est irlandaise". Le contraste avec "lives in London" souligne la différence entre le lieu de résidence et le lieu d'origine.
+                </div>
+            </div>
+
+            <!-- Q51 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">51</span>
+                    <div class="question-text">I insist that he ... for a third interview.</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) come</div>
+                    <div class="option wrong">b) comes</div>
+                    <div class="option wrong">c) coming</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après le verbe "insist that", on utilise le subjonctif en anglais, qui prend la forme de la base verbale sans conjugaison (sans "-s" à la 3<sup>e</sup> personne). On dit donc "I insist that he come" et non "that he comes".
+                </div>
+            </div>
+
+            <!-- Q52 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">52</span>
+                    <div class="question-text">Would you like him ... tomorrow?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) came</div>
+                    <div class="option correct">b) to come</div>
+                    <div class="option wrong">c) come</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après "would like + complément", on utilise l'infinitif avec "to". La construction correcte est "Would you like him to come tomorrow?" (aimeriez-vous qu'il vienne demain ?).
+                </div>
+            </div>
+
+            <!-- Q53 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">53</span>
+                    <div class="question-text">Do you need applicants ...</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) to have</div>
+                    <div class="option wrong">b) have</div>
+                    <div class="option wrong">c) having</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après "need + complément d'objet", on utilise l'infinitif avec "to". "Do you need applicants to have..." (avez-vous besoin que les candidats aient...).
+                </div>
+            </div>
+
+            <!-- Q54 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">54</span>
+                    <div class="question-text">We highly recommanded that you ... aware of the terms.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) being</div>
+                    <div class="option wrong">b) to be</div>
+                    <div class="option correct">c) be</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après "recommend that", on utilise le subjonctif en anglais, c'est-à-dire la base verbale : "that you be". C'est la même règle qu'après "insist", "suggest", "demand", etc.
+                </div>
+            </div>
+
+            <!-- Q55 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">55</span>
+                    <div class="question-text">Do you think it's necessary that we ... the applicant's record.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) to check</div>
+                    <div class="option correct">b) check</div>
+                    <div class="option wrong">c) cheking</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après "it's necessary that", on utilise le subjonctif (base verbale) : "that we check". L'option c) contient une faute d'orthographe ("cheking" au lieu de "checking").
+                </div>
+            </div>
+
+            <!-- Q56 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">56</span>
+                    <div class="question-text">I suggest that you ... your earings before you see the manager.</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) remove</div>
+                    <div class="option wrong">b) having remove</div>
+                    <div class="option wrong">c) removed</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Après "suggest that", on utilise le subjonctif, soit la base verbale : "that you remove". Les formes "having remove" et "removed" sont incorrectes dans ce contexte.
+                </div>
+            </div>
+
+            <!-- Q57 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">57</span>
+                    <div class="question-text">Did you hear that poor Sangaré caught... and missed the conference.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) flu</div>
+                    <div class="option correct">b) the flu</div>
+                    <div class="option wrong">c) flus</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> En anglais, on dit "the flu" (la grippe) avec l'article défini "the". C'est une expression idiomatique fixe : "to catch the flu" (attraper la grippe). Le mot "flu" ne prend pas de pluriel.
+                </div>
+            </div>
+
+            <!-- Q58 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">58</span>
+                    <div class="question-text">"It's 6.30 and the shift started an hour ago. Where's Aya? She's still..."</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) in bed</div>
+                    <div class="option wrong">b) in the bed</div>
+                    <div class="option wrong">c) on bed</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> En anglais, l'expression "in bed" (sans article) signifie "au lit, en train de dormir". "In the bed" (avec article) ferait référence au lit en tant qu'objet physique. "On bed" est incorrect.
+                </div>
+            </div>
+
+            <!-- Q59 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">59</span>
+                    <div class="question-text">According to recent statistics ... is the most visited country in the world.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) the France</div>
+                    <div class="option correct">b) France</div>
+                    <div class="option wrong">c) in France</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> En anglais, les noms de pays ne prennent généralement pas d'article défini. On dit "France" et non "the France". L'article "the" n'est utilisé qu'avec certains noms de pays au pluriel ou contenant un nom commun (the United States, the United Kingdom).
+                </div>
+            </div>
+
+            <!-- Q60 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-anglais">60</span>
+                    <div class="question-text">Young people these days appear to be fascinated by ...</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) history</div>
+                    <div class="option wrong">b) the history</div>
+                    <div class="option wrong">c) historying</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Lorsqu'on parle d'une matière ou d'un domaine en général, on n'utilise pas d'article en anglais. "Fascinated by history" (fascinés par l'histoire en général). "The history" s'utiliserait pour désigner une histoire spécifique. "Historying" n'existe pas.
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4 : TEST D'ORGANISATION -->
+        <!-- ============================================================ -->
+        <div class="section-matiere" id="test-organisation">
+            <div class="section-header bg-organisation">
+                <h3>Test d'organisation (questions 61 à 65)</h3>
+            </div>
+
+            <!-- Q61 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-organisation">61</span>
+                    <div class="question-text">Vous venez d'être nommé(e) responsable de la Direction des Moyens Généraux de la Succursale XM. Vous avez une équipe de cinq (5) ouvriers qui assemble huit (8) véhicules en 8 heures. Pour faire une bonne planification, combien de véhicules seraient assemblés par trente-cinq (35) ouvriers en 23 heures ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) 161</div>
+                    <div class="option wrong">b) 172</div>
+                    <div class="option wrong">c) 140</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> On calcule d'abord le rendement par ouvrier par heure : 8 véhicules / (5 ouvriers x 8 heures) = 0,2 véhicule par ouvrier par heure. Ensuite, pour 35 ouvriers en 23 heures : 35 x 23 x 0,2 = 161 véhicules.
+                </div>
+            </div>
+
+            <!-- Q62 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-organisation">62</span>
+                    <div class="question-text">Latifa, Petit Mahadou et Alambra se sont partagés la réserve d'ignames de leur grand-mère Rokyatou de la façon suivante : Latifa en a eu 25 %, Petit Mahadou en a eu 60 kg et Alambra en a eu deux fois plus que Latifa. Combien de kilos contenait la réserve d'ignames ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 280</div>
+                    <div class="option correct">b) 240</div>
+                    <div class="option wrong">c) 260</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Soit T le total. Latifa reçoit 25 % de T = 0,25T. Alambra reçoit deux fois plus que Latifa = 0,50T. Mahadou reçoit 60 kg. On a donc : 0,25T + 60 + 0,50T = T, soit 0,75T + 60 = T, donc 0,25T = 60, et T = 240 kg.
+                </div>
+            </div>
+
+            <!-- Q63 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-organisation">63</span>
+                    <div class="question-text">Trouver le chiffre à la place du point d'interrogation.</div>
+                </div>
+                <div style="padding: 10px 20px 10px 70px;">
+                    <div style="background:#f5f5f5; border:1px dashed #ccc; border-radius:8px; padding:16px; display:inline-block; text-align:center;">
+                        <table style="border-collapse:collapse; margin:auto;">
+                            <tr><td style="border:1px solid #999; padding:8px 14px; text-align:center;">12</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">6</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">14</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">8</td></tr>
+                            <tr><td style="border:1px solid #999; padding:8px 14px; text-align:center;">24</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">11</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">22</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">9</td></tr>
+                            <tr><td style="border:1px solid #999; padding:8px 14px; text-align:center;">36</td><td style="border:1px solid #999; padding:8px 14px; text-align:center; font-weight:bold; color:#e53935;">?</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">24</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">3</td></tr>
+                            <tr><td style="border:1px solid #999; padding:8px 14px; text-align:center;">12</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">9</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">10</td><td style="border:1px solid #999; padding:8px 14px; text-align:center;">7</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 5</div>
+                    <div class="option wrong">b) 25</div>
+                    <div class="option correct">c) 15</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> La règle qui régit ce tableau est la suivante : dans chaque ligne, la différence entre la colonne 1 et la colonne 2 est égale à la différence entre la colonne 3 et la colonne 4. Ligne 1 : 12 - 6 = 6 et 14 - 8 = 6. Ligne 2 : 24 - 11 = 13 et 22 - 9 = 13. Ligne 4 : 12 - 9 = 3 et 10 - 7 = 3. Ligne 3 : 24 - 3 = 21, donc 36 - ? = 21, soit ? = 15.
+                </div>
+            </div>
+
+            <!-- Q64 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-organisation">64</span>
+                    <div class="question-text">Trois couples mariés sont allés à la pêche. Chacun a attrapé au moins un poisson. Chaque femme a pêché un nombre de poissons double de celui pêché par son mari. Le nombre total de poissons pêchés peut être égal à :</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 78</div>
+                    <div class="option correct">b) 69</div>
+                    <div class="option wrong">c) 88</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Si chaque mari pêche x poissons, sa femme en pêche 2x. Chaque couple totalise donc 3x poissons. Le total pour trois couples est 3(x₁ + x₂ + x₃), qui doit être un multiple de 3. Vérifions : 69 / 3 = 23 (multiple de 3). 78 / 3 = 26 (multiple de 3 aussi). 88 / 3 = 29,33 (non entier, donc impossible). Entre 69 et 78, le total de 69 est la réponse attendue.
+                </div>
+            </div>
+
+            <!-- Q65 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-organisation">65</span>
+                    <div class="question-text">Si un ◻ vaut deux O, et un O vaut deux ▼, quel lot a la plus grande valeur ?</div>
+                </div>
+                <div style="padding: 10px 20px 10px 70px;">
+                    <div style="background:#f5f5f5; border:1px dashed #ccc; border-radius:8px; padding:16px; display:inline-block;">
+                        <p style="margin-bottom:6px;"><strong>Valeurs :</strong> ▼ = 1, O = 2, ◻ = 4</p>
+                        <p style="margin-bottom:4px;"><strong>Lot a)</strong> : O ▼ ▼ + O + ▼ ▼ ▼ = 4 + 2 + 3 = <strong>9</strong></p>
+                        <p style="margin-bottom:4px;"><strong>Lot b)</strong> : O O ▼ + ▼ ▼ O + O ◻ ▼ = 5 + 4 + 7 = <strong>16</strong></p>
+                        <p><strong>Lot c)</strong> : O ▼ O + ◻ + ▼ ▼ ▼ ▼ = 5 + 4 + 4 = <strong>13</strong></p>
+                    </div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) Lot a (valeur = 9)</div>
+                    <div class="option correct">b) Lot b (valeur = 16)</div>
+                    <div class="option wrong">c) Lot c (valeur = 13)</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> En attribuant les valeurs ▼ = 1, O = 2 (car O vaut deux ▼), et ◻ = 4 (car ◻ vaut deux O), on calcule la valeur de chaque lot. Le lot b) totalise 16, ce qui en fait le lot de plus grande valeur.
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5 : TEST D'APTITUDE NUMÉRIQUE -->
+        <!-- ============================================================ -->
+        <div class="section-matiere" id="aptitude-numerique">
+            <div class="section-header bg-numerique">
+                <h3>Test d'aptitude numérique (questions 66 à 75)</h3>
+            </div>
+
+            <!-- Q66 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">66</span>
+                    <div class="question-text">Convertir : 630 l = ... m³ ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) 0,63 m³</div>
+                    <div class="option wrong">b) 6,3 m³</div>
+                    <div class="option wrong">c) 63 m³</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> 1 m³ = 1 000 litres. Donc 630 litres = 630 / 1 000 = 0,63 m³.
+                </div>
+            </div>
+
+            <!-- Q67 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">67</span>
+                    <div class="question-text">1600 l = ... m³ ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 160 m³</div>
+                    <div class="option correct">b) 1,60 m³</div>
+                    <div class="option wrong">c) 16 m³</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> 1 600 litres = 1 600 / 1 000 = 1,60 m³.
+                </div>
+            </div>
+
+            <!-- Q68 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">68</span>
+                    <div class="question-text">24 dal = ... m³ ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 240 m³</div>
+                    <div class="option wrong">b) 2,4 m³</div>
+                    <div class="option correct">c) 0,24 m³</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> 1 décalitre (dal) = 10 litres. Donc 24 dal = 240 litres = 240 / 1 000 = 0,24 m³.
+                </div>
+            </div>
+
+            <!-- Q69 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">69</span>
+                    <div class="question-text">40 hl = ... m³ ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) 4 m³</div>
+                    <div class="option wrong">b) 40 m³</div>
+                    <div class="option wrong">c) 0,4 m³</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> 1 hectolitre (hl) = 100 litres. Donc 40 hl = 4 000 litres = 4 000 / 1 000 = 4 m³.
+                </div>
+            </div>
+
+            <!-- Q70 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">70</span>
+                    <div class="question-text">Calculer le périmètre d'un rectangle dont la largeur mesure 60 cm et la longueur 0,80 m.</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 380 cm</div>
+                    <div class="option wrong">b) 180 cm</div>
+                    <div class="option correct">c) 280 cm</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> On convertit d'abord la longueur en centimètres : 0,80 m = 80 cm. Le périmètre d'un rectangle est P = 2 x (longueur + largeur) = 2 x (80 + 60) = 2 x 140 = 280 cm.
+                </div>
+            </div>
+
+            <!-- Q71 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">71</span>
+                    <div class="question-text">45 % de 14 800 font...</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 8 200</div>
+                    <div class="option correct">b) 6 660</div>
+                    <div class="option wrong">c) 4 240</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> 45 % de 14 800 = 0,45 x 14 800 = 6 660. On peut aussi calculer : 10 % de 14 800 = 1 480, donc 45 % = 4 x 1 480 + 0,5 x 1 480 = 5 920 + 740 = 6 660.
+                </div>
+            </div>
+
+            <!-- Q72 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">72</span>
+                    <div class="question-text">Un marathonien effectue 5/6 de sa course à 16 km/h, sa vitesse baissant à 13 km/h pour les derniers kilomètres. Quelle est sa vitesse moyenne sur tout le parcours ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) 15,5 km/h</div>
+                    <div class="option wrong">b) 15,8 km/h</div>
+                    <div class="option wrong">c) 15 km/h</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Soit D la distance totale. Le temps pour 5D/6 à 16 km/h est t₁ = 5D / (6 x 16) = 5D/96. Le temps pour D/6 à 13 km/h est t₂ = D / (6 x 13) = D/78. La vitesse moyenne = D / (t₁ + t₂) = D / (5D/96 + D/78). En simplifiant : V = 1 / (5/96 + 1/78) = 7 488 / 486 ≈ 15,4 km/h. La réponse la plus proche parmi les propositions est 15,5 km/h.
+                </div>
+            </div>
+
+            <!-- Q73 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">73</span>
+                    <div class="question-text">Dans un bassin plein aux 2/3, on verse 20 litres d'eau. Il est alors plein aux 3/4. Quelle est sa capacité ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 220 litres</div>
+                    <div class="option wrong">b) 80 litres</div>
+                    <div class="option correct">c) 240 litres</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Soit C la capacité du bassin. On a : 2C/3 + 20 = 3C/4. En résolvant : 20 = 3C/4 - 2C/3 = (9C - 8C) / 12 = C/12. Donc C = 20 x 12 = 240 litres.
+                </div>
+            </div>
+
+            <!-- Q74 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">74</span>
+                    <div class="question-text">Partie faire des courses au marché d'Adjamé, Akissi Fitini dépense 2/3 de ses économies puis 1/4 du reste. Il lui reste 6 000 FCFA. Combien avait-elle au départ ?</div>
+                </div>
+                <div class="options">
+                    <div class="option wrong">a) 36 000 F CFA</div>
+                    <div class="option correct">b) 24 000 F CFA</div>
+                    <div class="option wrong">c) 48 000 F CFA</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Soit X le montant initial. Après avoir dépensé 2/3, il reste 1/3 de X. Puis elle dépense 1/4 du reste, il lui reste donc 3/4 de (X/3) = X/4. On a X/4 = 6 000, donc X = 24 000 F CFA.
+                </div>
+            </div>
+
+            <!-- Q75 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number qnum-numerique">75</span>
+                    <div class="question-text">Sur 250 boubous, 40 sont en lin riche. Quel est le pourcentage de boubous en lin riche ?</div>
+                </div>
+                <div class="options">
+                    <div class="option correct">a) 16 %</div>
+                    <div class="option wrong">b) 18 %</div>
+                    <div class="option wrong">c) 14 %</div>
+                </div>
+                <div class="explanation">
+                    <strong>Explication :</strong> Le pourcentage se calcule ainsi : (40 / 250) x 100 = 16 %. La réponse est 16 %.
+                </div>
+            </div>
+        </div>
+
+        
+
+    </div>
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">&larr; Session 2019-2020</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

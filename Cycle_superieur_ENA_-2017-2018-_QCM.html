@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction QCM — Concours direct d'entrée à l'ENA — Cycle supérieur 2017-2018</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5;
+  --accent: #1b4332;
+  --text: #1a1a1a;
+  --good-bg: #dcfce7;
+  --good-border: #86efac;
+  --good-text: #14532d;
+  --bad-bg: #fef2f2;
+  --bad-border: #fca5a5;
+  --culture-color: #1b4332;
+  --verbale-color: #92400e;
+  --anglais-color: #1e3a5f;
+  --numerique-color: #5b2145;
+  --organisation-color: #374151;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* EN-TETE */
+.header {
+  text-align: center;
+  padding: 40px 20px 30px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.header h2 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3em;
+  color: #555;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.metadata {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  font-size: 0.95em;
+  color: #666;
+}
+
+.metadata span {
+  background: #f0ece6;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+/* AVERTISSEMENT */
+.disclaimer {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #f59e0b;
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin-bottom: 30px;
+  font-size: 0.92em;
+  color: #92400e;
+  line-height: 1.5;
+}
+
+.disclaimer strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* SOMMAIRE */
+.sommaire {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 20px 28px;
+  margin-bottom: 35px;
+}
+
+.sommaire h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.sommaire ul {
+  list-style: none;
+}
+
+.sommaire li {
+  margin-bottom: 6px;
+}
+
+.sommaire a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.sommaire a:hover {
+  text-decoration: underline;
+}
+
+.sommaire .badge {
+  display: inline-block;
+  font-size: 0.8em;
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: #fff;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+/* GRILLE DE REPONSES RAPIDES */
+.grille-section {
+  margin-bottom: 40px;
+}
+
+.grille-section h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3em;
+  color: var(--accent);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.grille-matiere {
+  margin-bottom: 16px;
+}
+
+.grille-matiere h4 {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.grille {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grille .cell {
+  background: var(--good-bg);
+  border: 1px solid var(--good-border);
+  color: var(--good-text);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+/* SECTIONS PAR MATIERE */
+.section-matiere {
+  margin-bottom: 50px;
+}
+
+.section-banner {
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.section-banner h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.4em;
+}
+
+.section-banner p {
+  font-size: 0.9em;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* QUESTIONS */
+.question-block {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.question-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.question-num {
+  background: var(--accent);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9em;
+  flex-shrink: 0;
+}
+
+.question-text {
+  font-size: 1.02em;
+  padding-top: 5px;
+}
+
+.options {
+  margin-bottom: 14px;
+  padding-left: 48px;
+}
+
+.option {
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 0.95em;
+  border: 1px solid transparent;
+}
+
+.option.correct {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+  color: var(--good-text);
+  font-weight: 600;
+}
+
+.option.correct::before {
+  content: "✓ ";
+}
+
+.option.wrong {
+  background: var(--bad-bg);
+  border-color: var(--bad-border);
+  color: #991b1b;
+}
+
+.explanation {
+  background: #f0fdf4;
+  border-left: 4px solid var(--good-border);
+  padding: 14px 18px;
+  border-radius: 0 6px 6px 0;
+  margin-left: 48px;
+  font-size: 0.93em;
+  color: var(--good-text);
+  line-height: 1.55;
+}
+
+/* TEST ORGANISATION - questions longues */
+.question-long {
+  font-size: 0.97em;
+  line-height: 1.6;
+  padding-top: 5px;
+  white-space: pre-line;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 2px solid var(--accent);
+  margin-top: 40px;
+  font-size: 0.88em;
+  color: #888;
+}
+
+.footer strong {
+  color: var(--accent);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.5em; }
+  .header h2 { font-size: 1.1em; }
+  .metadata { gap: 10px; }
+  .options, .explanation { padding-left: 0; margin-left: 0; }
+  .question-header { gap: 10px; }
+}
+
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+<div class="container">
+
+<!-- EN-TETE -->
+<div class="header">
+  <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+  <h2>Cycle supérieur — Année 2017-2018 (session d'avril 2017)</h2>
+  <div class="metadata">
+    <span>72 questions</span>
+    <span>5 épreuves</span>
+  </div>
+</div>
+
+<!-- AVERTISSEMENT -->
+<div class="disclaimer">
+  <strong>Avertissement :</strong>
+  Les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+</div>
+
+<!-- SOMMAIRE -->
+<div class="sommaire">
+  <h3>Sommaire</h3>
+  <ul>
+    <li><a href="#culture">Culture générale</a> <span class="badge" style="background:var(--culture-color)">Q1 - Q20</span></li>
+    <li><a href="#verbale">Aptitude verbale</a> <span class="badge" style="background:var(--verbale-color)">Q21 - Q40</span></li>
+    <li><a href="#anglais">Anglais</a> <span class="badge" style="background:var(--anglais-color)">Q41 - Q60</span></li>
+    <li><a href="#numerique">Aptitude numérique</a> <span class="badge" style="background:var(--numerique-color)">Q61 - Q70</span></li>
+    <li><a href="#organisation">Test d'organisation</a> <span class="badge" style="background:var(--organisation-color)">Q71 - Q72</span></li>
+  </ul>
+</div>
+
+<!-- GRILLE DE REPONSES RAPIDES -->
+<div class="grille-section">
+  <h3>Grille de réponses rapides</h3>
+
+  <div class="grille-matiere">
+    <h4 style="background:var(--culture-color)">Culture générale</h4>
+    <div class="grille">
+      <span class="cell">1-c</span><span class="cell">2-b</span><span class="cell">3-a</span><span class="cell">4-b</span><span class="cell">5-b</span>
+      <span class="cell">6-c</span><span class="cell">7-c</span><span class="cell">8-b</span><span class="cell">9-b</span><span class="cell">10-a</span>
+      <span class="cell">11-a</span><span class="cell">12-b</span><span class="cell">13-b</span><span class="cell">14-a</span><span class="cell">15-b</span>
+      <span class="cell">16-b</span><span class="cell">17-b</span><span class="cell">18-c</span><span class="cell">19-a</span><span class="cell">20-c</span>
+    </div>
+  </div>
+
+  <div class="grille-matiere">
+    <h4 style="background:var(--verbale-color)">Aptitude verbale</h4>
+    <div class="grille">
+      <span class="cell">21-a</span><span class="cell">22-b</span><span class="cell">23-b</span><span class="cell">24-c</span><span class="cell">25-b</span>
+      <span class="cell">26-c</span><span class="cell">27-b</span><span class="cell">28-c</span><span class="cell">29-c</span><span class="cell">30-c</span>
+      <span class="cell">31-a</span><span class="cell">32-c</span><span class="cell">33-c</span><span class="cell">34-b</span><span class="cell">35-a</span>
+      <span class="cell">36-a</span><span class="cell">37-a</span><span class="cell">38-c</span><span class="cell">39-a</span><span class="cell">40-c</span>
+    </div>
+  </div>
+
+  <div class="grille-matiere">
+    <h4 style="background:var(--anglais-color)">Anglais</h4>
+    <div class="grille">
+      <span class="cell">41-c</span><span class="cell">42-a</span><span class="cell">43-c</span><span class="cell">44-b</span><span class="cell">45-b</span>
+      <span class="cell">46-b</span><span class="cell">47-b</span><span class="cell">48-c</span><span class="cell">49-c</span><span class="cell">50-c</span>
+      <span class="cell">51-b</span><span class="cell">52-a</span><span class="cell">53-c</span><span class="cell">54-a</span><span class="cell">55-b</span>
+      <span class="cell">56-a</span><span class="cell">57-c</span><span class="cell">58-b</span><span class="cell">59-b</span><span class="cell">60-b</span>
+    </div>
+  </div>
+
+  <div class="grille-matiere">
+    <h4 style="background:var(--numerique-color)">Aptitude numérique</h4>
+    <div class="grille">
+      <span class="cell">61-c</span><span class="cell">62-a</span><span class="cell">63-b</span><span class="cell">64-b</span><span class="cell">65-b</span>
+      <span class="cell">66-a</span><span class="cell">67-a</span><span class="cell">68-a</span><span class="cell">69-b</span><span class="cell">70-a</span>
+    </div>
+  </div>
+
+  <div class="grille-matiere">
+    <h4 style="background:var(--organisation-color)">Test d'organisation</h4>
+    <div class="grille">
+      <span class="cell">71-b</span><span class="cell">72-b</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CULTURE GENERALE ==================== -->
+<div class="section-matiere" id="culture">
+  <div class="section-banner" style="background:var(--culture-color)">
+    <h3>Culture générale</h3>
+    <p>Questions 1 à 20</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">1</div>
+      <div class="question-text">Le 15 mars 2011, un événement qui marque encore l'histoire de l'humanité, se produisit :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Le début de la guerre en Syrie.</div>
+      <div class="option wrong">b) Le tsunami en Indonesie.</div>
+      <div class="option correct">c) La catastrophe nucléaire de Fukushima.</div>
+    </div>
+    <div class="explanation">Le 11 mars 2011, un séisme de magnitude 9,0 suivi d'un tsunami dévastateur a frappé le Japon, provoquant la catastrophe nucléaire de Fukushima. Le tsunami en Indonésie date de 2004. Les premières manifestations en Syrie ont débuté le 15 mars 2011, mais la catastrophe de Fukushima (11-15 mars 2011) est l'événement majeur généralement associé à cette date dans le contexte de ce QCM.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">2</div>
+      <div class="question-text">Quel a été en 2016, le rang mondialement occupé par la Côte d'Ivoire au niveau de la production de la noix de cajou ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 5eme.</div>
+      <div class="option correct">b) 1er.</div>
+      <div class="option wrong">c) 3eme.</div>
+    </div>
+    <div class="explanation">En 2015-2016, la Côte d'Ivoire est devenue le premier producteur mondial de noix de cajou, dépassant l'Inde et le Vietnam. Le pays a conservé ce rang de leader mondial depuis lors grâce à une production dépassant les 700 000 tonnes annuelles.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">3</div>
+      <div class="question-text">Qu'est-ce que le protectionnisme économique ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Une politique visant à pénaliser la concurrence étrangère.</div>
+      <div class="option wrong">b) Une politique visant à protéger les plus faibles.</div>
+      <div class="option wrong">c) Une politique visant à isoler un pays du reste du monde.</div>
+    </div>
+    <div class="explanation">Le protectionnisme economique est une politique commerciale qui consiste à protéger l'économie nationale en imposant des droits de douane, des quotas ou d'autres barrières aux importations afin de pénaliser la concurrence étrangère et favoriser les producteurs nationaux.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">4</div>
+      <div class="question-text">Combien de femmes compte le parlement ivoirien ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 15.</div>
+      <div class="option correct">b) 28.</div>
+      <div class="option wrong">c) 30.</div>
+    </div>
+    <div class="explanation">À l'époque de la session (2017), l'Assemblée nationale de Côte d'Ivoire comptait 28 femmes députées sur les 255 sièges. Ce chiffre correspond à la législature issue des élections législatives de 2016.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">5</div>
+      <div class="question-text">Qu'est-ce qu'une délocalisation ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) L'attribution de pouvoir accrue aux régions et départements.</div>
+      <div class="option correct">b) L'implantation d'une entreprise dans une zone nouvelle de production.</div>
+      <div class="option wrong">c) Le déménagement du siège social d'une entreprise.</div>
+    </div>
+    <div class="explanation">La délocalisation désigne le transfert d'activités de production d'une entreprise vers une autre zone géographique, généralement à l'étranger, pour bénéficier de coûts de production plus faibles. L'option a) décrit la décentralisation administrative, et l'option c) décrit un simple déménagement de siège.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">6</div>
+      <div class="question-text">L'attaque terroriste de Grand-Bassam en Côte d'Ivoire a eu lieu :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Le 13 avril 2016.</div>
+      <div class="option wrong">b) Le 13 mai 2016.</div>
+      <div class="option correct">c) Le 13 mars 2016.</div>
+    </div>
+    <div class="explanation">Le 13 mars 2016, la station balnéaire de Grand-Bassam, située à environ 40 km d'Abidjan, a été la cible d'une attaque terroriste revendiquée par Al-Qaïda au Maghreb islamique (AQMI). L'attaque a fait 19 morts, dont des civils et des membres des forces de l'ordre.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">7</div>
+      <div class="question-text">De quelle ville a été lancé l'appel du 18 juin 1940 par le général De Gaulle ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Paris.</div>
+      <div class="option wrong">b) Varsovie.</div>
+      <div class="option correct">c) Londres.</div>
+    </div>
+    <div class="explanation">Le 18 juin 1940, le général Charles de Gaulle a lancé son célèbre appel depuis les studios de la BBC à Londres, exhortant les Français à poursuivre le combat contre l'Allemagne nazie malgré l'armistice signé par le maréchal Pétain.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">8</div>
+      <div class="question-text">D'Abidjan à Yamoussoukro, l'autoroute du Nord mesure exactement :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 224 km.</div>
+      <div class="option correct">b) 230 km.</div>
+      <div class="option wrong">c) 220 km.</div>
+    </div>
+    <div class="explanation">L'autoroute du Nord, reliant Abidjan à Yamoussoukro (la capitale politique de la Côte d'Ivoire), mesure environ 230 km. Cette infrastructure majeure facilite la liaison entre la capitale économique et la capitale politique du pays.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">9</div>
+      <div class="question-text">Une seule de ces religions est une religion révélée :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) L'Islam chiite.</div>
+      <div class="option correct">b) Le Judaïsme.</div>
+      <div class="option wrong">c) Le protestantisme.</div>
+    </div>
+    <div class="explanation">Le Judaïsme est l'une des trois grandes religions révélées (avec le Christianisme et l'Islam). L'Islam chiite est une branche de l'Islam et non une religion à part entière, tout comme le protestantisme est une confession chrétienne. Seul le Judaïsme figure ici comme religion révélée au sens propre.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">10</div>
+      <div class="question-text">Le président du tribunal du commerce d'Abidjan s'appelle :</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Aphing Kouassi.</div>
+      <div class="option wrong">b) Ali Yeo.</div>
+      <div class="option wrong">c) Komoin Kouassi Francois.</div>
+    </div>
+    <div class="explanation">À l'époque de ce concours (session d'avril 2017), le président du tribunal de commerce d'Abidjan était Aphing Kouassi. Cette question porte sur la connaissance des institutions judiciaires ivoiriennes.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">11</div>
+      <div class="question-text">Parmi les noms suivants, lequel a un équivalent féminin ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Un docteur.</div>
+      <div class="option wrong">b) Un vainqueur.</div>
+      <div class="option wrong">c) Un assassin.</div>
+    </div>
+    <div class="explanation">Le mot "docteur" possède un équivalent féminin : "doctoresse" (forme attestée dans les dictionnaires). Les mots "vainqueur" et "assassin" n'ont pas de forme féminine traditionnellement reconnue en français classique.</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">12</div>
+      <div class="question-text">De quel problème physique souffrait Beethoven ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Aveugle.</div>
+      <div class="option correct">b) Sourd.</div>
+      <div class="option wrong">c) Unijambiste.</div>
+    </div>
+    <div class="explanation">Ludwig van Beethoven (1770-1827) a progressivement perdu l'audition à partir de la fin des années 1790. Malgré sa surdité quasi totale à partir de 1814, il a continué à composer des chefs-d'oeuvre, dont sa célèbre 9e symphonie.</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">13</div>
+      <div class="question-text">En Côte d'Ivoire, l'espérance de vie globale est estimée en 2016 à :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 70 ans.</div>
+      <div class="option correct">b) 53 ans.</div>
+      <div class="option wrong">c) 61 ans.</div>
+    </div>
+    <div class="explanation">Selon les estimations de l'Organisation mondiale de la santé (OMS) et de la Banque mondiale, l'espérance de vie en Côte d'Ivoire en 2016 était d'environ 53 à 54 ans, en raison notamment des défis sanitaires et des séquelles de la crise socio-politique des années précédentes.</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">14</div>
+      <div class="question-text">Quelle île asiatique ancienne colonie britannique a été rétrocédée à la Chine en 1997 ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Hong-Kong.</div>
+      <div class="option wrong">b) Singapour.</div>
+      <div class="option wrong">c) Taiwan.</div>
+    </div>
+    <div class="explanation">Hong-Kong, colonie britannique depuis 1842 (traité de Nankin), a été rétrocédée à la République populaire de Chine le 1er juillet 1997, devenant une région administrative spéciale sous le principe "un pays, deux systèmes".</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">15</div>
+      <div class="question-text">La présence constante d'une maladie dans une zone géographique limitée est :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Une épidémie.</div>
+      <div class="option correct">b) Une endémie.</div>
+      <div class="option wrong">c) Une pandémie.</div>
+    </div>
+    <div class="explanation">Une endémie désigne la présence habituelle et permanente d'une maladie dans une région donnée. Une épidémie est une augmentation rapide et inhabituelle du nombre de cas, tandis qu'une pandémie est une épidémie qui s'étend à l'échelle mondiale.</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">16</div>
+      <div class="question-text">Comment appelle-t-on le cachet qui sert de signature et authentifie un acte ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Le sot.</div>
+      <div class="option correct">b) Le sceau.</div>
+      <div class="option wrong">c) Le saut.</div>
+    </div>
+    <div class="explanation">Le sceau est un cachet officiel gravé permettant d'authentifier un document. Il ne faut pas confondre avec les homophones : "sot" (qui manque de jugement) et "saut" (action de sauter).</div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">17</div>
+      <div class="question-text">En combien de régions administratives la Côte d'Ivoire est-elle divisée ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 21 regions.</div>
+      <div class="option correct">b) 31 regions.</div>
+      <div class="option wrong">c) 41 regions.</div>
+    </div>
+    <div class="explanation">La Côte d'Ivoire est divisée en 31 régions administratives, auxquelles s'ajoutent 2 districts autonomes (Abidjan et Yamoussoukro). Cette organisation territoriale a été mise en place dans le cadre de la décentralisation.</div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">18</div>
+      <div class="question-text">Qu'est-ce que la toundra ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) La forêt boréale composée de conifères et de prairies marécageuses.</div>
+      <div class="option wrong">b) D'immenses prairies couvertes de graminées adaptées à la sécheresse.</div>
+      <div class="option correct">c) Une végétation rase composée de mousses, de lichens et de buissons.</div>
+    </div>
+    <div class="explanation">La toundra est un biome des régions polaires et subpolaires, caractérisé par une végétation basse : mousses, lichens et petits arbustes. Le sol y est gelé en permanence (pergélisol). L'option a) décrit plutôt la taïga, et l'option b) évoque la steppe ou la savane.</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">19</div>
+      <div class="question-text">15 vitamines différentes sont indispensables à l'homme dont la vitamine A. Dans quel aliment trouve-t-on cette vitamine ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Les graisses animales et végétales.</div>
+      <div class="option wrong">b) Les produits laitiers.</div>
+      <div class="option wrong">c) Les légumes verts.</div>
+    </div>
+    <div class="explanation">La vitamine A (rétinol) se trouve principalement dans les graisses animales (foie, huile de foie de morue, beurre) et végétales (huile de palme rouge). Les légumes verts contiennent du bêta-carotène (provitamine A), mais la source la plus directe de vitamine A reste les graisses.</div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">20</div>
+      <div class="question-text">Quelle est l'espérance de vie d'un globule rouge ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Environ 24 heures.</div>
+      <div class="option wrong">b) 1 a 2 semaines.</div>
+      <div class="option correct">c) 4 mois.</div>
+    </div>
+    <div class="explanation">Un globule rouge (érythrocyte) vit environ 120 jours, soit environ 4 mois. Après cette durée, il est détruit dans la rate et le foie, et remplacé par de nouveaux globules produits par la moelle osseuse.</div>
+  </div>
+</div>
+
+<!-- ==================== APTITUDE VERBALE ==================== -->
+<div class="section-matiere" id="verbale">
+  <div class="section-banner" style="background:var(--verbale-color)">
+    <h3>Aptitude verbale</h3>
+    <p>Questions 21 à 40</p>
+  </div>
+
+  <!-- Q21 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">21</div>
+      <div class="question-text">Quel est l'antonyme du mot "appareiller" ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Accoster.</div>
+      <div class="option wrong">b) Fusionner.</div>
+      <div class="option wrong">c) Apprêter.</div>
+    </div>
+    <div class="explanation">"Appareiller" signifie quitter le port, lever l'ancre pour prendre la mer. Son antonyme est "accoster", qui signifie se rapprocher du rivage ou d'un quai pour s'y amarrer.</div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">22</div>
+      <div class="question-text">Que signifie HLM ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Habitation de longueur moyenne.</div>
+      <div class="option correct">b) Habitation à loyer modéré.</div>
+      <div class="option wrong">c) Habitation de location moderne.</div>
+    </div>
+    <div class="explanation">HLM est l'acronyme de "habitation à loyer modéré". Il désigne un logement social dont le loyer est fixé à un niveau inférieur au prix du marché, destiné aux personnes aux revenus modestes.</div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">23</div>
+      <div class="question-text">Que signifie une personne dégingandée ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Une personne atteinte d'une maladie mentale.</div>
+      <div class="option correct">b) Une personne ayant des mouvements et une démarche disloqués.</div>
+      <div class="option wrong">c) Une personne tremblante et suffocante.</div>
+    </div>
+    <div class="explanation">Une personne dégingandée est une personne grande et mince dont les mouvements et la démarche semblent désarticulés, maladroits et peu coordonnés. Le mot vient de l'ancien français "ginguer" (gambader).</div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">24</div>
+      <div class="question-text">Lequel de ces desserts ne tire pas son nom d'une femme ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Pavlova.</div>
+      <div class="option wrong">b) Pêche melba.</div>
+      <div class="option correct">c) Tiramisu.</div>
+    </div>
+    <div class="explanation">La pavlova doit son nom à la ballerine russe Anna Pavlova, et la pêche melba à la cantatrice australienne Nellie Melba. Le tiramisu, en revanche, est un mot italien signifiant "tire-moi vers le haut" (remonte-moi le moral), et ne porte pas le nom d'une femme.</div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">25</div>
+      <div class="question-text">Complétez la phrase suivante par le mot correct : "Quelle réussite ! Elle a réalisé un .... faute !"</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Sang.</div>
+      <div class="option correct">b) Sans.</div>
+      <div class="option wrong">c) Cent.</div>
+    </div>
+    <div class="explanation">L'expression correcte est "un sans-faute", qui désigne une performance parfaite, sans aucune erreur. "Sans" est la préposition marquant l'absence. Les homophones "sang" (liquide vital) et "cent" (nombre 100) ne conviennent pas ici.</div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">26</div>
+      <div class="question-text">Trouvez l'intrus :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Je vous saurais gré.</div>
+      <div class="option wrong">b) Je vous sais gré.</div>
+      <div class="option correct">c) Je vous serais gré.</div>
+    </div>
+    <div class="explanation">L'expression correcte utilise le verbe "savoir" : "je vous sais gré" (présent) ou "je vous saurais gré" (conditionnel). La forme "je vous serais gré" est incorrecte car elle utilise le verbe "être" au lieu de "savoir". C'est une erreur fréquente en français.</div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">27</div>
+      <div class="question-text">Quel est le genre du mot "haltère" ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Féminin.</div>
+      <div class="option correct">b) Masculin.</div>
+      <div class="option wrong">c) Autre.</div>
+    </div>
+    <div class="explanation">Le mot "haltère" est masculin : on dit "un haltère". C'est une erreur fréquente de le considérer comme féminin. Ce nom désigne un instrument de musculation composé de deux masses reliées par une barre.</div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">28</div>
+      <div class="question-text">Quel mot n'appartient pas à la même famille que les autres ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Fable.</div>
+      <div class="option wrong">b) Fabuleux.</div>
+      <div class="option correct">c) Affable.</div>
+    </div>
+    <div class="explanation">"Fable" et "fabuleux" appartiennent à la même famille étymologique, dérivée du latin "fabula" (récit, histoire). "Affable" vient du latin "affabilis" (à qui l'on peut parler), dérivé de "fari" (parler). Malgré leur ressemblance, "affable" n'est pas de la même famille.</div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">29</div>
+      <div class="question-text">Laquelle de ces paires n'existe pas ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Eau - aquatique.</div>
+      <div class="option wrong">b) Église - ecclésiastique.</div>
+      <div class="option correct">c) Humilité - modestie.</div>
+    </div>
+    <div class="explanation">Les paires a) et b) sont des doublets étymologiques : "eau" vient du latin populaire "aqua" (d'où "aquatique"), et "église" vient du grec "ekklesia" (d'où "ecclésiastique"). En revanche, "humilité" et "modestie" sont des synonymes mais ne forment pas une paire étymologique : "humilité" vient de "humilis" et "modestie" de "modestia".</div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">30</div>
+      <div class="question-text">Quel est l'antonyme du mot "truculent" ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Succulent.</div>
+      <div class="option wrong">b) Original.</div>
+      <div class="option correct">c) Commun.</div>
+    </div>
+    <div class="explanation">"Truculent" signifie haut en couleur, pittoresque, qui a un caractère fort et savoureux. Son antonyme est "commun", qui évoque ce qui est ordinaire et sans relief. "Succulent" n'est pas un antonyme mais un mot de sonorité similaire.</div>
+  </div>
+
+  <!-- Q31 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">31</div>
+      <div class="question-text">Quel est le mot mal orthographié ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Échapattoire.</div>
+      <div class="option wrong">b) Alvéole.</div>
+      <div class="option wrong">c) Anagramme.</div>
+    </div>
+    <div class="explanation">La bonne orthographe est "échappatoire" (avec deux p et un seul t). "Alvéole" et "anagramme" sont correctement orthographiés. L'échappatoire désigne un moyen détourné de se tirer d'embarras.</div>
+  </div>
+
+  <!-- Q32 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">32</div>
+      <div class="question-text">Trouvez l'intrus :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Le Souverain Pontife.</div>
+      <div class="option wrong">b) Le Saint-Père.</div>
+      <div class="option correct">c) La Bible.</div>
+    </div>
+    <div class="explanation">"Le Souverain Pontife" et "le Saint-Père" sont deux titres désignant le pape, chef de l'Église catholique. "La Bible" est le livre sacré du christianisme et n'est pas un titre donné au pape : c'est donc l'intrus.</div>
+  </div>
+
+  <!-- Q33 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">33</div>
+      <div class="question-text">Quel est l'antonyme du mot "pingre" ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Robuste.</div>
+      <div class="option wrong">b) Radin.</div>
+      <div class="option correct">c) Généreux.</div>
+    </div>
+    <div class="explanation">"Pingre" signifie avare, mesquin dans ses dépenses. Son antonyme est "généreux". Attention : "radin" est un synonyme de "pingre", et non son contraire.</div>
+  </div>
+
+  <!-- Q34 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">34</div>
+      <div class="question-text">Quel mot au pluriel est correct ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Des arcs-en-ciels.</div>
+      <div class="option correct">b) Des passes-partout.</div>
+      <div class="option wrong">c) Des avant-première.</div>
+    </div>
+    <div class="explanation">La forme correcte est "des passes-partout" (admise par les rectifications orthographiques de 1990). "Des arcs-en-ciels" est incorrect : le pluriel traditionnel est "des arcs-en-ciel" (seul le premier élément prend la marque du pluriel). "Des avant-premiere" est incorrect : il faut écrire "des avant-premières".</div>
+  </div>
+
+  <!-- Q35 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">35</div>
+      <div class="question-text">Dans quelle phrase n'y a-t-il pas de redondance ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Le jeune lavandier qui travaille dans la laverie, est malade.</div>
+      <div class="option wrong">b) Pour la police, ce n'est qu'un petit détail.</div>
+      <div class="option wrong">c) Ils vont tous se rencontrer à Paris.</div>
+    </div>
+    <div class="explanation">La phrase a) ne contient pas de redondance : un lavandier travaillant dans une laverie est une information descriptive. En revanche, "un petit détail" (option b) est redondant car un détail est déjà quelque chose de petit par nature. Dans l'option c), "tous se rencontrer" contient une redondance car "se rencontrer" implique déjà la réciprocité entre plusieurs personnes.</div>
+  </div>
+
+  <!-- Q36 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">36</div>
+      <div class="question-text">Trouvez l'orthographe correcte :</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Pérégrination.</div>
+      <div class="option wrong">b) Pirégrination.</div>
+      <div class="option wrong">c) Périgrination.</div>
+    </div>
+    <div class="explanation">La bonne orthographe est "pérégrination" (du latin "peregrinatio"). Ce mot désigne un voyage lointain, un déplacement à travers des lieux multiples. Les autres formes sont des erreurs d'orthographe.</div>
+  </div>
+
+  <!-- Q37 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">37</div>
+      <div class="question-text">Choisissez le complément d'objet qui convient : "luter ...."</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Une fissure.</div>
+      <div class="option wrong">b) Un vase.</div>
+      <div class="option wrong">c) Un trou.</div>
+    </div>
+    <div class="explanation">"Luter" signifie boucher ou colmater avec du lut (un mastic, un enduit). On lute une fissure pour l'obturer. Ce verbe technique est différent de "lutter" (combattre).</div>
+  </div>
+
+  <!-- Q38 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">38</div>
+      <div class="question-text">Quelle est la nature du mot souligné dans la phrase suivante : "Fatiguées, les femmes se reposent" ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Participe passé, épithète.</div>
+      <div class="option wrong">b) Adjectif qualificatif, épithète.</div>
+      <div class="option correct">c) Participe passé, mis en apposition.</div>
+    </div>
+    <div class="explanation">"Fatiguées" est un participe passé du verbe "fatiguer", utilisé ici en apposition. Il est séparé du nom "les femmes" par une virgule, ce qui indique qu'il est mis en apposition (et non épithète, qui serait directement accolé au nom sans virgule).</div>
+  </div>
+
+  <!-- Q39 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">39</div>
+      <div class="question-text">Quel mot n'appartient pas à la même famille que les autres ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Ingénieur.</div>
+      <div class="option wrong">b) Géniteur.</div>
+      <div class="option wrong">c) Genèse.</div>
+    </div>
+    <div class="explanation">"Géniteur" et "genèse" appartiennent à la famille du radical latin "gen-" (engendrer, naître). "Ingénieur" vient du latin "ingenium" (talent, esprit inventif), une racine différente. Malgré la ressemblance graphique, "ingénieur" n'est pas de la même famille étymologique.</div>
+  </div>
+
+  <!-- Q40 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">40</div>
+      <div class="question-text">La rhétorique c'est :</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) L'étude d'une langue fondée sur l'analyse des textes.</div>
+      <div class="option wrong">b) L'étude de la religion.</div>
+      <div class="option correct">c) C'est l'art du discours, de l'éloquence.</div>
+    </div>
+    <div class="explanation">La rhétorique est l'art de bien parler, de persuader et de convaincre par le discours. Née dans l'Antiquité grecque avec Aristote, elle englobe les techniques d'argumentation et d'éloquence. L'option a) décrit plutôt la philologie, et l'option b) évoque la théologie.</div>
+  </div>
+</div>
+
+<!-- ==================== ANGLAIS ==================== -->
+<div class="section-matiere" id="anglais">
+  <div class="section-banner" style="background:var(--anglais-color)">
+    <h3>Anglais</h3>
+    <p>Questions 41 à 60</p>
+  </div>
+
+  <!-- Q41 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">41</div>
+      <div class="question-text">Which Apollo mission landed the first humans on the moon?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Apollo 7.</div>
+      <div class="option wrong">b) Apollo 9.</div>
+      <div class="option correct">c) Apollo 11.</div>
+    </div>
+    <div class="explanation">Apollo 11 a été la première mission spatiale à poser des hommes sur la Lune, le 20 juillet 1969. Neil Armstrong et Buzz Aldrin ont marché sur la surface lunaire tandis que Michael Collins restait en orbite. Apollo 7 et Apollo 9 étaient des missions de test en orbite terrestre.</div>
+  </div>
+
+  <!-- Q42 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">42</div>
+      <div class="question-text">The reactor at the site of Chernobyl nuclear disaster is now in which country?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Ukraine.</div>
+      <div class="option wrong">b) Slovakia.</div>
+      <div class="option wrong">c) Russia.</div>
+    </div>
+    <div class="explanation">La centrale nucléaire de Tchernobyl se trouve en Ukraine, près de la ville de Pripiat. Lors de la catastrophe du 26 avril 1986, l'Ukraine faisait partie de l'URSS. Depuis l'indépendance en 1991, le site est en territoire ukrainien.</div>
+  </div>
+
+  <!-- Q43 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">43</div>
+      <div class="question-text">Who is the king of the Gods in Greek mythology?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Apollo.</div>
+      <div class="option wrong">b) Poséidon.</div>
+      <div class="option correct">c) Zeus.</div>
+    </div>
+    <div class="explanation">Dans la mythologie grecque, Zeus est le roi des dieux et le maître de l'Olympe. Il règne sur le ciel et la foudre. Poséidon est le dieu des mers, et Apollon est le dieu du soleil, des arts et de la musique.</div>
+  </div>
+
+  <!-- Q44 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">44</div>
+      <div class="question-text">Who was the founder of the scout movement?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Winston Churchill.</div>
+      <div class="option correct">b) Robert Baden-Powell.</div>
+      <div class="option wrong">c) H. G. Wells.</div>
+    </div>
+    <div class="explanation">Robert Baden-Powell (1857-1941), général britannique, a fondé le mouvement scout en 1907. Le premier camp scout a eu lieu sur l'île de Brownsea en Angleterre. Winston Churchill était un homme politique, et H. G. Wells un écrivain.</div>
+  </div>
+
+  <!-- Q45 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">45</div>
+      <div class="question-text">Which of these animals is not a carnivore?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Wolf.</div>
+      <div class="option correct">b) Deer.</div>
+      <div class="option wrong">c) Bear.</div>
+    </div>
+    <div class="explanation">Le cerf (deer) est un herbivore qui se nourrit d'herbe, de feuilles et de bourgeons. Le loup (wolf) est un carnivore, et l'ours (bear) est un omnivore qui consomme aussi de la viande. Parmi les trois, seul le cerf n'est pas carnivore.</div>
+  </div>
+
+  <!-- Q46 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">46</div>
+      <div class="question-text">Who was the Greek god of love?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Cupid.</div>
+      <div class="option correct">b) Eros.</div>
+      <div class="option wrong">c) Pan.</div>
+    </div>
+    <div class="explanation">Éros est le dieu grec de l'amour. Cupidon (Cupid) est son équivalent dans la mythologie romaine. Pan est le dieu grec de la nature, des bergers et des troupeaux. La question porte spécifiquement sur la mythologie grecque.</div>
+  </div>
+
+  <!-- Q47 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">47</div>
+      <div class="question-text">The Eiffel Tower is located where in the world?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) New York.</div>
+      <div class="option correct">b) Paris.</div>
+      <div class="option wrong">c) London.</div>
+    </div>
+    <div class="explanation">La tour Eiffel est située à Paris, en France, sur le Champ-de-Mars près de la Seine. Construite par Gustave Eiffel pour l'Exposition universelle de 1889, elle mesure 330 mètres de hauteur.</div>
+  </div>
+
+  <!-- Q48 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">48</div>
+      <div class="question-text">When translated from Hebrew, what does the term "rabbi" mean?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) My father.</div>
+      <div class="option wrong">b) My guide.</div>
+      <div class="option correct">c) My teacher.</div>
+    </div>
+    <div class="explanation">En hébreu, "rabbi" signifie "mon maître" ou "mon enseignant" (my teacher). Ce titre est donné aux chefs spirituels et enseignants dans le judaïsme. Il vient de la racine hébraïque "rav" qui signifie "grand" ou "maître".</div>
+  </div>
+
+  <!-- Q49 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">49</div>
+      <div class="question-text">Which metal can be described as ferrous?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Brass.</div>
+      <div class="option wrong">b) Bronze.</div>
+      <div class="option correct">c) Iron.</div>
+    </div>
+    <div class="explanation">Le terme "ferrous" (ferreux) désigne ce qui contient du fer (iron). Le mot vient du latin "ferrum" (fer). Le laiton (brass) est un alliage de cuivre et de zinc, et le bronze est un alliage de cuivre et d'étain : ce sont des métaux non ferreux.</div>
+  </div>
+
+  <!-- Q50 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">50</div>
+      <div class="question-text">What is the more common name for the olfactory organ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Eye.</div>
+      <div class="option wrong">b) Mouth.</div>
+      <div class="option correct">c) Nose.</div>
+    </div>
+    <div class="explanation">L'organe olfactif (olfactory organ) est communément appelé "nose" (le nez). C'est l'organe responsable du sens de l'odorat. "Eye" (oeil) est l'organe de la vue, et "mouth" (bouche) est l'organe du goût.</div>
+  </div>
+
+  <!-- Q51 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">51</div>
+      <div class="question-text">When he was a child, he spoke Chinese. He ..... speak Chinese as a child.</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Can.</div>
+      <div class="option correct">b) Could.</div>
+      <div class="option wrong">c) Be able to.</div>
+    </div>
+    <div class="explanation">"Could" est le passé de "can" et exprime une capacité dans le passé. Puisque la phrase parle de son enfance (passée), il faut utiliser "could" : "He could speak Chinese as a child." "Can" exprime une capacité présente, et "be able to" ne s'insère pas grammaticalement ici.</div>
+  </div>
+
+  <!-- Q52 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">52</div>
+      <div class="question-text">How many languages ....... he speak now? He speaks ten different languages.</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Can.</div>
+      <div class="option wrong">b) Could.</div>
+      <div class="option wrong">c) Be able to.</div>
+    </div>
+    <div class="explanation">"Can" exprime une capacité actuelle (présent). Le mot "now" et le présent simple "speaks" indiquent que l'on parle du présent. La forme correcte est donc : "How many languages can he speak now?"</div>
+  </div>
+
+  <!-- Q53 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">53</div>
+      <div class="question-text">Jane has been playing tennis ........</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Since years.</div>
+      <div class="option wrong">b) Years ago.</div>
+      <div class="option correct">c) For years.</div>
+    </div>
+    <div class="explanation">Avec le present perfect continuous ("has been playing"), on utilise "for" pour exprimer une durée ("for years" = depuis des années). "Since" s'utilise avec un point de départ précis (since 2010), pas avec une durée. "Years ago" s'utilise avec le passé simple.</div>
+  </div>
+
+  <!-- Q54 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">54</div>
+      <div class="question-text">.............. house is ours?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Whose.</div>
+      <div class="option wrong">b) Those.</div>
+      <div class="option wrong">c) Which.</div>
+    </div>
+    <div class="explanation">"Whose" est un pronom interrogatif exprimant la possession. "Whose house is ours?" signifie "La maison de qui est la nôtre ?". "Those" est un démonstratif et "which" signifie "lequel/laquelle" sans notion de possession.</div>
+  </div>
+
+  <!-- Q55 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">55</div>
+      <div class="question-text">If she works hard, .................. be successful.</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) She could.</div>
+      <div class="option correct">b) She will.</div>
+      <div class="option wrong">c) She would.</div>
+    </div>
+    <div class="explanation">Cette phrase suit la structure du premier conditionnel en anglais (first conditional) : "If + present simple, will + infinitif". Cela exprime une condition réelle et probable. "She would" s'utiliserait avec le second conditionnel (if + past simple).</div>
+  </div>
+
+  <!-- Q56 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">56</div>
+      <div class="question-text">The news ....... very good.</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) Is.</div>
+      <div class="option wrong">b) Are.</div>
+      <div class="option wrong">c) Were.</div>
+    </div>
+    <div class="explanation">En anglais, "news" est un nom indénombrable qui s'accorde toujours au singulier, malgré son apparence de pluriel. On dit donc "The news is very good" et non "The news are".</div>
+  </div>
+
+  <!-- Q57 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">57</div>
+      <div class="question-text">Coffee is ................ in London.</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Drinking.</div>
+      <div class="option wrong">b) To drink.</div>
+      <div class="option correct">c) Drunk.</div>
+    </div>
+    <div class="explanation">La phrase utilise la voix passive : "Coffee is drunk in London" (le café est bu à Londres). Le participe passé de "drink" est "drunk". "Drinking" serait la forme progressive active, et "to drink" l'infinitif.</div>
+  </div>
+
+  <!-- Q58 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">58</div>
+      <div class="question-text">There is a .......... time left to finish it.</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) A lot.</div>
+      <div class="option correct">b) Little.</div>
+      <div class="option wrong">c) Few.</div>
+    </div>
+    <div class="explanation">"Time" est un nom indénombrable, il faut donc utiliser "little" (et non "few" qui s'emploie avec les noms dénombrables). "A little time" signifie "un peu de temps". "A lot" ne s'insère pas après "a" dans cette construction.</div>
+  </div>
+
+  <!-- Q59 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">59</div>
+      <div class="question-text">Children depend ..... their parents for food and clothes.</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Of.</div>
+      <div class="option correct">b) On.</div>
+      <div class="option wrong">c) About.</div>
+    </div>
+    <div class="explanation">Le verbe "depend" se construit avec la préposition "on" en anglais : "to depend on someone" (dépendre de quelqu'un). C'est une collocation fixe qu'il faut mémoriser.</div>
+  </div>
+
+  <!-- Q60 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">60</div>
+      <div class="question-text">We ...... be able to agree if you bring forward the delivery date.</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Must.</div>
+      <div class="option correct">b) Might.</div>
+      <div class="option wrong">c) Could.</div>
+    </div>
+    <div class="explanation">"Might" exprime une possibilité incertaine : "nous pourrions être en mesure de nous mettre d'accord si...". "Could be able to" serait redondant (double expression de la capacité). "Must" exprimerait une obligation, ce qui ne convient pas au sens conditionnel de la phrase.</div>
+  </div>
+</div>
+
+<!-- ==================== APTITUDE NUMERIQUE ==================== -->
+<div class="section-matiere" id="numerique">
+  <div class="section-banner" style="background:var(--numerique-color)">
+    <h3>Aptitude numérique</h3>
+    <p>Questions 61 à 70</p>
+  </div>
+
+  <!-- Q61 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">61</div>
+      <div class="question-text">Le bus met 48 minutes pour parcourir l'intégralité de son trajet et atteindre le terminus de la ligne. À quelle heure arrivera-t-il au terminus s'il entame son trajet à 9 heures 23 minutes ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 9 h 48 mn.</div>
+      <div class="option wrong">b) 9 h 58 mn.</div>
+      <div class="option correct">c) 10 h 11 mn.</div>
+    </div>
+    <div class="explanation">Il faut ajouter 48 minutes à 9 h 23. De 9 h 23, on ajoute 37 minutes pour atteindre 10 h 00, puis il reste 48 - 37 = 11 minutes. L'arrivée est donc à 10 h 11 mn.</div>
+  </div>
+
+  <!-- Q62 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">62</div>
+      <div class="question-text">Trouvez le nombre remplaçant le point d'interrogation : 18 = 75% de ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) 24.</div>
+      <div class="option wrong">b) 34.</div>
+      <div class="option wrong">c) 44.</div>
+    </div>
+    <div class="explanation">Si 18 = 75% de x, alors x = 18 / 0,75 = 24. Vérification : 75% de 24 = 0,75 x 24 = 18.</div>
+  </div>
+
+  <!-- Q63 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">63</div>
+      <div class="question-text">Quelle est la conversion exacte de 100 cm carré ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 0,1 m carré.</div>
+      <div class="option correct">b) 1 dm carré.</div>
+      <div class="option wrong">c) 1 m carré.</div>
+    </div>
+    <div class="explanation">1 dm = 10 cm, donc 1 dm carré = (10 cm) x (10 cm) = 100 cm carré. Ainsi, 100 cm carré = 1 dm carré. Pour convertir en m carre : 100 cm carré = 0,01 m carré (et non 0,1).</div>
+  </div>
+
+  <!-- Q64 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">64</div>
+      <div class="question-text">Quelle est la conversion exacte de 36 h ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 2 400 mn.</div>
+      <div class="option correct">b) 1 j et 12 h.</div>
+      <div class="option wrong">c) 1 j et 2 h.</div>
+    </div>
+    <div class="explanation">36 heures = 24 h + 12 h = 1 jour et 12 heures. En minutes : 36 x 60 = 2 160 mn (et non 2 400). L'option b) est donc la seule correcte.</div>
+  </div>
+
+  <!-- Q65 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">65</div>
+      <div class="question-text">À combien de minutes sommes-nous de midi si 9 mn plus tôt, l'heure équivalait à 2 fois plus de minutes passées de 10 h ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 27 mn.</div>
+      <div class="option correct">b) 37 mn.</div>
+      <div class="option wrong">c) 47 mn.</div>
+    </div>
+    <div class="explanation">Soit x le nombre de minutes avant midi actuellement. Le nombre de minutes écoulées depuis 10 h est (120 - x). Il y a 9 minutes, ce nombre était (120 - x - 9) = (111 - x). La condition "l'heure équivalait à 2 fois le nombre de minutes avant midi" donne : 111 - x = 2x, soit 3x = 111, donc x = 37 minutes.</div>
+  </div>
+
+  <!-- Q66 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">66</div>
+      <div class="question-text">Pour coller une feuille carrée de 18 cm de côté, on l'entoure de ruban adhésif. Quelle est la longueur du ruban adhésif nécessaire ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) 72 cm.</div>
+      <div class="option wrong">b) 48 cm.</div>
+      <div class="option wrong">c) 36 cm.</div>
+    </div>
+    <div class="explanation">Le périmètre d'un carré est 4 fois la longueur d'un côté. Périmètre = 4 x 18 = 72 cm. C'est la longueur minimale de ruban adhésif nécessaire pour entourer complètement la feuille.</div>
+  </div>
+
+  <!-- Q67 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">67</div>
+      <div class="question-text">Votre salaire de 140 000 F CFA va être augmenté de 2%. Quel sera votre nouveau salaire ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) 142 800 F CFA.</div>
+      <div class="option wrong">b) 144 100 F CFA.</div>
+      <div class="option wrong">c) 143 600 F CFA.</div>
+    </div>
+    <div class="explanation">Augmentation = 140 000 x 2% = 140 000 x 0,02 = 2 800 F CFA. Nouveau salaire = 140 000 + 2 800 = 142 800 F CFA.</div>
+  </div>
+
+  <!-- Q68 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">68</div>
+      <div class="question-text">En recevant sa commande d'oeufs, le marchand est furieux de découvrir que plusieurs sont cassés. Il découvre que 72 oeufs sont cassés représentant 12% de la marchandise. Combien y avait-il d'oeufs à la livraison ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) 600.</div>
+      <div class="option wrong">b) 700.</div>
+      <div class="option wrong">c) 500.</div>
+    </div>
+    <div class="explanation">Si 72 oeufs représentent 12% du total, alors le total = 72 / 0,12 = 600 oeufs. Vérification : 12% de 600 = 72.</div>
+  </div>
+
+  <!-- Q69 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">69</div>
+      <div class="question-text">Vous pouvez profiter d'une promotion sur l'achat de cahiers. L'offre est de 1 200 F pour 15 cahiers au lieu de 120 F la pièce. Combien vous coûteront 18 cahiers ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) 1 800 F.</div>
+      <div class="option correct">b) 1 560 F.</div>
+      <div class="option wrong">c) 1 320 F.</div>
+    </div>
+    <div class="explanation">Le lot promotionnel couvre 15 cahiers pour 1 200 F. Pour 18 cahiers : 15 cahiers au prix promotionnel = 1 200 F, plus 3 cahiers au prix normal = 3 x 120 = 360 F. Total = 1 200 + 360 = 1 560 F.</div>
+  </div>
+
+  <!-- Q70 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">70</div>
+      <div class="question-text">Un pot à crayon mesure 8 cm de diamètre et 10 cm de haut (pi = 3,14). Quel est son volume ?</div>
+    </div>
+    <div class="options">
+      <div class="option correct">a) 502,4 cm³.</div>
+      <div class="option wrong">b) 158 cm³.</div>
+      <div class="option wrong">c) 3 240,9 cm³.</div>
+    </div>
+    <div class="explanation">Le pot à crayon est un cylindre. Son rayon = 8 / 2 = 4 cm. Volume = pi x r carré x h = 3,14 x 16 x 10 = 502,4 cm³.</div>
+  </div>
+</div>
+
+<!-- ==================== TEST D'ORGANISATION ==================== -->
+<div class="section-matiere" id="organisation">
+  <div class="section-banner" style="background:var(--organisation-color)">
+    <h3>Test d'organisation</h3>
+    <p>Questions 71 à 72</p>
+  </div>
+
+  <!-- Q71 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">71</div>
+      <div class="question-long">Tous les employés ont reçu des chèques-cadeaux. Ana en a reçu plus que Clara mais moins que Léa. Clément en a reçu plus que Françoise. Clara en a reçu moins que Clément mais plus que Françoise. Léa en a reçu moins que Clément. Qui en a reçu le plus ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Françoise.</div>
+      <div class="option correct">b) Clément.</div>
+      <div class="option wrong">c) Clara.</div>
+    </div>
+    <div class="explanation">Reconstituons le classement à partir des indices. Ana > Clara, Ana < Léa, donc Léa > Ana > Clara. Clément > Françoise, Clara > Françoise, Clara < Clément, donc Clément > Clara > Françoise. Léa < Clément. En combinant : Clément > Léa > Ana > Clara > Françoise. C'est Clément qui a reçu le plus de chèques-cadeaux.</div>
+  </div>
+
+  <!-- Q72 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="question-num">72</div>
+      <div class="question-long">Trois collègues font du shopping. Deux essaient une chemise, deux essaient un pantalon et deux essaient une jupe. Celle qui n'a pas essayé de pantalon n'a pas essayé de chemise, et celle qui n'a pas essayé de jupe n'a pas essayé de pantalon. Qu'est-ce que chacune d'entre elles a essayé ?</div>
+    </div>
+    <div class="options">
+      <div class="option wrong">a) Les trois collègues ont essayé une jupe, une chemise et un pantalon.</div>
+      <div class="option correct">b) Deux collègues ont essayé une jupe, une chemise et un pantalon, alors que la troisième n'a rien essayé.</div>
+      <div class="option wrong">c) Deux collègues ont essayé une jupe, une chemise alors que la troisième a essayé un pantalon.</div>
+    </div>
+    <div class="explanation">Raisonnons par les contraintes. Si une personne n'a pas essayé la jupe, alors elle n'a pas essayé le pantalon (contrainte 2), et donc elle n'a pas essayé la chemise (contrainte 1). Cette personne n'a rien essayé du tout. Comme chaque vêtement a été essayé par exactement 2 personnes sur 3, il y a une personne par vêtement qui ne l'a pas essayé. Les contraintes font que c'est la même personne qui n'a essayé aucun des trois. Les deux autres ont donc essayé les trois vêtements.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+
+</div>
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">&larr; Session 2016-2017</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>

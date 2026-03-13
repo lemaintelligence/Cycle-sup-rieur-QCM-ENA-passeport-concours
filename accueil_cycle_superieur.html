@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM corrig&eacute;s — Cycle sup&eacute;rieur ENA — Sessions 2014 &agrave; 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f5;--bg-white:#fff;--bg-warm:#f5f0ea;--text:#2c2420;--text-light:#6b5e54;--text-muted:#9a8d82;--accent:#c4560a;--accent-light:#e8874a;--accent-bg:#fef3ea;--green:#2a7d4f;--green-bg:#edf7f0;--blue:#1a5f8a;--blue-bg:#eaf3fa;--red:#b83232;--red-bg:#fdeaea;--border:#e8e0d8;--shadow:0 1px 3px rgba(44,36,32,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+.page{max-width:720px;margin:0 auto;padding:0 24px}
+header{padding:60px 0 40px;border-bottom:1px solid var(--border);margin-bottom:50px}
+header .tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);background:var(--accent-bg);padding:5px 14px;border-radius:4px;margin-bottom:20px}
+header h1{font-family:'Source Serif 4',serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;color:var(--text);line-height:1.25;margin-bottom:14px}
+header .subtitle{font-size:1.05rem;color:var(--text-light);max-width:580px;line-height:1.7}
+.section{margin-bottom:50px}
+.section h2{font-family:'Source Serif 4',serif;font-size:1.45rem;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.3}
+.section p{font-size:1.02rem;color:var(--text);margin-bottom:14px}
+.section p.light{color:var(--text-light)}
+strong{font-weight:600}
+.encart{background:var(--bg-white);border:1px solid var(--border);border-radius:10px;padding:22px 26px;margin:22px 0;box-shadow:var(--shadow)}
+.encart.accent{background:var(--accent-bg);border-color:rgba(196,86,10,.15)}
+.encart.green{background:var(--green-bg);border-color:rgba(42,125,79,.15)}
+.encart-label{font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:block}
+.encart.accent .encart-label{color:var(--accent)}
+.encart.green .encart-label{color:var(--green)}
+.encart p{font-size:.98rem;margin-bottom:8px;line-height:1.7}
+.encart p:last-child{margin-bottom:0}
+.sep{height:1px;background:var(--border);margin:50px 0}
+.plan-item{display:flex;gap:18px;align-items:center;padding:18px 14px;border-bottom:1px solid var(--border);border-radius:8px;cursor:pointer;transition:background .18s ease,border-color .18s ease;margin:0 -14px}
+.plan-item:hover{background:var(--accent-bg);border-color:rgba(196,86,10,.18)}
+.plan-item:hover .plan-info h3{color:var(--accent)}
+.plan-item:hover .plan-arrow{transform:translateX(4px);color:var(--accent)}
+.plan-chapter{flex-shrink:0;font-family:'Source Serif 4',serif;font-size:.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;min-width:80px}
+.plan-info{flex:1}
+.plan-info h3{font-family:'Source Serif 4',serif;font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:3px;transition:color .18s ease}
+.plan-info p{font-size:.9rem;color:var(--text-muted);margin-bottom:0}
+.plan-arrow{flex-shrink:0;font-size:.85rem;color:var(--text-muted);transition:transform .18s ease,color .18s ease}
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto;gap:6px}
+.tb-btn{padding:8px 22px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.cta-btn{display:block;width:100%;padding:16px;font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;background:var(--accent);border:none;border-radius:10px;cursor:pointer;transition:all .2s;text-align:center;margin-top:10px}
+.cta-btn:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{.topbar,.chap-drawer,.drawer-overlay,.cta-btn{display:none!important}body{background:#fff!important}a[href]::after{content:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="tb-btn" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+<div class="page">
+
+<header>
+  <span class="tag">Cycle sup&eacute;rieur — Annales corrig&eacute;es</span>
+  <h1>QCM corrig&eacute;s du concours de l'ENA.</h1>
+  <p class="subtitle">Onze sessions d'annales r&eacute;elles, de 2014 &agrave; 2026. Chaque QCM est corrig&eacute; question par question avec des explications d&eacute;taill&eacute;es.</p>
+</header>
+
+<div class="section">
+  <h2>Pourquoi travailler sur les anciens sujets.</h2>
+  <p>Les examinateurs de l'ENA suivent des sch&eacute;mas r&eacute;currents. Les th&egrave;mes reviennent, les formulations varient mais les pi&egrave;ges restent les m&ecirc;mes. Travailler sur les annales r&eacute;elles, c'est apprendre &agrave; reconna&icirc;tre ces pi&egrave;ges avant le jour J.</p>
+  <p class="light">Chaque session couvre les &eacute;preuves de culture g&eacute;n&eacute;rale, d'anglais, d'aptitude verbale, d'aptitude num&eacute;rique et de tests d'organisation.</p>
+</div>
+
+<div class="encart green">
+  <span class="encart-label">Conseil strat&eacute;gique</span>
+  <p>Commence par les sessions les plus r&eacute;centes (2024-2025, 2023-2024). Elles refl&egrave;tent au mieux le niveau et le style actuels du concours. Remonte ensuite dans le temps pour consolider.</p>
+</div>
+
+<div class="sep"></div>
+
+<div class="section">
+  <h2>Toutes les sessions disponibles.</h2>
+  <p class="light">Clique sur une session pour acc&eacute;der au QCM corrig&eacute; complet.</p>
+
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';"><span class="plan-chapter">2014-2015</span><div class="plan-info"><h3>Session 2014-2015.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, aptitude num&eacute;rique, tests d'organisation.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';"><span class="plan-chapter">2016-2017</span><div class="plan-info"><h3>Session 2016-2017.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, logique et tests d'organisation.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';"><span class="plan-chapter">2017-2018</span><div class="plan-info"><h3>Session 2017-2018.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, aptitude num&eacute;rique.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';"><span class="plan-chapter">2018-2019</span><div class="plan-info"><h3>Session 2018-2019.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, logique et raisonnement.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';"><span class="plan-chapter">2019-2020</span><div class="plan-info"><h3>Session 2019-2020.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale et num&eacute;rique.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';"><span class="plan-chapter">2020-2021</span><div class="plan-info"><h3>Session 2020-2021.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, aptitude num&eacute;rique, tests d'organisation.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';"><span class="plan-chapter">2021-2022</span><div class="plan-info"><h3>Session 2021-2022.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, aptitude num&eacute;rique, tests d'organisation.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';"><span class="plan-chapter">2022-2023</span><div class="plan-info"><h3>Session 2022-2023.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, logique et raisonnement.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';"><span class="plan-chapter">2023-2024</span><div class="plan-info"><h3>Session 2023-2024.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, aptitude num&eacute;rique.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';"><span class="plan-chapter">2024-2025</span><div class="plan-info"><h3>Session 2024-2025.</h3><p>Culture g&eacute;n&eacute;rale, anglais, aptitude verbale, aptitude num&eacute;rique.</p></div><span class="plan-arrow">&#9654;</span></div>
+  <div class="plan-item" onclick="window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';"><span class="plan-chapter">2025-2026</span><div class="plan-info"><h3>Session 2025-2026.</h3><p>Session la plus r&eacute;cente. Format le plus proche du prochain concours.</p></div><span class="plan-arrow">&#9654;</span></div>
+
+</div>
+
+<div class="sep"></div>
+
+<div class="section">
+  <h2>Comment travailler un sujet seul.</h2>
+  <p>Traite chaque session en conditions r&eacute;elles : chronom&egrave;tre, pas de cours ouvert, pas de t&eacute;l&eacute;phone. Ensuite, corrige-toi avec les explications fournies pour chaque question. Identifie tes erreurs r&eacute;currentes et note-les. Refais le m&ecirc;me sujet trois jours plus tard, de m&eacute;moire.</p>
+  <div class="encart accent">
+    <span class="encart-label">Discipline</span>
+    <p>La r&eacute;p&eacute;tition est la cl&eacute;. Un sujet travaill&eacute; trois fois vaut mieux que trois sujets survol&eacute;s une seule fois.</p>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<button class="cta-btn" onclick="window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Commencer par la session 2014-2015 &rarr;</button>
+
+</div>
+
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+</body>
+</html>

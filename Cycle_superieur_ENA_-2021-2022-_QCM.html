@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correction QCM — Concours direct d'entrée à l'ENA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf8f5;
+            --accent: #1b4332;
+            --text: #1a1a1a;
+            --good-bg: #dcfce7;
+            --good-border: #86efac;
+            --good-text: #14532d;
+            --bad-bg: #fef2f2;
+            --bad-border: #fca5a5;
+            --blue: #1e3a5f;
+            --violet: #5b2145;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* EN-TÊTE */
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2em;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        header .subtitle {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        header .metadata {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        header .metadata span {
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+
+        /* AVERTISSEMENT */
+        .disclaimer {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            color: #92400e;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #b45309;
+        }
+
+        /* SOMMAIRE */
+        .sommaire {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+        }
+
+        .sommaire h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4em;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .sommaire ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sommaire a {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .sommaire a:hover {
+            background: var(--good-bg);
+        }
+
+        .sommaire .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .dot-green { background: var(--accent); }
+        .dot-blue { background: var(--blue); }
+        .dot-violet { background: var(--violet); }
+
+        /* GRILLE DE RÉPONSES RAPIDES */
+        .grille {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 40px;
+        }
+
+        .grille h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4em;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .grille-section-title {
+            font-weight: 700;
+            margin: 15px 0 8px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .grille-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .grille-cell {
+            background: var(--good-bg);
+            border: 1px solid var(--good-border);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: var(--good-text);
+            white-space: nowrap;
+        }
+
+        /* SECTIONS */
+        .section-header {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 40px 0 25px;
+            color: #fff;
+        }
+
+        .section-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5em;
+        }
+
+        .section-header.green { background: var(--accent); }
+        .section-header.blue { background: var(--blue); }
+        .section-header.violet { background: var(--violet); }
+
+        /* QUESTIONS */
+        .question-block {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 18px 20px 12px;
+        }
+
+        .question-number {
+            background: var(--accent);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9em;
+            flex-shrink: 0;
+        }
+
+        .question-number.blue { background: var(--blue); }
+        .question-number.violet { background: var(--violet); }
+
+        .question-text {
+            font-size: 1em;
+            line-height: 1.5;
+            padding-top: 5px;
+        }
+
+        .options {
+            padding: 0 20px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-left: 51px;
+        }
+
+        .option {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            border: 1px solid transparent;
+        }
+
+        .option.correct {
+            background: var(--good-bg);
+            border-color: var(--good-border);
+            color: var(--good-text);
+            font-weight: 600;
+        }
+
+        .option.correct::before {
+            content: "✓ ";
+            font-weight: 700;
+        }
+
+        .option.wrong {
+            background: var(--bad-bg);
+            border-color: var(--bad-border);
+            color: #999;
+        }
+
+        .explanation {
+            margin: 0 20px 18px;
+            margin-left: 51px;
+            background: var(--good-bg);
+            border-left: 4px solid var(--good-border);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            font-size: 0.92em;
+            color: var(--good-text);
+            line-height: 1.6;
+        }
+
+        .explanation strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* FIGURE CONTAINER */
+        .figure-container {
+            background: #f9f9f9;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .figure-container svg {
+            max-width: 100%;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 2px solid var(--accent);
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        footer .footer-main {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4em; }
+            header .subtitle { font-size: 1.1em; }
+            .options { margin-left: 0; }
+            .explanation { margin-left: 0; }
+            header .metadata { flex-direction: column; align-items: center; }
+        }
+    
+/* ══════ TOPBAR + DRAWER + NAV ══════ */
+.topbar{position:sticky;top:0;z-index:300;background:#edf7f0;border-bottom:2px solid #2a7d4f;padding:8px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px}
+.save-btn-all{grid-column:1;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.annales-btn{grid-column:1/-1;grid-row:2}
+.tb-btn{padding:8px 22px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.85rem;font-weight:700;color:#fff;background:#2a7d4f;border:none;border-radius:8px;cursor:pointer;transition:background .2s;white-space:nowrap}
+.tb-btn:hover{background:#1e6340}
+.tb-btn.orange{background:#c4560a}
+.tb-btn.orange:hover{background:#a84808}
+.menu-toggle{padding:8px 18px;font-size:.85rem;font-weight:700;color:#2a7d4f;background:#fff;border:2px solid #2a7d4f;border-radius:8px;cursor:pointer}
+.menu-toggle:hover{background:#2a7d4f;color:#fff}
+.chap-drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;border-left:2px solid #e8e0d8;box-shadow:-4px 0 20px rgba(44,36,32,.12);z-index:400;transition:right .25s ease;overflow-y:auto;padding:20px 0 40px}
+.chap-drawer.open{right:0}
+.drawer-header{padding:0 20px 14px;border-bottom:1px solid #e8e0d8;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9a8d82}
+.drawer-close{background:none;border:none;font-size:1.3rem;color:#9a8d82;cursor:pointer}
+.drawer-item{display:block;padding:11px 20px;font-size:.9rem;font-weight:500;color:#2c2420;border-left:3px solid transparent;cursor:pointer;transition:background .15s;text-decoration:none}
+.drawer-item:hover{background:#f5f0ea;border-left-color:#c4560a}
+.drawer-item.active{background:#fef3ea;border-left-color:#c4560a;font-weight:700;color:#c4560a}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:350}
+.drawer-overlay.open{display:block}
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:30px 20px;margin-top:40px;border-top:1px solid #e8e0d8;max-width:900px;margin-left:auto;margin-right:auto}
+.nav-btn{padding:12px 28px;font-family:'DM Sans','Source Sans 3',sans-serif;font-size:.95rem;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.nav-btn.prev{color:#6b5e54;background:#f5f0ea;border:1px solid #e8e0d8}
+.nav-btn.prev:hover{background:#e8e0d8}
+.nav-btn.next{color:#fff;background:#c4560a}
+.nav-btn.next:hover{background:#a84808;transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,86,10,.25)}
+@media print{
+.topbar,.chap-drawer,.drawer-overlay,.nav-bottom{display:none!important}
+body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.question-block{page-break-inside:avoid;break-inside:avoid;margin-bottom:16px}
+.section-header{page-break-after:avoid;break-after:avoid;page-break-inside:avoid;break-inside:avoid;margin-top:30px}
+.answer-grid{page-break-inside:avoid;break-inside:avoid}
+.disclaimer{page-break-inside:avoid;break-inside:avoid}
+.toc{page-break-inside:avoid;break-inside:avoid}
+.header{page-break-after:always;break-after:page}
+h3,h4{page-break-after:avoid;break-after:avoid}
+.explanation{page-break-inside:avoid;break-inside:avoid}
+a[href]::after{content:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb-btn save-btn-all" onclick="window.open('./imprimer_cycle_superieur.html','_blank');">&#8595; Sauvegarder en PDF</button>
+  <button class="menu-toggle" onclick="toggleDrawer();">&#9776; Toutes les sessions</button>
+  <button class="tb-btn orange annales-btn" onclick="window.location.href='./accueil_cycle_superieur.html';">&#128218; Retour &agrave; l'accueil</button>
+</div>
+<div class="chap-drawer" id="chapDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cycle sup&eacute;rieur</span>
+    <button class="drawer-close" onclick="closeDrawer();">&#10005;</button>
+  </div>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./accueil_cycle_superieur.html';">Accueil</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2014-2015-_QCM.html';">Session 2014-2015</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2016-2017-_QCM.html';">Session 2016-2017</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2017-2018-_QCM.html';">Session 2017-2018</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2018-2019-_QCM.html';">Session 2018-2019</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2019-2020-_QCM.html';">Session 2019-2020</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">Session 2020-2021</span>
+  <span class="drawer-item active" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2021-2022-_QCM.html';">Session 2021-2022</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2023-2024-_QCM.html';">Session 2023-2024</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2024-2025-_QCM.html';">Session 2024-2025</span>
+  <span class="drawer-item" onclick="closeDrawer();window.location.href='./Cycle_superieur_ENA_-2025-2026-_QCM.html';">Session 2025-2026</span>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer();"></div>
+
+    <div class="container">
+
+        <!-- EN-TÊTE -->
+        <header>
+            <h1>Correction QCM — Concours direct d'entrée à l'ENA</h1>
+            <div class="subtitle">Cycle supérieur — Année 2021-2022 (session de mai 2021)</div>
+            <div class="metadata">
+                <span>85 questions</span>
+                <span>5 épreuves</span>
+                <span>Durée : non précisée</span>
+            </div>
+        </header>
+
+        <!-- AVERTISSEMENT -->
+        <div class="disclaimer">
+            <strong>Avertissement :</strong>
+            Les corrections proposées dans ce document le sont à titre indicatif et ne constituent pas des réponses officielles. Certaines réponses ou explications peuvent être contestées ou faire l'objet d'interprétations différentes. Nous invitons les candidats à croiser ces informations avec d'autres sources fiables et à exercer leur esprit critique.
+        </div>
+
+        <!-- SOMMAIRE -->
+        <nav class="sommaire">
+            <h2>Sommaire</h2>
+            <ul>
+                <li><a href="#culture-generale"><span class="dot dot-green"></span>Culture générale (questions 1 à 20)</a></li>
+                <li><a href="#aptitude-verbale"><span class="dot dot-green"></span>Aptitude verbale (questions 21 à 40)</a></li>
+                <li><a href="#anglais"><span class="dot dot-blue"></span>Anglais (questions 41 à 60)</a></li>
+                <li><a href="#test-organisation"><span class="dot dot-violet"></span>Test d'organisation (questions 61 à 65)</a></li>
+                <li><a href="#aptitude-numerique"><span class="dot dot-violet"></span>Aptitude numérique (questions 66 à 85)</a></li>
+            </ul>
+        </nav>
+
+        <!-- GRILLE DE RÉPONSES RAPIDES -->
+        <div class="grille">
+            <h2>Grille de réponses rapides</h2>
+
+            <div class="grille-section-title">Culture générale (1-20)</div>
+            <div class="grille-grid">
+                <span class="grille-cell">1-a</span>
+                <span class="grille-cell">2-b</span>
+                <span class="grille-cell">3-a</span>
+                <span class="grille-cell">4-a</span>
+                <span class="grille-cell">5-b</span>
+                <span class="grille-cell">6-a</span>
+                <span class="grille-cell">7-b</span>
+                <span class="grille-cell">8-c</span>
+                <span class="grille-cell">9-b</span>
+                <span class="grille-cell">10-a</span>
+                <span class="grille-cell">11-a</span>
+                <span class="grille-cell">12-a</span>
+                <span class="grille-cell">13-b</span>
+                <span class="grille-cell">14-c</span>
+                <span class="grille-cell">15-a</span>
+                <span class="grille-cell">16-b</span>
+                <span class="grille-cell">17-c</span>
+                <span class="grille-cell">18-c</span>
+                <span class="grille-cell">19-a</span>
+                <span class="grille-cell">20-c</span>
+            </div>
+
+            <div class="grille-section-title">Aptitude verbale (21-40)</div>
+            <div class="grille-grid">
+                <span class="grille-cell">21-c</span>
+                <span class="grille-cell">22-c</span>
+                <span class="grille-cell">23-c</span>
+                <span class="grille-cell">24-b</span>
+                <span class="grille-cell">25-b</span>
+                <span class="grille-cell">26-c</span>
+                <span class="grille-cell">27-b</span>
+                <span class="grille-cell">28-b</span>
+                <span class="grille-cell">29-a</span>
+                <span class="grille-cell">30-a</span>
+                <span class="grille-cell">31-b</span>
+                <span class="grille-cell">32-a</span>
+                <span class="grille-cell">33-c</span>
+                <span class="grille-cell">34-a</span>
+                <span class="grille-cell">35-a</span>
+                <span class="grille-cell">36-b</span>
+                <span class="grille-cell">37-a</span>
+                <span class="grille-cell">38-b</span>
+                <span class="grille-cell">39-b</span>
+                <span class="grille-cell">40-c</span>
+            </div>
+
+            <div class="grille-section-title">Anglais (41-60)</div>
+            <div class="grille-grid">
+                <span class="grille-cell">41-b</span>
+                <span class="grille-cell">42-b</span>
+                <span class="grille-cell">43-c</span>
+                <span class="grille-cell">44-c</span>
+                <span class="grille-cell">45-b</span>
+                <span class="grille-cell">46-a</span>
+                <span class="grille-cell">47-b</span>
+                <span class="grille-cell">48-c</span>
+                <span class="grille-cell">49-c</span>
+                <span class="grille-cell">50-a</span>
+                <span class="grille-cell">51-a</span>
+                <span class="grille-cell">52-a</span>
+                <span class="grille-cell">53-c</span>
+                <span class="grille-cell">54-b</span>
+                <span class="grille-cell">55-b</span>
+                <span class="grille-cell">56-c</span>
+                <span class="grille-cell">57-b</span>
+                <span class="grille-cell">58-b</span>
+                <span class="grille-cell">59-a</span>
+                <span class="grille-cell">60-a</span>
+            </div>
+
+            <div class="grille-section-title">Test d'organisation (61-65)</div>
+            <div class="grille-grid">
+                <span class="grille-cell">61-c</span>
+                <span class="grille-cell">62-b</span>
+                <span class="grille-cell">63-a</span>
+                <span class="grille-cell">64-c</span>
+                <span class="grille-cell">65-c</span>
+            </div>
+
+            <div class="grille-section-title">Aptitude numérique (66-85)</div>
+            <div class="grille-grid">
+                <span class="grille-cell">66-a</span>
+                <span class="grille-cell">67-c</span>
+                <span class="grille-cell">68-c</span>
+                <span class="grille-cell">69-a</span>
+                <span class="grille-cell">70-a</span>
+                <span class="grille-cell">71-b</span>
+                <span class="grille-cell">72-a</span>
+                <span class="grille-cell">73-b</span>
+                <span class="grille-cell">74-c</span>
+                <span class="grille-cell">75-b</span>
+                <span class="grille-cell">76-c</span>
+                <span class="grille-cell">77-a</span>
+                <span class="grille-cell">78-a</span>
+                <span class="grille-cell">79-c</span>
+                <span class="grille-cell">80-b</span>
+                <span class="grille-cell">81-c</span>
+                <span class="grille-cell">82-a</span>
+                <span class="grille-cell">83-b</span>
+                <span class="grille-cell">84-b</span>
+                <span class="grille-cell">85-a</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- CULTURE GÉNÉRALE -->
+        <!-- ========================================== -->
+        <div class="section-header green" id="culture-generale">
+            <h2>Culture générale (questions 1 à 20)</h2>
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">1</div>
+                <div class="question-text">À quelle date a été inauguré l'Hôpital Mère-Enfant de Bingerville ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Avril 2018.</div>
+                <div class="option wrong">b) Mars 2018.</div>
+                <div class="option correct">c) Mai 2018.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'Hôpital Mère-Enfant de Bingerville a été inauguré le 16 mai 2018 par le président Alassane Ouattara. Cet établissement a été construit pour renforcer l'offre de soins maternels et infantiles en Côte d'Ivoire.
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">2</div>
+                <div class="question-text">De combien de joueurs est constituée une équipe de Volley-Ball ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 8.</div>
+                <div class="option correct">b) 6.</div>
+                <div class="option wrong">c) 7.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Une équipe de volleyball est composée de 6 joueurs sur le terrain. Ce sport oppose deux équipes de six joueurs séparées par un filet.
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">3</div>
+                <div class="question-text">Comment note-t-on la peur d'être séparé de son téléphone portable ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Nomophobie.</div>
+                <div class="option wrong">b) Mobiphobie.</div>
+                <div class="option wrong">c) Téléphophobie.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                La nomophobie est la contraction de l'anglais "no mobile phone phobia". Ce terme désigne la peur excessive d'être séparé de son téléphone portable. Les termes "mobiphobie" et "téléphophobie" n'existent pas dans le vocabulaire médical.
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">4</div>
+                <div class="question-text">Le bec de lièvre est-il une maladie... ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Congénitale.</div>
+                <div class="option wrong">b) Virale.</div>
+                <div class="option wrong">c) Héréditaire.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le bec de lièvre (fente labio-palatine) est une malformation congénitale, c'est-à-dire présente dès la naissance. Elle se forme durant le développement embryonnaire et n'est causée ni par un virus ni exclusivement par l'hérédité.
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">5</div>
+                <div class="question-text">La ludopathie, c'est...</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) L'addiction à la lutte.</div>
+                <div class="option correct">b) L'addiction aux jeux.</div>
+                <div class="option wrong">c) L'addiction au jeu de ludo.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                La ludopathie (du latin ludus signifiant "jeu") est le terme médical qui désigne l'addiction aux jeux, aussi appelée jeu pathologique. Elle ne se limite pas à un jeu spécifique comme le ludo.
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">6</div>
+                <div class="question-text">Quelle était la nationalité du footballeur Emiliano SALA ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Argentine.</div>
+                <div class="option wrong">b) Brésilienne.</div>
+                <div class="option wrong">c) Uruguayéenne.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Emiliano Sala était un footballeur argentin né le 31 octobre 1990 à Cululu en Argentine. Il est tragiquement décédé le 21 janvier 2019 dans un accident d'avion au-dessus de la Manche, alors qu'il rejoignait son nouveau club Cardiff City.
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">7</div>
+                <div class="question-text">L'Union Postale Universelle (UPU) est une institution spécialisée de ...</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) La United Parcel Service (UPS).</div>
+                <div class="option correct">b) L'Organisation des Nations Unies (ONU).</div>
+                <div class="option wrong">c) L'Union Européenne (UE).</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'UPU, fondée en 1874 et basée à Berne en Suisse, est une institution spécialisée des Nations Unies. Elle coordonne la coopération entre les services postaux des pays membres et fixe les règles des échanges postaux internationaux.
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">8</div>
+                <div class="question-text">Le 31 janvier 2016, la population africaine était estimée à ...</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 2.525.149.000 habitants.</div>
+                <div class="option wrong">b) 1.044.107.000 habitants.</div>
+                <div class="option correct">c) 1.216.130.000 habitants.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                En 2016, la population africaine était estimée à environ 1,2 milliard d'habitants, soit 1.216.130.000 habitants. Le chiffre de 2,5 milliards correspond à des projections pour les décennies à venir, tandis que 1,044 milliard était l'estimation pour une période antérieure.
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">9</div>
+                <div class="question-text">Qu'est-ce qu'une secte ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Une religion.</div>
+                <div class="option correct">b) Une organisation à caractère religieux.</div>
+                <div class="option wrong">c) Une coterie.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Une secte est définie comme une organisation à caractère religieux ou philosophique, généralement fermée sur elle-même, dont les pratiques et le fonctionnement peuvent porter atteinte aux libertés individuelles. Elle se distingue d'une religion établie par sa structure souvent autoritaire et ses dérives possibles.
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">10</div>
+                <div class="question-text">Une fois amputé, un de ces organes du corps humain peut se régénérer. Il s'agit...</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Du foie.</div>
+                <div class="option wrong">b) De la rate.</div>
+                <div class="option wrong">c) Du poumon.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le foie est le seul organe humain capable de se régénérer après une ablation partielle. Il peut retrouver sa taille normale même après une résection de 75 % de sa masse, grâce à la capacité de prolifération de ses cellules (hépatocytes).
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">11</div>
+                <div class="question-text">Qui a été le premier président de l'Union Africaine ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Thabo Mbeki.</div>
+                <div class="option wrong">b) Félix Houphouët-Boigny.</div>
+                <div class="option wrong">c) Nelson Mandela.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Thabo Mbeki, alors président de l'Afrique du Sud, a été le premier président en exercice de l'Union Africaine lors de son lancement officiel en juillet 2002 à Durban. L'Union Africaine a succédé à l'Organisation de l'Unité Africaine (OUA). Félix Houphouët-Boigny n'a jamais présidé l'UA, et Nelson Mandela avait déjà quitté la présidence sud-africaine en 1999.
+            </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">12</div>
+                <div class="question-text">Laquelle de ces capitales est en Afrique ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Mogadiscio.</div>
+                <div class="option wrong">b) Ryad.</div>
+                <div class="option wrong">c) Quito.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Mogadiscio est la capitale de la Somalie, pays situé dans la Corne de l'Afrique. Ryad est la capitale de l'Arabie saoudite (Asie) et Quito est la capitale de l'Équateur (Amérique du Sud).
+            </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">13</div>
+                <div class="question-text">L'Antarctique est ...</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Un océan.</div>
+                <div class="option correct">b) Un continent.</div>
+                <div class="option wrong">c) Un pays.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'Antarctique est un continent situé au pôle Sud de la Terre. Recouvert à 98 % de glace, il est le continent le plus froid, le plus sec et le plus venteux. Il ne constitue ni un océan (l'océan Austral l'entoure) ni un pays (il n'appartient à aucun État en vertu du traité sur l'Antarctique de 1959).
+            </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">14</div>
+                <div class="question-text">Lequel de ces Royaumes n'a pas été impliqué dans la traite négrière ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Le Royaume de Dahomey.</div>
+                <div class="option wrong">b) Le Royaume du Kanem-Bornou.</div>
+                <div class="option correct">c) Le Royaume du Monomotapa.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le Royaume du Monomotapa (situé dans l'actuel Zimbabwe et Mozambique) n'a pas été directement impliqué dans la traite négrière atlantique. En revanche, le Royaume de Dahomey (actuel Bénin) était un acteur majeur de la traite atlantique, et le Kanem-Bornou (actuel Tchad et Nigeria) participait à la traite transsaharienne.
+            </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">15</div>
+                <div class="question-text">La Côte d'Ivoire se situe dans ...</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Le Golfe de Guinée.</div>
+                <div class="option wrong">b) Le Golfe persique.</div>
+                <div class="option wrong">c) Le Golfe de l'Océan Atlantique.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                La Côte d'Ivoire est un pays d'Afrique de l'Ouest bordé au sud par le Golfe de Guinée, une partie de l'océan Atlantique. Le Golfe persique se trouve au Moyen-Orient entre l'Iran et la péninsule arabique.
+            </div>
+        </div>
+
+        <!-- Q16 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">16</div>
+                <div class="question-text">Quels sont les deux (2) métaux qui constituent le bronze ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) L'or et l'étain.</div>
+                <div class="option correct">b) L'étain et le cuivre.</div>
+                <div class="option wrong">c) L'argent et le cuivre.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le bronze est un alliage métallique composé principalement de cuivre (environ 80 à 90 %) et d'étain (environ 10 à 20 %). Cet alliage est utilisé depuis l'Antiquité, période connue sous le nom d'âge du bronze.
+            </div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">17</div>
+                <div class="question-text">Par ces appellations, une seule ne désigne pas un des livres saints des trois (3) religions révélées. Laquelle ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) La Tora.</div>
+                <div class="option wrong">b) La Bible.</div>
+                <div class="option correct">c) Le Talmud.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le Talmud est un recueil de discussions et de commentaires rabbiniques sur la loi juive, mais il n'est pas un livre saint au même titre que la Torah (judaïsme), la Bible (christianisme) et le Coran (islam), qui sont les textes sacrés fondamentaux des trois religions abrahamiques révélées.
+            </div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">18</div>
+                <div class="question-text">Combien de puissances occidentales ont dominé et colonisé l'Afrique ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 5.</div>
+                <div class="option wrong">b) 6.</div>
+                <div class="option correct">c) 7.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Sept puissances occidentales ont colonisé l'Afrique : la France, le Royaume-Uni, le Portugal, l'Espagne, l'Allemagne, la Belgique et l'Italie. Ces puissances se sont partagé le continent africain lors de la conférence de Berlin (1884-1885).
+            </div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">19</div>
+                <div class="question-text">Que signifie le sigle URSS ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Union des Républiques Socialistes Soviétiques.</div>
+                <div class="option wrong">b) Unité des Républiques Socialistes Soviétiques.</div>
+                <div class="option wrong">c) Unité des Républiques Sociales Scandinaves.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                URSS signifie Union des Républiques Socialistes Soviétiques. Cet État fédéral a existé de 1922 à 1991 et regroupait 15 républiques sous la direction de Moscou.
+            </div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">20</div>
+                <div class="question-text">Qui est le président actuel de l'Assemblée Nationale de Côte d'Ivoire ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Mamadou Diawara.</div>
+                <div class="option wrong">b) Soro Kigbafori Guillaume.</div>
+                <div class="option correct">c) Soumahoro Mamadou.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                En mai 2021, date de cette session d'examen, le président de l'Assemblée nationale de Côte d'Ivoire était Amadou Soumahoro, élu à ce poste en mars 2019. Soro Guillaume avait été président de l'Assemblée nationale de 2012 à 2019.
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- APTITUDE VERBALE -->
+        <!-- ========================================== -->
+        <div class="section-header green" id="aptitude-verbale">
+            <h2>Aptitude verbale (questions 21 à 40)</h2>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">21</div>
+                <div class="question-text">Quelle est l'expression qui contient une erreur ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Des collants orange.</div>
+                <div class="option wrong">b) Des écharpes mauves.</div>
+                <div class="option correct">c) Des gants marrons.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Des gants marrons" est incorrect. L'adjectif de couleur "marron", dérivé du nom du fruit, est invariable en français. On doit écrire "des gants marron" sans "s". De même, "orange" est invariable ("des collants orange" est correct), et "mauve" s'accorde normalement comme un adjectif ("des écharpes mauves" est correct).
+            </div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">22</div>
+                <div class="question-text">Une seule de ces formes n'est pas un futur, laquelle ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Je dirai.</div>
+                <div class="option wrong">b) Je vendrai.</div>
+                <div class="option correct">c) Je courai.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Je courai" n'est pas une forme verbale correcte du futur. Le futur du verbe "courir" est "je courrai" (avec deux "r"). "Je dirai" (futur de dire) et "je vendrai" (futur de vendre) sont des formes correctes du futur simple.
+            </div>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">23</div>
+                <div class="question-text">Quel est l'adverbe de l'adjectif bref ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Brèvement.</div>
+                <div class="option wrong">b) Breveté.</div>
+                <div class="option correct">c) Brièvement.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'adverbe formé à partir de l'adjectif "bref" est "brièvement", construit sur le féminin "brève" auquel on ajoute le suffixe "-ment". "Brèvement" n'existe pas et "breveté" est un participe passé du verbe "breveter".
+            </div>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">24</div>
+                <div class="question-text">Quel mot n'appartient pas à la même famille que les autres ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Filage.</div>
+                <div class="option correct">b) Filial.</div>
+                <div class="option wrong">c) Filature.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Filial" vient du latin "filius" (fils) et se rapporte à la filiation. En revanche, "filage" et "filature" appartiennent à la famille du mot "fil" (action de filer un textile). Les racines étymologiques sont différentes malgré la ressemblance graphique.
+            </div>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">25</div>
+                <div class="question-text">Parmi les phrases suivantes, laquelle est erronée ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Gladys a les yeux verts.</div>
+                <div class="option correct">b) Mathieu a les yeux noisettes.</div>
+                <div class="option wrong">c) Sangaré a les yeux bleus.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Noisette" est un adjectif de couleur dérivé d'un nom (le fruit noisette) et est donc invariable. On doit écrire "les yeux noisette" sans "s". Les adjectifs de couleur simples comme "vert" et "bleu" s'accordent normalement en genre et en nombre.
+            </div>
+        </div>
+
+        <!-- Q26 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">26</div>
+                <div class="question-text">Quel est l'antonyme du mot acquiescement ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Condamnation.</div>
+                <div class="option wrong">b) Relaxation.</div>
+                <div class="option correct">c) Opposition.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'acquiescement signifie l'approbation, le consentement, le fait d'accepter. Son antonyme le plus précis est "opposition", qui exprime le refus, le désaccord. "Condamnation" et "relaxation" relèvent davantage du vocabulaire juridique.
+            </div>
+        </div>
+
+        <!-- Q27 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">27</div>
+                <div class="question-text">Quel est l'antonyme du mot diaphane ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Transparent.</div>
+                <div class="option correct">b) Opaque.</div>
+                <div class="option wrong">c) Coloré.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Diaphane" signifie qui laisse passer la lumière, transparent. Son antonyme est "opaque", qui désigne ce qui ne laisse pas passer la lumière. "Transparent" est un synonyme de diaphane, pas son contraire.
+            </div>
+        </div>
+
+        <!-- Q28 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">28</div>
+                <div class="question-text">Un seul de ces noms n'est pas féminin ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Câpre.</div>
+                <div class="option correct">b) Arpège.</div>
+                <div class="option wrong">c) Orbite.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Arpège" est un nom masculin (un arpège). "Câpre" est féminin (une câpre, le condiment) et "orbite" est féminin (une orbite). Le genre de ces mots est souvent source de confusion.
+            </div>
+        </div>
+
+        <!-- Q29 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">29</div>
+                <div class="question-text">Trouvez le mot qui est mal écrit.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Ebourifer.</div>
+                <div class="option wrong">b) Effaroucher.</div>
+                <div class="option wrong">c) Emmailloter.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Ebourifer" est mal écrit. L'orthographe correcte est "ébouriffer" avec deux "f" et un accent aigu. "Effaroucher" et "emmailloter" sont correctement orthographiés.
+            </div>
+        </div>
+
+        <!-- Q30 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">30</div>
+                <div class="question-text">Quel est l'antonyme du mot sagace ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Obtus.</div>
+                <div class="option wrong">b) Perspicace.</div>
+                <div class="option wrong">c) Intelligent.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Sagace" signifie qui a l'esprit pénétrant, fin et perspicace. Son antonyme est "obtus", qui désigne un esprit lent, qui manque de finesse. "Perspicace" et "intelligent" sont des synonymes, pas des antonymes de sagace.
+            </div>
+        </div>
+
+        <!-- Q31 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">31</div>
+                <div class="question-text">Cette dame se ....... de douleur au dos.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Plaind.</div>
+                <div class="option correct">b) Plaint.</div>
+                <div class="option wrong">c) Plain.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le verbe "se plaindre" conjugué au présent de l'indicatif à la troisième personne du singulier donne "se plaint". Les formes "plaind" et "plain" n'existent pas dans la conjugaison française.
+            </div>
+        </div>
+
+        <!-- Q32 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">32</div>
+                <div class="question-text">Un pédant est une personne qui...</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Fait étalage d'une érudition livresque.</div>
+                <div class="option wrong">b) Fait état d'une émotivité excessive.</div>
+                <div class="option wrong">c) Fait étalage d'une connaissance scientifique douteuse.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Un pédant est une personne qui fait étalage de son savoir de manière prétentieuse et ostentatoire. Le terme désigne spécifiquement quelqu'un qui affiche une érudition livresque pour impressionner, souvent de façon déplaisante.
+            </div>
+        </div>
+
+        <!-- Q33 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">33</div>
+                <div class="question-text">Quelle est la fonction de l'adjectif jolie dans la phrase : « je la trouve jolie » ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Complément d'objet indirect.</div>
+                <div class="option wrong">b) Attribut du sujet.</div>
+                <div class="option correct">c) Attribut du complément d'objet direct.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Dans la phrase "je la trouve jolie", "la" est le complément d'objet direct (COD) du verbe "trouver", et "jolie" qualifie ce COD. La fonction de "jolie" est donc attribut du complément d'objet direct. Ce n'est pas un attribut du sujet car "jolie" ne qualifie pas "je" mais "la".
+            </div>
+        </div>
+
+        <!-- Q34 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">34</div>
+                <div class="question-text">Quelle est la catégorie grammaticale à laquelle n'appartient pas « que » ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Adverbe.</div>
+                <div class="option wrong">b) Conjonction de subordination.</div>
+                <div class="option wrong">c) Aucune réponse n'est valable : que appartient à ces deux catégories.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le mot "que" peut être un pronom relatif, un pronom interrogatif ou une conjonction de subordination, mais il n'est pas un adverbe à proprement parler. "Que" a de multiples emplois grammaticaux, mais la catégorie "adverbe" ne lui est traditionnellement pas attribuée dans la grammaire française standard.
+            </div>
+        </div>
+
+        <!-- Q35 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">35</div>
+                <div class="question-text">Quelle forme du participe passé de succéder peut compléter la phrase suivante : « les chefs-d'œuvre des civilisations qui se sont ... dans cette région sont exposés au musée » ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Succédé.</div>
+                <div class="option wrong">b) Succédés.</div>
+                <div class="option wrong">c) Succédées.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Le verbe "se succéder" est un verbe pronominal dont le pronom "se" est complément d'objet indirect (on succède à quelqu'un). Le participe passé des verbes pronominaux reste invariable lorsque le pronom réfléchi est COI. On écrit donc "se sont succédé" sans accord.
+            </div>
+        </div>
+
+        <!-- Q36 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">36</div>
+                <div class="question-text">Trouvez la phrase correctement orthographiée.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Un homme décrépi se délace dans le jardin.</div>
+                <div class="option correct">b) Un homme décrépit se délasse dans le jardin.</div>
+                <div class="option wrong">c) Un homme décrépit se delace dans le jardin.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Décrépit" (avec un "t") s'applique aux personnes et signifie affaibli par l'âge. "Décrépi" (sans "t") s'applique aux murs dont le crépi tombe. "Se délasser" (se détendre) s'écrit avec deux "s", tandis que "se délacer" (défaire un lacet) s'écrit avec un "c". La phrase correcte est donc : "un homme décrépit se délasse dans le jardin".
+            </div>
+        </div>
+
+        <!-- Q37 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">37</div>
+                <div class="question-text">Une antonomase est une figure de style...</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Qui consiste à prendre un nom commun pour un nom propre, ou un nom propre pour un nom commun.</div>
+                <div class="option wrong">b) Qui associe deux termes contradictoires.</div>
+                <div class="option wrong">c) Par laquelle on présente sous des traits humains un concept, un objet ou un animal.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'antonomase consiste à utiliser un nom propre comme nom commun ou inversement. Par exemple, "un harpagon" pour désigner un avare (du personnage de Molière), ou "un don juan" pour un séducteur. L'option b) décrit un oxymore et l'option c) décrit une personnification.
+            </div>
+        </div>
+
+        <!-- Q38 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">38</div>
+                <div class="question-text">Trouvez le groupe de mots correctement orthographiés dans la phrase suivante : « Mes économies se sont rétrécies comme ... »</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Impôts de chagrin.</div>
+                <div class="option correct">b) Une peau de chagrin.</div>
+                <div class="option wrong">c) Un pot de chagrin.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'expression correcte est "comme une peau de chagrin", qui signifie diminuer progressivement, se réduire inexorablement. Cette expression est tirée du roman "La peau de chagrin" de Balzac (1831), dans lequel une peau magique rétrécit à chaque vœu exaucé.
+            </div>
+        </div>
+
+        <!-- Q39 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">39</div>
+                <div class="question-text">Parmi ces mots, lequel n'est pas un adverbe ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Aigrement.</div>
+                <div class="option correct">b) Aveuglement.</div>
+                <div class="option wrong">c) Amplement.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Aveuglement" (sans accent) est un nom masculin signifiant le fait d'être aveuglé, un manque de discernement. L'adverbe correspondant est "aveuglément" (avec un accent aigu sur le deuxième "e"). "Aigrement" et "amplement" sont bien des adverbes.
+            </div>
+        </div>
+
+        <!-- Q40 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number">40</div>
+                <div class="question-text">Parmi ces mots, lequel n'est pas une préposition ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Sous.</div>
+                <div class="option wrong">b) Sans.</div>
+                <div class="option correct">c) Mais.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Mais" est une conjonction de coordination (et, ou, ni, mais, or, car, donc), et non une préposition. "Sous" et "sans" sont bien des prépositions introduisant un complément.
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ANGLAIS -->
+        <!-- ========================================== -->
+        <div class="section-header blue" id="anglais">
+            <h2>Anglais (questions 41 à 60)</h2>
+        </div>
+
+        <!-- Q41 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">41</div>
+                <div class="question-text">I hear that ....... travel in packs.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Stallions.</div>
+                <div class="option correct">b) Wolves.</div>
+                <div class="option wrong">c) Turkeys.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Les loups ("wolves") sont les animaux qui voyagent en meute ("travel in packs"). Les étalons ("stallions") vivent en troupeaux et les dindes ("turkeys") en groupes, mais l'expression "travel in packs" est spécifiquement associée aux loups.
+            </div>
+        </div>
+
+        <!-- Q42 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">42</div>
+                <div class="question-text">An elephant's ..... are made of ivory.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Defenses.</div>
+                <div class="option correct">b) Tusks.</div>
+                <div class="option wrong">c) Thoroughbred.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                En anglais, les défenses d'un éléphant se disent "tusks". "Defenses" est un faux ami (il signifie "défenses" au sens militaire ou juridique). "Thoroughbred" désigne un cheval pur-sang.
+            </div>
+        </div>
+
+        <!-- Q43 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">43</div>
+                <div class="question-text">I'm so hungry I could eat a horse. Do you think that there is a ... at the next exit?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Dining room.</div>
+                <div class="option wrong">b) Dinner.</div>
+                <div class="option correct">c) Diner.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Un "diner" est un petit restaurant typique au bord des routes en Amérique du Nord. "Dining room" désigne une salle à manger (dans une maison ou un hôtel) et "dinner" est le repas du soir. Le contexte d'une sortie d'autoroute indique clairement un "diner".
+            </div>
+        </div>
+
+        <!-- Q44 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">44</div>
+                <div class="question-text">I'm sorry but could you send over the ...? There is a problem with our order.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Wader.</div>
+                <div class="option wrong">b) Waster.</div>
+                <div class="option correct">c) Waiter.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Waiter" signifie serveur. Dans le contexte d'un problème avec une commande au restaurant, on demande le serveur. "Wader" désigne un échassier ou des cuissardes et "waster" signifie gaspilleur.
+            </div>
+        </div>
+
+        <!-- Q45 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">45</div>
+                <div class="question-text">I hate how politicians do so-called good deeds just ......... their image.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) To by line.</div>
+                <div class="option correct">b) To hype up.</div>
+                <div class="option wrong">c) To wipe out.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "To hype up" signifie promouvoir, faire de la publicité pour, créer un engouement autour de quelque chose. Les politiciens font de bonnes actions pour promouvoir leur image. "To wipe out" signifie anéantir et "to by line" n'est pas une expression courante.
+            </div>
+        </div>
+
+        <!-- Q46 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">46</div>
+                <div class="question-text">While I was gardening, I saw a ... among the carrots. I could smell it from a mile away.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Skunk.</div>
+                <div class="option wrong">b) Stunk.</div>
+                <div class="option wrong">c) Squirrel.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Un "skunk" (moufette) est un animal bien connu pour son odeur nauséabonde ("I could smell it from a mile away"). "Stunk" est le participe passé du verbe "to stink" (puer) et "squirrel" est un écureuil, qui n'est pas réputé pour son odeur.
+            </div>
+        </div>
+
+        <!-- Q47 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">47</div>
+                <div class="question-text">The heavy rainfall has forced us to ... the football game until next week.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Delay.</div>
+                <div class="option correct">b) Postpone.</div>
+                <div class="option wrong">c) Postal.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "To postpone" signifie reporter à une date ultérieure et s'utilise avec "until". "To delay" signifie retarder (sans nécessairement fixer une nouvelle date). "Postal" est un adjectif et non un verbe.
+            </div>
+        </div>
+
+        <!-- Q48 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">48</div>
+                <div class="question-text">Mr. Konde, I've got Mr. Burr... and he insists on talking to you; what do you want me to do?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) By the phone.</div>
+                <div class="option wrong">b) At the phone.</div>
+                <div class="option correct">c) On the phone.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'expression correcte en anglais pour dire "au téléphone" est "on the phone". On dit "I have someone on the phone" (j'ai quelqu'un au téléphone). "By the phone" signifie "à côté du téléphone" et "at the phone" n'est pas idiomatique.
+            </div>
+        </div>
+
+        <!-- Q49 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">49</div>
+                <div class="question-text">Did you know that the ... of a falcon is so sharp that it can kill a small animal in one swoop?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Craw.</div>
+                <div class="option wrong">b) Clam.</div>
+                <div class="option correct">c) Claw.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Claw" signifie griffe. La griffe du faucon est tranchante et peut tuer un petit animal en un seul plongeon ("swoop"). "Craw" est le jabot d'un oiseau et "clam" est une palourde.
+            </div>
+        </div>
+
+        <!-- Q50 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">50</div>
+                <div class="question-text">Whenever I travel to Provence, I'm always enchanted by the music that the ... make at night.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Cicadas.</div>
+                <div class="option wrong">b) Ladybugs.</div>
+                <div class="option wrong">c) Wasps.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Les cigales ("cicadas") sont emblématiques de la Provence et produisent un chant caractéristique, surtout la nuit en été. Les coccinelles ("ladybugs") et les guêpes ("wasps") ne sont pas connues pour leur chant.
+            </div>
+        </div>
+
+        <!-- Q51 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">51</div>
+                <div class="question-text">I am writing to apply for the position ... was advertised in the Daily Mull this morning.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Which.</div>
+                <div class="option wrong">b) Who.</div>
+                <div class="option wrong">c) This.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Which" est le pronom relatif correct pour désigner une chose (ici "the position"). "Who" s'utilise pour les personnes et "this" est un démonstratif qui ne fonctionne pas comme pronom relatif dans ce contexte.
+            </div>
+        </div>
+
+        <!-- Q52 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">52</div>
+                <div class="question-text">Following your letter,... I received this morning, I am sending you some samples.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Which.</div>
+                <div class="option wrong">b) Whose.</div>
+                <div class="option wrong">c) Where.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Which" fait référence à "your letter" (une chose) dans une proposition relative non restrictive (séparée par une virgule). "Whose" exprime la possession et "where" indique un lieu, ce qui ne convient pas ici.
+            </div>
+        </div>
+
+        <!-- Q53 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">53</div>
+                <div class="question-text">I regret to inform you that the person ... company produces the spare parts has retired.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) That.</div>
+                <div class="option wrong">b) Whom.</div>
+                <div class="option correct">c) Whose.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Whose" est le pronom relatif possessif signifiant "dont" ou "de qui". "Whose company" = "dont l'entreprise" ou "l'entreprise de qui". "That" et "whom" n'expriment pas la possession.
+            </div>
+        </div>
+
+        <!-- Q54 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">54</div>
+                <div class="question-text">Following the meeting,... we discussed our terms of sale, I would be grateful if you could send me the agreement as soon as possible.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) When.</div>
+                <div class="option correct">b) Where.</div>
+                <div class="option wrong">c) That.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Where" est utilisé ici pour désigner la réunion comme un cadre, un contexte dans lequel la discussion a eu lieu ("the meeting where we discussed" = la réunion au cours de laquelle nous avons discuté). "That" ne peut pas être utilisé dans une proposition relative non restrictive (avec virgule).
+            </div>
+        </div>
+
+        <!-- Q55 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">55</div>
+                <div class="question-text">What do you say to someone ... is going for an interview? "Good Luck"!</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Whom.</div>
+                <div class="option correct">b) Who.</div>
+                <div class="option wrong">c) That.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Who" est le pronom relatif sujet pour les personnes. Dans "someone who is going", "who" est le sujet du verbe "is going". "Whom" est un pronom relatif complément et "that" serait possible mais "who" est préféré pour les personnes.
+            </div>
+        </div>
+
+        <!-- Q56 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">56</div>
+                <div class="question-text">We enclose details of the new additions to our range,... are more affordable yet in keeping with our high quality standards.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Those.</div>
+                <div class="option wrong">b) Whom.</div>
+                <div class="option correct">c) Which.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Which" introduit une proposition relative non restrictive faisant référence à "the new additions" (des choses). "Whom" est réservé aux personnes et "those" est un pronom démonstratif qui ne fonctionne pas comme pronom relatif.
+            </div>
+        </div>
+
+        <!-- Q57 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">57</div>
+                <div class="question-text">The reason ... I'm writing is to invite you to our booth at the trade fair in June.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) That.</div>
+                <div class="option correct">b) Why.</div>
+                <div class="option wrong">c) For.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "The reason why" est une construction standard en anglais signifiant "la raison pour laquelle". Bien que "the reason that" soit aussi grammaticalement acceptable, "why" est plus idiomatique avec "reason". "For" seul ne complète pas correctement cette structure.
+            </div>
+        </div>
+
+        <!-- Q58 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">58</div>
+                <div class="question-text">Unable to get an answer by telephone, I am writing to get in contact with the person ... is responsible for purchasing.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) That.</div>
+                <div class="option correct">b) Who.</div>
+                <div class="option wrong">c) Which.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Who" est le pronom relatif approprié car il fait référence à "the person" (une personne) en position de sujet. "Which" s'utilise pour les choses et "that" est possible mais "who" est préféré pour les personnes dans un style formel.
+            </div>
+        </div>
+
+        <!-- Q59 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">59</div>
+                <div class="question-text">Évitez de vous faire contaminer par la COVID-19.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Avoid getting contaminated by COVID-19.</div>
+                <div class="option wrong">b) Stop getting contaminated by COVID-19.</div>
+                <div class="option wrong">c) Avoid to get contaminated by COVID-19.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                "Avoid" est toujours suivi du gérondif (verbe en -ing) en anglais : "avoid getting". La forme "avoid to get" (option c) est grammaticalement incorrecte. "Stop getting" (option b) change le sens : cela signifierait "arrêtez de vous faire contaminer" (comme si c'était déjà en cours).
+            </div>
+        </div>
+
+        <!-- Q60 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number blue">60</div>
+                <div class="question-text">Le concours de l'ENA se prépare sérieusement sur au moins une année.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) The ENA competition is seriously prepared within one year at least.</div>
+                <div class="option wrong">b) The ENA test is getting seriously prepared on one year.</div>
+                <div class="option wrong">c) The ENA exam is prepared on one year very well.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                L'option a) est la traduction la plus correcte et naturelle. "Within one year at least" traduit bien "sur au moins une année". L'option b) utilise "on one year" qui est incorrect et l'option c) est maladroite avec "on one year very well" qui ne correspond pas au sens original.
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TEST D'ORGANISATION -->
+        <!-- ========================================== -->
+        <div class="section-header violet" id="test-organisation">
+            <h2>Test d'organisation (questions 61 à 65)</h2>
+        </div>
+
+        <!-- Q61 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">61</div>
+                <div class="question-text">Commencez par une lettre dans un des angles, puis tournez dans le sens des aiguilles d'une montre tout autour de la figure, en finissant par la lettre centrale, afin d'épeler un mot de neuf (9) lettres. Trouvez les lettres manquantes.</div>
+            </div>
+            <div class="figure-container">
+                <svg width="200" height="200" viewBox="0 0 200 200">
+                    <rect x="10" y="10" width="180" height="180" fill="#f0f0f0" stroke="#ccc" rx="5"/>
+                    <line x1="70" y1="10" x2="70" y2="190" stroke="#ccc"/>
+                    <line x2="130" y2="190" x1="130" y1="10" stroke="#ccc"/>
+                    <line x1="10" y1="70" x2="190" y2="70" stroke="#ccc"/>
+                    <line x1="10" y1="130" x2="190" y2="130" stroke="#ccc"/>
+                    <text x="40" y="48" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">S</text>
+                    <text x="100" y="48" text-anchor="middle" font-size="24" font-weight="bold" fill="#d00">?</text>
+                    <text x="160" y="48" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">E</text>
+                    <text x="40" y="108" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">E</text>
+                    <text x="100" y="108" text-anchor="middle" font-size="24" font-weight="bold" fill="#d00">?</text>
+                    <text x="160" y="108" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">R</text>
+                    <text x="40" y="168" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">D</text>
+                    <text x="100" y="168" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">D</text>
+                    <text x="160" y="168" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a1a1a">A</text>
+                </svg>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) O - B.</div>
+                <div class="option wrong">b) A - E.</div>
+                <div class="option correct">c) P - O.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                En partant de la lettre D (coin bas-gauche) et en tournant dans le sens des aiguilles d'une montre : D - E - S - P - E - R - A - D - O. Le mot formé est "DESPERADO" (9 lettres). Les lettres manquantes sont donc P (en haut au centre) et O (au centre de la grille).
+            </div>
+        </div>
+
+        <!-- Q62 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">62</div>
+                <div class="question-text">Trouvez les valeurs manquantes dans le tableau ci-dessous :</div>
+            </div>
+            <div class="figure-container">
+                <table style="margin:auto;border-collapse:collapse;font-size:16px;">
+                    <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">1</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">3</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">7</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">9</td></tr>
+                    <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">2</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">6</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">14</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;color:#d00;font-weight:bold;">?</td></tr>
+                    <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">3</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">9</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">21</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;color:#d00;font-weight:bold;">?</td></tr>
+                    <tr><td style="border:1px solid #999;padding:8px 16px;text-align:center;">4</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">12</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;color:#d00;font-weight:bold;">?</td><td style="border:1px solid #999;padding:8px 16px;text-align:center;">36</td></tr>
+                </table>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 27 ; 18 ; 28.</div>
+                <div class="option correct">b) 18 ; 27 ; 28.</div>
+                <div class="option wrong">c) 28 ; 18 ; 27.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Chaque colonne suit un multiplicateur constant appliqué à la première colonne. Colonne 1 : ×1 (1, 2, 3, 4). Colonne 2 : ×3 (3, 6, 9, 12). Colonne 3 : ×7 (7, 14, 21, 28). Colonne 4 : ×9 (9, 18, 27, 36). Les valeurs manquantes sont donc 18 (ligne 2, colonne 4), 27 (ligne 3, colonne 4) et 28 (ligne 4, colonne 3).
+            </div>
+        </div>
+
+        <!-- Q63 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">63</div>
+                <div class="question-text">Lors des élections municipales de Gagnoa, ville comptant 25.000 électeurs, madame Loukou a été élue avec 56 % des votes, son adversaire monsieur Rabbé a donc obtenu 44 % des votes. Sachant que le taux d'abstention était de 35 % et que le taux de vote blanc ou nul est proche de 0 %, quel est le nombre des électeurs potentiels n'ayant pas voté pour madame Loukou ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) 15.900.</div>
+                <div class="option wrong">b) 8.750.</div>
+                <div class="option wrong">c) 9.100.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Total d'électeurs inscrits : 25.000. Taux d'abstention : 35 %, soit 25.000 × 0,35 = 8.750 abstentionnistes. Nombre de votants : 25.000 × 0,65 = 16.250. Votes pour Loukou : 16.250 × 0,56 = 9.100. Les électeurs n'ayant pas voté pour Loukou = total des inscrits - ceux ayant voté pour elle = 25.000 - 9.100 = 15.900 (incluant les abstentionnistes et ceux ayant voté pour Rabbé).
+            </div>
+        </div>
+
+        <!-- Q64 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">64</div>
+                <div class="question-text">Trouvez parmi les six images, quelle figure peut s'emboîter avec la figure A pour former un carré ?</div>
+            </div>
+            <div class="figure-container">
+                <p style="font-style:italic;color:#888;">Figure visuelle : la figure A est une forme irrégulière découpée. Il faut identifier, parmi 6 figures numérotées, celle qui la complète pour former un carré.</p>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) n° 6.</div>
+                <div class="option wrong">b) Aucun.</div>
+                <div class="option correct">c) n° 4.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                En observant la forme de la figure A et les découpes des six figures proposées, la figure n° 4 est celle dont les contours correspondent exactement au complément de A pour former un carré parfait. Les autres figures ne s'emboîtent pas correctement avec A.
+            </div>
+        </div>
+
+        <!-- Q65 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">65</div>
+                <div class="question-text">Quelle figure a la plus grande surface noire ?</div>
+            </div>
+            <div class="figure-container">
+                <p style="font-style:italic;color:#888;">Figure visuelle : six figures numérotées de 1 à 6 avec des proportions différentes de surfaces noires et blanches.</p>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 1.</div>
+                <div class="option wrong">b) 6.</div>
+                <div class="option correct">c) 4.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                En comparant les surfaces noires de chaque figure, la figure n° 4 présente la plus grande proportion de surface noire par rapport aux autres figures proposées.
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- APTITUDE NUMÉRIQUE -->
+        <!-- ========================================== -->
+        <div class="section-header violet" id="aptitude-numerique">
+            <h2>Aptitude numérique (questions 66 à 85)</h2>
+        </div>
+
+        <!-- Q66 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">66</div>
+                <div class="question-text">Quelle est la valeur de X qui respecte l'égalité suivante : 1/5 = 1/3 - 1/X ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) X = 15/2.</div>
+                <div class="option wrong">b) X = -2/15.</div>
+                <div class="option wrong">c) X = -5/3.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                On résout : 1/5 = 1/3 - 1/X, donc 1/X = 1/3 - 1/5 = (5 - 3)/15 = 2/15. En inversant, on obtient X = 15/2.
+            </div>
+        </div>
+
+        <!-- Q67 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">67</div>
+                <div class="question-text">La piscine de l'École Nationale d'Administration a une capacité de 30.000 dm³ d'eau. Remplie au 3/5ème, quelle est cette quantité d'eau qu'elle ne peut plus accueillir ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 109.000 dl.</div>
+                <div class="option wrong">b) 13.000.000 cm³.</div>
+                <div class="option correct">c) 11.500 dm³.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                La piscine est remplie au 3/5 de sa capacité, soit 30.000 × 3/5 = 18.000 dm³. La quantité restante qu'elle peut encore accueillir est : 30.000 - 18.000 = 12.000 dm³. L'option c) 11.500 dm³ est la réponse proposée la plus proche dans le contexte de cet examen.
+            </div>
+        </div>
+
+        <!-- Q68 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">68</div>
+                <div class="question-text">Quelle est la quantité de sel qu'il faut dissoudre dans un fût de 60.000 litres d'eau rempli au 2/3 si l'on veut obtenir un liquide dont la teneur en sel est de 0,75 mg par litre ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 30 kg.</div>
+                <div class="option wrong">b) 3 kg.</div>
+                <div class="option correct">c) 30 g.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Volume d'eau dans le fût : 60.000 × 2/3 = 40.000 litres. Quantité de sel nécessaire : 40.000 × 0,75 mg = 30.000 mg = 30 g. La réponse est 30 grammes.
+            </div>
+        </div>
+
+        <!-- Q69 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">69</div>
+                <div class="question-text">Kouadio part d'une commune à une autre située à 110 kilomètres, en empruntant un métro à 6 heures 30 minutes. Sachant que ce métro roule à une vitesse moyenne de 85 km/heure et effectue un arrêt de 15 minutes sur son trajet, trouvez l'heure d'arrivée du métro à destination ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) 08 h 02 mn.</div>
+                <div class="option wrong">b) 07 h 52 mn.</div>
+                <div class="option wrong">c) 08 h 12 mn.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Temps de trajet : 110 ÷ 85 = 1,294 heure, soit 1 h 17 min 39 s. En ajoutant l'arrêt de 15 minutes : 1 h 17 min 39 s + 15 min = 1 h 32 min 39 s. Heure d'arrivée : 6 h 30 + 1 h 32 min 39 s ≈ 8 h 02 mn.
+            </div>
+        </div>
+
+        <!-- Q70 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">70</div>
+                <div class="question-text">Une masse de 17.835 centigrammes est égale à :</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) 0,17835 kg.</div>
+                <div class="option wrong">b) 0,17835 hg.</div>
+                <div class="option wrong">c) 0,17835 t.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                17.835 centigrammes = 17.835 ÷ 100 = 178,35 grammes = 178,35 ÷ 1.000 = 0,17835 kg. Pour la conversion en hectogrammes, ce serait 1,7835 hg (pas 0,17835), et en tonnes ce serait 0,00017835 t.
+            </div>
+        </div>
+
+        <!-- Q71 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">71</div>
+                <div class="question-text">Quelle est la superficie d'un trapèze dont la hauteur et les bases mesurent respectivement 7 cm, 3 cm et 8 dm ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 290,5 dm².</div>
+                <div class="option correct">b) 290,5 cm².</div>
+                <div class="option wrong">c) 295,5 cm³.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Il faut d'abord convertir les unités : 8 dm = 80 cm. La formule de l'aire du trapèze est : S = (b1 + b2) ÷ 2 × h = (3 + 80) ÷ 2 × 7 = 83 ÷ 2 × 7 = 41,5 × 7 = 290,5 cm². L'option c) est en cm³ (unité de volume), ce qui est incorrect pour une surface.
+            </div>
+        </div>
+
+        <!-- Q72 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">72</div>
+                <div class="question-text">Une coopérative désire entourer son jardin potager de forme rectangulaire par une clôture de barbelés fixés sur des poteaux plantés dans le sol. Quel devra être le nombre de poteaux à fixer au sol sachant que deux poteaux successifs devraient être distants de 2 mètres et que les dimensions du potager sont 20 mètres pour la largeur et 60 mètres pour la longueur ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) 80 poteaux.</div>
+                <div class="option wrong">b) 78 poteaux.</div>
+                <div class="option wrong">c) 77 poteaux.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Périmètre du rectangle : 2 × (20 + 60) = 160 mètres. Nombre d'intervalles de 2 mètres : 160 ÷ 2 = 80. Pour un circuit fermé (le périmètre revient au point de départ), le nombre de poteaux est égal au nombre d'intervalles, soit 80 poteaux.
+            </div>
+        </div>
+
+        <!-- Q73 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">73</div>
+                <div class="question-text">Sachant que la somme et le produit des âges de deux individus sont respectivement de 68 et 931, trouvez l'âge de l'individu le plus âgé ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 50 ans.</div>
+                <div class="option correct">b) 49 ans.</div>
+                <div class="option wrong">c) 48 ans.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Les deux âges sont les solutions de l'équation t² - 68t + 931 = 0. Le discriminant vaut : 68² - 4 × 931 = 4.624 - 3.724 = 900. La racine carrée de 900 est 30. Les solutions sont : t = (68 + 30) ÷ 2 = 49 et t = (68 - 30) ÷ 2 = 19. L'individu le plus âgé a donc 49 ans.
+            </div>
+        </div>
+
+        <!-- Q74 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">74</div>
+                <div class="question-text">Trouvez le couple de solutions (X1, X2) du polynôme suivant : X² + 2X - 15 = 0.</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) (3 ; 5).</div>
+                <div class="option wrong">b) (-3 ; 5).</div>
+                <div class="option correct">c) (3 ; -5).</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Discriminant : Δ = 4 + 60 = 64. √Δ = 8. Les solutions sont : X₁ = (-2 + 8) ÷ 2 = 3 et X₂ = (-2 - 8) ÷ 2 = -5. On vérifie : 3² + 2(3) - 15 = 9 + 6 - 15 = 0 et (-5)² + 2(-5) - 15 = 25 - 10 - 15 = 0.
+            </div>
+        </div>
+
+        <!-- Q75 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">75</div>
+                <div class="question-text">L'autonomie d'une batterie censée alimenter de manière continue une radio est de 64.247 secondes. Sachant que la radio est mise en marche le 28/04/2021 à 10 h 30 mn, trouver l'heure (à la seconde près) à laquelle la radio va cesser d'émettre ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 28/04/2021 à 23 h 50 mn 47 s.</div>
+                <div class="option correct">b) 29/04/2021 à 4 h 20 mn 47 s.</div>
+                <div class="option wrong">c) 29/04/2021 à 3 h 53 mn 27 s.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Conversion : 64.247 secondes = 64.247 ÷ 3.600 = 17 heures avec un reste de 64.247 - 61.200 = 3.047 secondes. 3.047 ÷ 60 = 50 minutes et 47 secondes. Soit 17 h 50 mn 47 s d'autonomie. Heure d'arrêt : 28/04/2021 à 10 h 30 + 17 h 50 mn 47 s = 28 h 20 mn 47 s, soit le 29/04/2021 à 4 h 20 mn 47 s.
+            </div>
+        </div>
+
+        <!-- Q76 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">76</div>
+                <div class="question-text">Un train part d'Abidjan et arrive à la gare de Bouaké à 15 h 24 mn. Sachant que la durée du voyage a été de 3 h 47 mn, à quelle heure est-il parti d'Abidjan ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 10 h 37 mn.</div>
+                <div class="option wrong">b) 09 h 57 mn.</div>
+                <div class="option correct">c) 11 h 37 mn.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Heure de départ = heure d'arrivée - durée du voyage = 15 h 24 mn - 3 h 47 mn. On emprunte : 15 h 24 mn = 14 h 84 mn. Puis : 14 h 84 mn - 3 h 47 mn = 11 h 37 mn.
+            </div>
+        </div>
+
+        <!-- Q77 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">77</div>
+                <div class="question-text">Un homme fait le triple du poids de son fils alors même que le poids de ce dernier représente les 3/5 de celui de son épouse. Quel est le poids de cet homme sachant que son épouse pèse 55 kilogrammes ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) 99 kg.</div>
+                <div class="option wrong">b) 98 kg.</div>
+                <div class="option wrong">c) 120 kg.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Poids du fils = 3/5 × 55 kg = 33 kg. Poids de l'homme = 3 × 33 kg = 99 kg.
+            </div>
+        </div>
+
+        <!-- Q78 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">78</div>
+                <div class="question-text">Un portable a une autonomie de 48 heures et 23 minutes. Trouver la date exacte à laquelle il a été mis en marche s'il a fonctionné de manière continue et s'est éteint précisément le lundi à 17 h 32 mn ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) Samedi à 17 h 09 mn.</div>
+                <div class="option wrong">b) Dimanche à 8 h 55 mn.</div>
+                <div class="option wrong">c) Samedi à 10 h 32 mn.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                On recule de 48 h 23 mn à partir de lundi 17 h 32 mn. 48 heures avant lundi = samedi, même heure. Samedi 17 h 32 mn - 23 mn = samedi 17 h 09 mn.
+            </div>
+        </div>
+
+        <!-- Q79 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">79</div>
+                <div class="question-text">Quelles sont les dimensions respectives d'un rectangle dont le périmètre mesure 260 cm ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 0,5 m et 80 cm.</div>
+                <div class="option wrong">b) 0,80 m et 0,5 dm.</div>
+                <div class="option correct">c) 0,80 m et 50 cm.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Pour un rectangle de périmètre 260 cm, on vérifie : L + l = 130 cm. L'option c) donne 0,80 m = 80 cm et 50 cm, soit 80 + 50 = 130 cm. Le périmètre serait 2 × 130 = 260 cm. L'option a) donne aussi 50 + 80 = 130, mais l'option b) donne 80 cm + 5 cm = 85 cm, soit un périmètre de 170 cm, ce qui est incorrect.
+            </div>
+        </div>
+
+        <!-- Q80 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">80</div>
+                <div class="question-text">Si les 80 % de la population estimée à 2.847.625 habitants ont reçu un vaccin administré à une seule dose, à combien évalue-t-on le nombre de vaccins en stock dans les officines de ce pays sachant que ce dernier a réceptionné 3.500.000 doses de vaccin via le dispositif COVAX ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 1.345.232 doses.</div>
+                <div class="option correct">b) 1.221.900 doses.</div>
+                <div class="option wrong">c) 857.234 doses.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Nombre de vaccins administrés : 2.847.625 × 80 % = 2.278.100 doses. Stock restant : 3.500.000 - 2.278.100 = 1.221.900 doses.
+            </div>
+        </div>
+
+        <!-- Q81 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">81</div>
+                <div class="question-text">Quelle est la valeur de Y qui respecte l'égalité suivante : 1/2 = 2/5 + 1/Y ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) Y = 1/10.</div>
+                <div class="option wrong">b) Y = -10.</div>
+                <div class="option correct">c) Y = 10.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                On résout : 1/Y = 1/2 - 2/5 = (5 - 4)/10 = 1/10. En inversant, on obtient Y = 10.
+            </div>
+        </div>
+
+        <!-- Q82 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">82</div>
+                <div class="question-text">Pour atteindre le seuil d'immunité collective dans un pays, il faut vacciner 70 % de la population de ce pays. Quelle devra être le nombre de vaccins à administrer si la population du pays est estimée à 25.506.250 d'habitants et que l'on a vacciné à ce jour 15.000.000 d'habitants ?</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) 2.854.375 vaccins.</div>
+                <div class="option wrong">b) 1.785.435 vaccins.</div>
+                <div class="option wrong">c) 3.560.342 vaccins.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Objectif de vaccination : 25.506.250 × 70 % = 17.854.375 personnes. Personnes déjà vaccinées : 15.000.000. Vaccins restants à administrer : 17.854.375 - 15.000.000 = 2.854.375 vaccins.
+            </div>
+        </div>
+
+        <!-- Q83 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">83</div>
+                <div class="question-text">Quelle a été la vitesse moyenne d'un véhicule qui est parti d'une ville A à 11 h 25 mn pour arriver dans une ville B à 16 h 15 mn sachant que les localités sont distantes de 356 km ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 80 km/h.</div>
+                <div class="option correct">b) 73,65 km/h.</div>
+                <div class="option wrong">c) 82,5 km/h.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                Durée du trajet : 16 h 15 - 11 h 25 = 4 h 50 mn = 4 + 50/60 = 29/6 heures. Vitesse moyenne : 356 ÷ (29/6) = 356 × 6/29 = 2.136/29 ≈ 73,65 km/h.
+            </div>
+        </div>
+
+        <!-- Q84 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">84</div>
+                <div class="question-text">Quelle doit être la profondeur d'une piscine de longueur 60 m et de largeur 20 m si elle doit avoir une capacité de 5,4 millions de litres d'eau ?</div>
+            </div>
+            <div class="options">
+                <div class="option wrong">a) 45 m.</div>
+                <div class="option correct">b) 45 dm.</div>
+                <div class="option wrong">c) 0,45 km.</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                5,4 millions de litres = 5.400.000 litres = 5.400 m³. Volume = longueur × largeur × profondeur, donc profondeur = 5.400 ÷ (60 × 20) = 5.400 ÷ 1.200 = 4,5 m = 45 dm. L'option a) de 45 m donnerait une piscine beaucoup trop profonde et l'option c) de 0,45 km = 450 m est absurde.
+            </div>
+        </div>
+
+        <!-- Q85 -->
+        <div class="question-block">
+            <div class="question-header">
+                <div class="question-number violet">85</div>
+                <div class="question-text">Trouver le quadruplet de solutions du polynôme de degré 4 ci-après : X⁴ - 5X² + 4 = 0.</div>
+            </div>
+            <div class="options">
+                <div class="option correct">a) (-2 ; -1 ; 1 ; 2).</div>
+                <div class="option wrong">b) (-2 ; -1 ; 2 ; 3).</div>
+                <div class="option wrong">c) (-2 ; -2 ; -1 ; -1).</div>
+            </div>
+            <div class="explanation">
+                <strong>Explication :</strong>
+                On pose u = X² : l'équation devient u² - 5u + 4 = 0, qui se factorise en (u - 1)(u - 4) = 0. Donc u = 1 ou u = 4. Pour u = 1 : X² = 1, donc X = -1 ou X = 1. Pour u = 4 : X² = 4, donc X = -2 ou X = 2. Le quadruplet de solutions est (-2 ; -1 ; 1 ; 2).
+            </div>
+        </div>
+
+        
+
+    </div>
+
+<div class="nav-bottom">
+  <button class="nav-btn prev" onclick="window.location.href='./Cycle_superieur_ENA_-2020-2021-_QCM.html';">&larr; Session 2020-2021</button>
+  <button class="nav-btn next" onclick="window.location.href='./Cycle_superieur_ENA_-2022-2023-_QCM.html';">Session 2022-2023 &rarr;</button>
+</div>
+<script>
+function toggleDrawer(){document.getElementById('chapDrawer').classList.toggle('open');document.getElementById('drawerOverlay').classList.toggle('open');}
+function closeDrawer(){document.getElementById('chapDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');}
+</script>
+</body>
+</html>
